@@ -11,7 +11,7 @@ export default function Home() {
   const heroImage = PlaceHolderImages.get('hero');
   const storyImage1 = PlaceHolderImages.get('story-1');
   const storyImage2 = PlaceHolderImages.get('story-2');
-  const featuredDishes = menuData.filter(d => ['3', '17', '18'].includes(d.id));
+  const featuredDishes = menuData.filter(d => ['ita-2', 'jpn-2', 'ind-2'].includes(d.id));
 
   return (
     <div className="flex flex-col">
@@ -57,13 +57,13 @@ export default function Home() {
               <p className="text-muted-foreground text-lg">
                 At Velvet Table, we believe that food is an art form. Our
                 journey began with a simple vision: to transform the finest
-                ingredients into edible masterpieces. We source locally, cook
+                ingredients into edible masterpieces. We source globally, cook
                 with passion, and present each dish with creative flair.
               </p>
               <p className="text-muted-foreground">
                 Our restaurant is more than just a place to eat; it’s a space
                 to create memories, celebrate moments, and indulge in the
-                artistry of flavor.
+                artistry of flavor from around the world.
               </p>
             </div>
             {storyImage1 && (
@@ -94,14 +94,13 @@ export default function Home() {
             )}
             <div className="space-y-4 md:order-1">
               <h2 className="font-headline text-4xl lg:text-5xl font-bold">
-                Taste the Difference
+                Taste the World
               </h2>
               <p className="text-muted-foreground text-lg">
-                From sun-ripened vegetables to sustainably sourced seafood,
-                every ingredient is chosen with purpose. Our chefs, true artists
-                in their own right, blend traditional techniques with modern
-                innovation to create flavors that are both familiar and
-                surprising.
+                From Italian pasta to Japanese ramen, every ingredient is chosen 
+                with purpose. Our chefs, true artists in their own right, blend 
+                traditional techniques with modern innovation to create flavors 
+                that are both familiar and surprising.
               </p>
             </div>
           </div>

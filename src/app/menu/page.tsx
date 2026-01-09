@@ -7,28 +7,37 @@ import { StarRating } from '@/components/common/star-rating';
 import { AddToCartButton } from './add-to-cart-button';
 
 export default function MenuPage() {
-  const categories: Dish['category'][] = ['Appetizers', 'Mains', 'Desserts', 'Drinks'];
+  const cuisines: Dish['cuisine'][] = [
+    'Italian',
+    'Japanese',
+    'Indian',
+    'Mexican',
+    'American',
+    'Thai',
+    'French',
+    'Chinese',
+  ];
 
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
       <div className="text-center mb-12">
-        <h1 className="font-headline text-5xl md:text-6xl font-bold">Our Menu</h1>
+        <h1 className="font-headline text-5xl md:text-6xl font-bold">A World of Flavor</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-          A curated collection of culinary creations, crafted with passion and artistry.
+          Explore culinary creations from around the globe, crafted with passion and artistry.
         </p>
       </div>
 
-      <Tabs defaultValue="Mains" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto md:h-10 mb-8">
-          {categories.map((category) => (
-            <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
+      <Tabs defaultValue="Italian" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 h-auto mb-8">
+          {cuisines.map((cuisine) => (
+            <TabsTrigger key={cuisine} value={cuisine}>{cuisine}</TabsTrigger>
           ))}
         </TabsList>
         
-        {categories.map((category) => (
-          <TabsContent key={category} value={category}>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {menuData.filter((dish) => dish.category === category).map((dish) => (
+        {cuisines.map((cuisine) => (
+          <TabsContent key={cuisine} value={cuisine}>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+              {menuData.filter((dish) => dish.cuisine === cuisine).map((dish) => (
                 <DishCard key={dish.id} dish={dish} />
               ))}
             </div>

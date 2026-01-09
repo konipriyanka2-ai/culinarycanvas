@@ -31,40 +31,10 @@
       "imageHint": "ribeye steak"
     },
     {
-      "id": "menu-salmon",
-      "description": "Pan-seared salmon with a lemon-dill sauce.",
-      "imageUrl": "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzZWFyZWQlMjBzYWxtb258ZW58MHx8fHwxNzY3ODQyMzI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "seared salmon"
-    },
-    {
       "id": "menu-pasta",
       "description": "Spaghetti carbonara with creamy egg sauce and pancetta.",
       "imageUrl": "https://images.unsplash.com/photo-1584737513111-db1a50cf0c69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJib25hcmElMjBwYXN0YXxlbnwwfHx8fDE3Njc5NDY0MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "carbonara pasta"
-    },
-    {
-      "id": "menu-cake",
-      "description": "A rich slice of chocolate lava cake with a molten center, dusted with powdered sugar.",
-      "imageUrl": "https://images.unsplash.com/photo-1576618148423-df549bcb6972?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaG9jb2xhdGUlMjBjYWtlfGVufDB8fHx8MTc2NzkwOTUyNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "chocolate cake"
-    },
-    {
-      "id": "menu-cocktail",
-      "description": "A refreshing and colorful cocktail in a tall glass, garnished with a lime wedge.",
-      "imageUrl": "https://images.unsplash.com/photo-1746588394961-923aeda3f158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjcmFmdCUyMGNvY2t0YWlsfGVufDB8fHx8MTc2Nzk0NjQwMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "craft cocktail"
-    },
-    {
-      "id": "menu-cheese-plate",
-      "description": "A beautiful artisan cheese platter with fruits, nuts, and crackers.",
-      "imageUrl": "https://images.unsplash.com/photo-1700760933443-84ef4f5feac4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjaGVlc2UlMjBwbGF0dGVyfGVufDB8fHx8MTc2Nzg3OTU1OXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cheese platter"
-    },
-    {
-      "id": "menu-tomato-soup",
-      "description": "A bowl of creamy tomato soup with basil garnish.",
-      "imageUrl": "https://images.unsplash.com/photo-1620791144170-8a443bf37a33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0b21hdG8lMjBzb3VwfGVufDB8fHx8MTc2NzkzMDc5MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "tomato soup"
     },
     {
       "id": "menu-risotto",
@@ -73,22 +43,190 @@
       "imageHint": "mushroom risotto"
     },
     {
-      "id": "menu-pork-belly",
-      "description": "Crispy skin pork belly with apple puree.",
-      "imageUrl": "https://images.unsplash.com/photo-1623130161074-1ec8ec4abaa0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwb3JrJTIwYmVsbHl8ZW58MHx8fHwxNzY3OTQ3MDM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pork belly"
-    },
-    {
       "id": "menu-tiramisu",
       "description": "A slice of delicious tiramisu on a plate.",
       "imageUrl": "https://images.unsplash.com/photo-1710106519622-8c49d0bcff2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0aXJhbWlzdSUyMGRlc3NlcnR8ZW58MHx8fHwxNzY3OTQ3MDM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "tiramisu dessert"
     },
     {
+      "id": "menu-arancini",
+      "description": "Crispy Italian risotto balls filled with cheese.",
+      "imageUrl": "https://images.unsplash.com/photo-1683497579541-6927e1c25149?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhcmFuY2luaXxlbnwwfHx8fDE3NjgxODg3OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "arancini balls"
+    },
+    {
       "id": "menu-panna-cotta",
       "description": "Vanilla panna cotta with a berry coulis.",
       "imageUrl": "https://images.unsplash.com/photo-1569197341600-ed69ff90dad9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYW5uYSUyMGNvdHRhfGVufDB8fHx8MTc2Nzk0NzAzNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "panna cotta"
+    },
+    {
+      "id": "menu-tuna-tartare",
+      "description": "Spicy tuna tartare on a crispy wonton.",
+      "imageUrl": "https://images.unsplash.com/photo-1757801898984-5b76e4eedcaf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0dW5hJTIwdGFydGFyZXxlbnwwfHx8fDE3Njc5NDg1MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tuna tartare"
+    },
+    {
+      "id": "menu-ramen",
+      "description": "A steaming bowl of Japanese tonkotsu ramen.",
+      "imageUrl": "https://images.unsplash.com/photo-1606313564200-e85429101344?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyYW1lbiUyMG5vb2RsZXN8ZW58MHx8fHwxNzY4MTg4OTUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ramen noodles"
+    },
+    {
+      "id": "menu-takoyaki",
+      "description": "Japanese street food snack Takoyaki, or octopus balls.",
+      "imageUrl": "https://images.unsplash.com/photo-1582106093393-5463f2562b5a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0YWtveWFraXxlbnwwfHx8fDE3NjgxODkwNTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "takoyaki snack"
+    },
+    {
+      "id": "menu-mochi",
+      "description": "Colorful mochi ice cream desserts.",
+      "imageUrl": "https://images.unsplash.com/photo-1580933884563-954346b3f716?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2NoaSUyMGljZSUyMGNyZWFtfGVufDB8fHx8MTc2ODE4OTEyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mochi dessert"
+    },
+    {
+      "id": "menu-dragon-roll",
+      "description": "A delicious dragon sushi roll on a plate.",
+      "imageUrl": "https://images.unsplash.com/photo-1620875027409-5634352b9745?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkcmFnb24lMjByb2xsJTIwc3VzaGl8ZW58MHx8fHwxNzY4MTg5MTk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dragon roll"
+    },
+    {
+      "id": "menu-samosa-chaat",
+      "description": "Indian street food Samosa Chaat.",
+      "imageUrl": "https://images.unsplash.com/photo-1694423530880-99c530514b7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYW1vcyUyMGNoYWF0fGVufDB8fHx8MTc2ODE4OTMwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "samosa chaat"
+    },
+    {
+      "id": "menu-butter-chicken",
+      "description": "A rich and creamy bowl of Indian butter chicken.",
+      "imageUrl": "https://images.unsplash.com/photo-1631452180519-c084fe2423db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxidXR0ZXIlMjBjaGlja2VufGVufDB8fHx8MTc2ODE4OTM0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "butter chicken"
+    },
+    {
+      "id": "menu-pani-puri",
+      "description": "A plate of Pani Puri, a popular Indian street food.",
+      "imageUrl": "https://images.unsplash.com/photo-1695423616640-9844ca13a69a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYW5pJTIwcHVyaXxlbnwwfHx8fDE3NjgxODk0MTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pani puri"
+    },
+    {
+      "id": "menu-gulab-jamun",
+      "description": "Indian dessert Gulab Jamun in a bowl.",
+      "imageUrl": "https://images.unsplash.com/photo-1670891722353-8325e6946399?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxndWxhYiUyMGphbXVufGVufDB8fHx8MTc2ODE4OTQ2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gulab jamun"
+    },
+    {
+      "id": "menu-elote",
+      "description": "Mexican street corn, Elote, with cheese and spices.",
+      "imageUrl": "https://images.unsplash.com/photo-1618585465595-646734b0d77c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxìZWxvdGV8ZW58MHx8fHwxNzY4MTg5NTM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "elote corn"
+    },
+    {
+      "id": "menu-tacos",
+      "description": "A variety of authentic Mexican tacos.",
+      "imageUrl": "https://images.unsplash.com/photo-1599974559253-75a743a29c55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0YWNvc3xlbnwwfHx8fDE3NjgxODk1ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mexican tacos"
+    },
+    {
+      "id": "menu-churros",
+      "description": "Freshly made churros with a chocolate dipping sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1593259141013-094191336c53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaHVycm9zfGVufDB8fHx8MTc2ODE4OTYyNnww&ixlibrb-4.1.0&q=80&w=1080",
+      "imageHint": "churros dessert"
+    },
+    {
+      "id": "menu-queso-fundido",
+      "description": "Hot melted queso fundido with chorizo.",
+      "imageUrl": "https://images.unsplash.com/photo-1653303662996-3846ade58641?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxxdWVzbyUyMGZ1bmRpZG98ZW58MHx8fHwxNzY4MTg5Njc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "queso fundido"
+    },
+    {
+      "id": "menu-wagyu-burger",
+      "description": "A juicy wagyu burger with fries.",
+      "imageUrl": "https://images.unsplash.com/photo-1634737119182-4d09e1305ba7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3YWd5dSUyMGJ1cmdlcnxlbnwwfHx8fDE3Njc5NDg1MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wagyu burger"
+    },
+    {
+      "id": "menu-truffle-fries",
+      "description": "A bowl of crispy truffle fries with parmesan.",
+      "imageUrl": "https://images.unsplash.com/photo-1566847025312-5ebbdd27c6a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0cnVmZmxlJTIwZnJpZXN8ZW58MHx8fHwxNzY3OTQ4NTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "truffle fries"
+    },
+    {
+      "id": "menu-apple-pie",
+      "description": "A slice of classic American apple pie with a scoop of ice cream.",
+      "imageUrl": "https://images.unsplash.com/photo-1535923985794-27c443ae6242?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhcHBsZSUyMHBpZXxlbnwwfHx8fDE3NjgxODk4NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apple pie"
+    },
+    {
+      "id": "menu-pad-thai",
+      "description": "A plate of delicious Pad Thai noodles.",
+      "imageUrl": "https://images.unsplash.com/photo-1638368099352-246d0342340c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwYWQlMjB0aGFpfGVufDB8fHx8MTc2ODE4OTkxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pad thai"
+    },
+    {
+      "id": "menu-mango-sticky-rice",
+      "description": "Thai dessert of mango with sticky rice.",
+      "imageUrl": "https://images.unsplash.com/photo-1589138653633-5188500294a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW5nbyUyMHN0aWNreSUyMHJpY2V8ZW58MHx8fHwxNzY4MTg5OTUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mango sticky rice"
+    },
+    {
+      "id": "menu-green-curry",
+      "description": "A bowl of spicy Thai green curry.",
+      "imageUrl": "https://images.unsplash.com/photo-1697229569803-1150c6055500?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0aGFpJTIwZ3JlZW4lMjBjdXJyeXxlbnwwfHx8fDE3NjgxOTAwMDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green curry"
+    },
+    {
+      "id": "menu-tom-yum",
+      "description": "A hot and sour Tom Yum soup.",
+      "imageUrl": "https://images.unsplash.com/photo-1625624257907-49774653549e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0b20lMjB5dW0lMjBzb3VwfGVufDB8fHx8MTc2ODE5MDA1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tom yum"
+    },
+    {
+      "id": "menu-duck-confit",
+      "description": "Crispy duck confit with a cherry sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1642231877874-ce3e205f39c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkdWNrJTIwY29uZml0fGVufDB8fHx8MTc2Nzk0ODUwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "duck confit"
+    },
+    {
+      "id": "menu-french-onion-soup",
+      "description": "A bowl of classic French onion soup with cheese.",
+      "imageUrl": "https://images.unsplash.com/photo-1593986427574-8874169999wu?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmcmVuY2glMjBvbmlvbiUyMHNvdXB8ZW58MHx8fHwxNzY4MTkwMTk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "onion soup"
+    },
+    {
+      "id": "menu-creme-brulee",
+      "description": "A classic crème brûlée dessert.",
+      "imageUrl": "https://images.unsplash.com/photo-1662668579658-3905584852d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjcmVtZSUyMGJydWxlZXxlbnwwfHx8fDE3NjgxOTAyNDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "creme brulee"
+    },
+    {
+      "id": "menu-steak-frites",
+      "description": "French bistro classic steak frites.",
+      "imageUrl": "https://images.unsplash.com/photo-1594179047514-6a313936f452?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdGVhayUyMGZyaXRlc3xlbnwwfHx8fDE3NjgxOTAyODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "steak frites"
+    },
+    {
+      "id": "menu-xiao-long-bao",
+      "description": "A steamer of Chinese soup dumplings, Xiao Long Bao.",
+      "imageUrl": "https://images.unsplash.com/photo-1625616377727-4003947a6d48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx4aWFvJTIwbG9uZyUyMGJhb3xlbnwwfHx8fDE3NjgxOTAzNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soup dumplings"
+    },
+    {
+      "id": "menu-peking-duck",
+      "description": "Crispy Peking Duck ready to be served.",
+      "imageUrl": "https://images.unsplash.com/photo-1626084088365-101131753c82?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZWtpbmclMjBkdWNrfGVufDB8fHx8MTc2ODE5MDM3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "peking duck"
+    },
+    {
+      "id": "menu-dan-dan-noodles",
+      "description": "A bowl of spicy Dan Dan noodles.",
+      "imageUrl": "https://images.unsplash.com/photo-1626700051145-633649043813?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYW4lMjBkYW4lMjBub29kbGVzfGVufDB8fHx8MTc2ODE5MDQxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dan dan"
+    },
+    {
+      "id": "menu-egg-tart",
+      "description": "Chinese egg tarts with a flaky crust.",
+      "imageUrl": "https://images.unsplash.com/photo-1588653138892-069535499252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlZ2clMjB0YXJ0fGVufDB8fHx8MTc2ODE5MDQ1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "egg tart"
     },
     {
       "id": "menu-spritz",
@@ -103,51 +241,9 @@
       "imageHint": "espresso martini"
     },
     {
-      "id": "menu-tuna-tartare",
-      "description": "Spicy tuna tartare on a crispy wonton.",
-      "imageUrl": "https://images.unsplash.com/photo-1757801898984-5b76e4eedcaf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0dW5hJTIwdGFydGFyZXxlbnwwfHx8fDE3Njc5NDg1MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "tuna tartare"
-    },
-    {
-      "id": "menu-truffle-fries",
-      "description": "A bowl of crispy truffle fries with parmesan.",
-      "imageUrl": "https://images.unsplash.com/photo-1566847025312-5ebbdd27c6a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0cnVmZmxlJTIwZnJpZXN8ZW58MHx8fHwxNzY3OTQ4NTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "truffle fries"
-    },
-    {
-      "id": "menu-duck-confit",
-      "description": "Crispy duck confit with a cherry sauce.",
-      "imageUrl": "https://images.unsplash.com/photo-1642231877874-ce3e205f39c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkdWNrJTIwY29uZml0fGVufDB8fHx8MTc2Nzk0ODUwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "duck confit"
-    },
-    {
-      "id": "menu-scallops",
-      "description": "Seared scallops on a bed of risotto.",
-      "imageUrl": "https://images.unsplash.com/photo-1601842929683-7d8755387735?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzZWFyZWQlMjBzY2FsbG9wc3xlbnwwfHx8fDE3Njc5NDg1MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "seared scallops"
-    },
-    {
-      "id": "menu-wagyu-burger",
-      "description": "A juicy wagyu burger with fries.",
-      "imageUrl": "https://images.unsplash.com/photo-1634737119182-4d09e1305ba7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3YWd5dSUyMGJ1cmdlcnxlbnwwfHx8fDE3Njc5NDg1MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wagyu burger"
-    },
-    {
-      "id": "menu-lemon-tart",
-      "description": "A slice of lemon tart with a brûlée top.",
-      "imageUrl": "https://images.unsplash.com/photo-1630151318455-b041dcd48d6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGVtb24lMjB0YXJ0fGVufDB8fHx8MTc2NzgyNDg2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "lemon tart"
-    },
-    {
-      "id": "menu-gelato",
-      "description": "Three scoops of artisanal gelato.",
-      "imageUrl": "https://images.unsplash.com/photo-1593410974855-87ab9de04bb5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnZWxhdG8lMjBzY29vcHN8ZW58MHx8fHwxNzY3OTQ4NTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "gelato scoops"
-    },
-    {
       "id": "menu-old-fashioned",
       "description": "A smoked old fashioned cocktail.",
-      "imageUrl": "https://images.unsplash.com/photo-1678862656842-1961c061751e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxvbGQlMjBmYXNoaW9uZWR8ZW58MHx8fHwxNzY3ODg1OTI2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1678862656842-1961c061751e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxvbGQlMjBmYXNoaW9uZWR8ZW58MHx8fHwxNzY3ODg1OTI2fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "old fashioned"
     },
     {

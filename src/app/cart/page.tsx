@@ -1,5 +1,5 @@
 'use client';
-import { useCart } from '@/hooks/use-cart.tsx';
+import { useCart } from '@/hooks/use-cart';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -8,9 +8,18 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
 import { Trash2, ShoppingCart } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function CartPage() {
   const { cartItems, cartCount, cartTotal, updateQuantity, removeFromCart } = useCart();
+  const { toast } = useToast();
+
+  const handleCheckout = () => {
+    toast({
+      title: 'Coming Soon!',
+      description: 'The checkout process is not yet implemented.',
+    });
+  };
 
   if (cartCount === 0) {
     return (
@@ -18,7 +27,7 @@ export default function CartPage() {
         <ShoppingCart className="mx-auto h-24 w-24 text-muted-foreground" />
         <h1 className="mt-8 font-headline text-4xl md:text-5xl font-bold">Your Cart is Empty</h1>
         <p className="mt-4 max-w-xl mx-auto text-lg text-muted-foreground">
-          Looks like you haven't added any masterpieces to your cart yet.
+          Looks like you haven\'t added any masterpieces to your cart yet.
         </p>
         <Button asChild size="lg" className="mt-8">
           <Link href="/menu">Explore the Menu</Link>
@@ -98,7 +107,7 @@ export default function CartPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button size="lg" className="w-full">Proceed to Checkout</Button>
+              <Button size="lg" className="w-full" onClick={handleCheckout}>Proceed to Checkout</Button>
             </CardFooter>
           </Card>
         </div>

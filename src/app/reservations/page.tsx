@@ -8,7 +8,7 @@ export default function ReservationsPage() {
           Reserve Your Table
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Book your experience at Culinary Canvas. For parties larger than 8,
+          Book your experience at Velvet Table. For parties larger than 8,
           please contact us directly. We look forward to welcoming you.
         </p>
       </div>

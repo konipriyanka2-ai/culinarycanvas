@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone, Twitter, Instagram, Facebook } from "lucide-react";
+import { VelvetTableLogo } from "./logo";
 
 export function Footer() {
   return (
@@ -8,7 +9,10 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8 text-center md:text-left">
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block">
-              <h3 className="font-headline text-2xl font-bold">Culinary Canvas</h3>
+               <div className="flex items-center space-x-2">
+                <VelvetTableLogo className="h-8 w-8" />
+                <h3 className="font-headline text-2xl font-bold">Velvet Table</h3>
+              </div>
             </Link>
             <p className="text-muted-foreground max-w-md mx-auto md:mx-0">
               An immersive restaurant experience where every dish is a masterpiece.
@@ -33,16 +37,16 @@ export function Footer() {
               <Phone className="h-4 w-4 shrink-0" />
               <span>(123) 456-7890</span>
             </a>
-            <a href="mailto:contact@culinarycanvas.com" className="flex items-center justify-center md:justify-start gap-2 text-muted-foreground hover:text-primary">
+            <a href="mailto:contact@velvettable.com" className="flex items-center justify-center md:justify-start gap-2 text-muted-foreground hover:text-primary">
               <Mail className="h-4 w-4 shrink-0" />
-              <span>contact@culinarycanvas.com</span>
+              <span>contact@velvettable.com</span>
             </a>
           </div>
         </div>
         
         <div className="mt-8 pt-8 border-t flex flex-col md:flex-row items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Culinary Canvas. All rights reserved.
+            © {new Date().getFullYear()} Velvet Table. All rights reserved.
           </p>
           <div className="flex gap-4 mt-4 md:mt-0">
             <Link href="#" className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5"/></Link>

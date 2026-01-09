@@ -11,7 +11,7 @@ export default function Home() {
   const heroImage = PlaceHolderImages.get('hero');
   const storyImage1 = PlaceHolderImages.get('story-1');
   const storyImage2 = PlaceHolderImages.get('story-2');
-  const featuredDishes = menuData.slice(0, 3);
+  const featuredDishes = menuData.filter(d => ['3', '17', '18'].includes(d.id));
 
   return (
     <div className="flex flex-col">
@@ -30,7 +30,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
           <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight">
-            Culinary Canvas
+            Velvet Table
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl text-stone-200">
             Where every dish is a masterpiece and every meal is an experience.
@@ -55,7 +55,7 @@ export default function Home() {
                 Our Philosophy
               </h2>
               <p className="text-muted-foreground text-lg">
-                At Culinary Canvas, we believe that food is an art form. Our
+                At Velvet Table, we believe that food is an art form. Our
                 journey began with a simple vision: to transform the finest
                 ingredients into edible masterpieces. We source locally, cook
                 with passion, and present each dish with creative flair.

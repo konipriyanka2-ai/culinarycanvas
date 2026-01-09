@@ -7,6 +7,7 @@ import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { VelvetTableLogo } from './logo';
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -28,7 +29,8 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent side="left">
         <Link href="/" className="mb-8 flex items-center" onClick={() => setOpen(false)}>
-          <span className="font-headline text-xl font-bold">Culinary Canvas</span>
+           <VelvetTableLogo className="h-8 w-8 mr-2" />
+          <span className="font-headline text-xl font-bold">Velvet Table</span>
         </Link>
         <nav className="flex flex-col space-y-6">
           {routes.map((route) => (

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { MobileNav } from './mobile-nav';
 import { MainNav } from './main-nav';
 import { CartIcon } from './cart-icon';
+import { VelvetTableLogo } from './logo';
 
 export function Header() {
   return (
@@ -12,8 +13,9 @@ export function Header() {
         </div>
         <div className="flex items-center space-x-2 md:mr-6">
           <Link href="/" className="flex items-center space-x-2">
+             <VelvetTableLogo className="h-8 w-8" />
             <span className="font-headline text-2xl font-bold tracking-wide">
-              Culinary Canvas
+              Velvet Table
             </span>
           </Link>
         </div>

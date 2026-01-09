@@ -4,7 +4,7 @@
 
 import {useState} from 'react';
 import {type Dish} from './menu-data';
-import {useCart} from '@/hooks/use-cart';
+import {useCart} from '@/hooks/use-cart.tsx';
 import {Button} from '@/components/ui/button';
 import {ShoppingCart, Check} from 'lucide-react';
 

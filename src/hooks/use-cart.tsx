@@ -1,8 +1,14 @@
 'use client';
 
-import {createContext, useContext, useState, ReactNode, useCallback} from 'react';
-import {type Dish} from '@/app/menu/menu-data';
-import {useToast} from './use-toast';
+import {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  useCallback,
+} from 'react';
+import { type Dish } from '@/app/menu/menu-data';
+import { useToast } from './use-toast';
 
 export interface CartItem extends Dish {
   quantity: number;
@@ -20,20 +26,20 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export function CartProvider({children}: {children: ReactNode}) {
+export function CartProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const {toast} = useToast();
+  const { toast } = useToast();
 
   const addToCart = useCallback(
     (dish: Dish) => {
-      setCartItems(prevItems => {
-        const existingItem = prevItems.find(item => item.id === dish.id);
+      setCartItems((prevItems) => {
+        const existingItem = prevItems.find((item) => item.id === dish.id);
         if (existingItem) {
-          return prevItems.map(item =>
-            item.id === dish.id ? {...item, quantity: item.quantity + 1} : item
+          return prevItems.map((item) =>
+            item.id === dish.id ? { ...item, quantity: item.quantity + 1 } : item
           );
         }
-        return [...prevItems, {...dish, quantity: 1}];
+        return [...prevItems, { ...dish, quantity: 1 }];
       });
       toast({
         title: 'Added to cart',
@@ -44,18 +50,23 @@ export function CartProvider({children}: {children: ReactNode}) {
   );
 
   const removeFromCart = useCallback((dishId: string) => {
-    setCartItems(prevItems => prevItems.filter(item => item.id !== dishId));
+    setCartItems((prevItems) => prevItems.filter((item) => item.id !== dishId));
   }, []);
 
-  const updateQuantity = useCallback((dishId: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeFromCart(dishId);
-    } else {
-      setCartItems(prevItems =>
-        prevItems.map(item => (item.id === dishId ? {...item, quantity} : item))
-      );
-    }
-  }, [removeFromCart]);
+  const updateQuantity = useCallback(
+    (dishId: string, quantity: number) => {
+      if (quantity <= 0) {
+        removeFromCart(dishId);
+      } else {
+        setCartItems((prevItems) =>
+          prevItems.map((item) =>
+            item.id === dishId ? { ...item, quantity } : item
+          )
+        );
+      }
+    },
+    [removeFromCart]
+  );
 
   const clearCart = useCallback(() => {
     setCartItems([]);
@@ -78,7 +89,11 @@ export function CartProvider({children}: {children: ReactNode}) {
     cartTotal,
   };
 
-  return <CartContext.Provider value={cartContextValue}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider value={cartContextValue}>
+      {children}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart() {

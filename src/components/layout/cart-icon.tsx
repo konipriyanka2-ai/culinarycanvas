@@ -1,7 +1,7 @@
 // This file is machine-generated - edit at your own risk!
 
 'use client';
-import {useCart} from '@/hooks/use-cart';
+import {useCart} from '@/hooks/use-cart.tsx';
 import Link from 'next/link';
 import {Button} from '@/components/ui/button';
 import {ShoppingCart} from 'lucide-react';

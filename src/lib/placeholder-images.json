@@ -53,6 +53,54 @@
       "description": "A refreshing and colorful cocktail in a tall glass, garnished with a lime wedge.",
       "imageUrl": "https://images.unsplash.com/photo-1746588394961-923aeda3f158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjcmFmdCUyMGNvY2t0YWlsfGVufDB8fHx8MTc2Nzk0NjQwMnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "craft cocktail"
+    },
+    {
+      "id": "menu-cheese-plate",
+      "description": "A beautiful artisan cheese platter with fruits, nuts, and crackers.",
+      "imageUrl": "https://images.unsplash.com/photo-1700760933443-84ef4f5feac4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjaGVlc2UlMjBwbGF0dGVyfGVufDB8fHx8MTc2Nzg3OTU1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cheese platter"
+    },
+    {
+      "id": "menu-tomato-soup",
+      "description": "A bowl of creamy tomato soup with basil garnish.",
+      "imageUrl": "https://images.unsplash.com/photo-1620791144170-8a443bf37a33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0b21hdG8lMjBzb3VwfGVufDB8fHx8MTc2NzkzMDc5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tomato soup"
+    },
+    {
+      "id": "menu-risotto",
+      "description": "A plate of creamy mushroom risotto with parmesan.",
+      "imageUrl": "https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtdXNocm9vbSUyMHJpc290dG98ZW58MHx8fHwxNzY3OTQ3MDM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mushroom risotto"
+    },
+    {
+      "id": "menu-pork-belly",
+      "description": "Crispy skin pork belly with apple puree.",
+      "imageUrl": "https://images.unsplash.com/photo-1623130161074-1ec8ec4abaa0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwb3JrJTIwYmVsbHl8ZW58MHx8fHwxNzY3OTQ3MDM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pork belly"
+    },
+    {
+      "id": "menu-tiramisu",
+      "description": "A slice of delicious tiramisu on a plate.",
+      "imageUrl": "https://images.unsplash.com/photo-1710106519622-8c49d0bcff2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0aXJhbWlzdSUyMGRlc3NlcnR8ZW58MHx8fHwxNzY3OTQ3MDM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tiramisu dessert"
+    },
+    {
+      "id": "menu-panna-cotta",
+      "description": "Vanilla panna cotta with a berry coulis.",
+      "imageUrl": "https://images.unsplash.com/photo-1569197341600-ed69ff90dad9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYW5uYSUyMGNvdHRhfGVufDB8fHx8MTc2Nzk0NzAzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "panna cotta"
+    },
+    {
+      "id": "menu-spritz",
+      "description": "An Aperol spritz cocktail in a wine glass.",
+      "imageUrl": "https://images.unsplash.com/photo-1651504616931-269fc88d9cd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcGVyb2wlMjBzcHJpdHp8ZW58MHx8fHwxNzY3ODg1OTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "aperol spritz"
+    },
+    {
+      "id": "menu-espresso-martini",
+      "description": "An espresso martini in a coupe glass with coffee beans.",
+      "imageUrl": "https://images.unsplash.com/photo-1654002300319-6c882ad161ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlc3ByZXNzbyUyMG1hcnRpbml8ZW58MHx8fHwxNzY3ODg1OTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "espresso martini"
     }
   ]
 }

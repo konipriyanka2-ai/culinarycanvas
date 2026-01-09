@@ -158,3 +158,5 @@ function DishCard({ dish }: { dish: Dish }) {
     </Card>
   );
 }
+
+    

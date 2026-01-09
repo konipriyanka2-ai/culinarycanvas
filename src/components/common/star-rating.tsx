@@ -21,3 +21,5 @@ export function StarRating({ rating = 0, totalStars = 5, className }: StarRating
     </div>
   );
 }
+
+    

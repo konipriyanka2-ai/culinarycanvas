@@ -8,9 +8,9 @@ import { StarRating } from '@/components/common/star-rating';
 import { ArrowRight } from 'lucide-react';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
-  const storyImage1 = PlaceHolderImages.find((img) => img.id === 'story-1');
-  const storyImage2 = PlaceHolderImages.find((img) => img.id === 'story-2');
+  const heroImage = PlaceHolderImages.get('hero');
+  const storyImage1 = PlaceHolderImages.get('story-1');
+  const storyImage2 = PlaceHolderImages.get('story-2');
   const featuredDishes = menuData.slice(0, 3);
 
   return (
@@ -129,7 +129,7 @@ export default function Home() {
 }
 
 function DishCard({ dish }: { dish: Dish }) {
-  const image = PlaceHolderImages.find((img) => img.id === dish.imageId);
+  const image = PlaceHolderImages.get(dish.imageId);
   return (
     <Card className="text-left overflow-hidden transform hover:scale-105 transition-transform duration-300">
       {image && (

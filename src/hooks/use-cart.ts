@@ -1,5 +1,3 @@
-// This file is machine-generated - edit at your own risk!
-
 'use client';
 
 import {createContext, useContext, useState, ReactNode, useCallback} from 'react';

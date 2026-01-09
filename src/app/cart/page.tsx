@@ -1,5 +1,3 @@
-// This file is machine-generated - edit at your own risk!
-
 'use client';
 import { useCart } from '@/hooks/use-cart';
 import Image from 'next/image';
@@ -41,7 +39,7 @@ export default function CartPage() {
       <div className="grid lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-4">
           {cartItems.map(item => {
-            const image = PlaceHolderImages.find(img => img.id === item.imageId);
+            const image = PlaceHolderImages.get(item.imageId);
             return (
               <Card key={item.id} className="flex items-center p-4">
                 {image && (

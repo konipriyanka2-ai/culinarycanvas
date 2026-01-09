@@ -40,7 +40,7 @@ export default function MenuPage() {
 }
 
 function DishCard({ dish }: { dish: Dish }) {
-  const image = PlaceHolderImages.find((img) => img.id === dish.imageId);
+  const image = PlaceHolderImages.get(dish.imageId);
   return (
     <Card className="flex flex-col text-left overflow-hidden h-full border-2 border-transparent hover:border-primary transition-all duration-300 shadow-md hover:shadow-xl">
       {image && (

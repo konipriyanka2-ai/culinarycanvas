@@ -7,4 +7,8 @@ export type ImagePlaceholder = {
   imageHint: string;
 };
 
-export const PlaceHolderImages: ImagePlaceholder[] = data.placeholderImages;
+const allImages: ImagePlaceholder[] = data.placeholderImages;
+
+export const PlaceHolderImages = new Map<string, ImagePlaceholder>(
+    allImages.map(img => [img.id, img])
+);

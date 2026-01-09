@@ -1,0 +1,53 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Menu } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+export function MobileNav() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const routes = [
+    { href: '/', label: 'Home' },
+    { href: '/menu', label: 'Menu' },
+    { href: '/reservations', label: 'Reservations' },
+    { href: '/recommendations', label: 'AI Recs' },
+  ];
+
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon">
+          <Menu className="h-6 w-6" />
+          <span className="sr-only">Toggle Menu</span>
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left">
+        <Link href="/" className="mb-8 flex items-center" onClick={() => setOpen(false)}>
+          <span className="font-headline text-xl font-bold">Culinary Canvas</span>
+        </Link>
+        <nav className="flex flex-col space-y-6">
+          {routes.map((route) => (
+            <Link
+              key={route.href}
+              href={route.href}
+              onClick={() => setOpen(false)}
+              className={cn(
+                'text-xl font-medium transition-colors hover:text-primary',
+                pathname === route.href
+                  ? 'text-primary'
+                  : 'text-foreground'
+              )}
+            >
+              {route.label}
+            </Link>
+          ))}
+        </nav>
+      </SheetContent>
+    </Sheet>
+  );
+}

@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A wide shot of a restaurant's warm and inviting interior during the evening.",
+      "imageUrl": "https://images.unsplash.com/photo-1538334421852-687c439c92f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmVzdGF1cmFudCUyMGludGVyaW9yfGVufDB8fHx8MTc2Nzg3MzAxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant interior"
+    },
+    {
+      "id": "story-1",
+      "description": "A close-up shot of a chef meticulously plating a dish.",
+      "imageUrl": "https://images.unsplash.com/photo-1548285181-3103ce5d3db2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaGVmJTIwcGxhdGluZ3xlbnwwfHx8fDE3Njc4NjM2NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chef plating"
+    },
+    {
+      "id": "story-2",
+      "description": "A vibrant photo of fresh, colorful vegetables on a wooden table.",
+      "imageUrl": "https://images.unsplash.com/photo-1760445529098-949fcfc7c9a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmcmVzaCUyMGluZ3JlZGllbnRzfGVufDB8fHx8MTc2Nzg5NTI5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh ingredients"
+    },
+    {
+      "id": "menu-bruschetta",
+      "description": "Classic Italian bruschetta with ripe tomatoes, basil, and garlic on toasted bread.",
+      "imageUrl": "https://images.unsplash.com/photo-1598309141235-06d295271f81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicnVzY2hldHRhJTIwYXBwZXRpemVyfGVufDB8fHx8MTc2Nzk0NjQwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bruschetta appetizer"
+    },
+    {
+      "id": "menu-steak",
+      "description": "A perfectly grilled steak served with roasted potatoes and asparagus.",
+      "imageUrl": "https://images.unsplash.com/photo-1558030137-a56c1b004fa3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncmlsbGVkJTIwc3RlYWt8ZW58MHx8fHwxNzY3OTAxNTE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grilled steak"
+    },
+    {
+      "id": "menu-salmon",
+      "description": "Pan-seared salmon with a lemon-dill sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzZWFyZWQlMjBzYWxtb258ZW58MHx8fHwxNzY3ODQyMzI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "seared salmon"
+    },
+    {
+      "id": "menu-pasta",
+      "description": "Spaghetti carbonara with creamy egg sauce and pancetta.",
+      "imageUrl": "https://images.unsplash.com/photo-1584737513111-db1a50cf0c69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJib25hcmElMjBwYXN0YXxlbnwwfHx8fDE3Njc5NDY0MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "carbonara pasta"
+    },
+    {
+      "id": "menu-cake",
+      "description": "A rich slice of chocolate lava cake with a molten center, dusted with powdered sugar.",
+      "imageUrl": "https://images.unsplash.com/photo-1576618148423-df549bcb6972?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaG9jb2xhdGUlMjBjYWtlfGVufDB8fHx8MTc2NzkwOTUyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate cake"
+    },
+    {
+      "id": "menu-cocktail",
+      "description": "A refreshing and colorful cocktail in a tall glass, garnished with a lime wedge.",
+      "imageUrl": "https://images.unsplash.com/photo-1746588394961-923aeda3f158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjcmFmdCUyMGNvY2t0YWlsfGVufDB8fHx8MTc2Nzk0NjQwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "craft cocktail"
+    }
+  ]
 }

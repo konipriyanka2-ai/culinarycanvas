@@ -27,7 +27,7 @@ export default function CartPage() {
         <ShoppingCart className="mx-auto h-24 w-24 text-muted-foreground" />
         <h1 className="mt-8 font-headline text-4xl md:text-5xl font-bold">Your Cart is Empty</h1>
         <p className="mt-4 max-w-xl mx-auto text-lg text-muted-foreground">
-          Looks like you haven\'t added any masterpieces to your cart yet.
+          Looks like you haven't added any masterpieces to your cart yet.
         </p>
         <Button asChild size="lg" className="mt-8">
           <Link href="/menu">Explore the Menu</Link>

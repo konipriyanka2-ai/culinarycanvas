@@ -4,6 +4,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { StarRating } from '@/components/common/star-rating';
+import { AddToCartButton } from './add-to-cart-button';
 
 export default function MenuPage() {
   const categories: Dish['category'][] = ['Appetizers', 'Mains', 'Desserts', 'Drinks'];
@@ -64,8 +65,9 @@ function DishCard({ dish }: { dish: Dish }) {
       <CardContent className="flex-grow">
         <CardDescription>{dish.description}</CardDescription>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="flex items-center justify-between">
         <p className="font-semibold text-xl text-primary">${dish.price}</p>
+        <AddToCartButton dish={dish} />
       </CardFooter>
     </Card>
   );

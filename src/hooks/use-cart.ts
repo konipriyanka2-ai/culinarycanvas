@@ -68,21 +68,17 @@ export function CartProvider({children}: {children: ReactNode}) {
     0
   );
 
-  return (
-    <CartContext.Provider
-      value={{
-        cartItems,
-        addToCart,
-        removeFromCart,
-        updateQuantity,
-        clearCart,
-        cartCount,
-        cartTotal,
-      }}
-    >
-      {children}
-    </CartContext.Provider>
-  );
+  const cartContextValue: CartContextType = {
+    cartItems,
+    addToCart,
+    removeFromCart,
+    updateQuantity,
+    clearCart,
+    cartCount,
+    cartTotal,
+  };
+
+  return <CartContext.Provider value={cartContextValue}>{children}</CartContext.Provider>;
 }
 
 export function useCart() {

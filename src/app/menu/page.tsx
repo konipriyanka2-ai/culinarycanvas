@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import { menuData, type Dish } from './menu-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -5,6 +9,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { StarRating } from '@/components/common/star-rating';
 import { AddToCartButton } from './add-to-cart-button';
+import { cn } from '@/lib/utils';
 
 export default function MenuPage() {
   const cuisines: Dish['cuisine'][] = [
@@ -34,19 +39,92 @@ export default function MenuPage() {
           ))}
         </TabsList>
         
-        {cuisines.map((cuisine) => (
-          <TabsContent key={cuisine} value={cuisine}>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-              {menuData.filter((dish) => dish.cuisine === cuisine).map((dish) => (
-                <DishCard key={dish.id} dish={dish} />
-              ))}
-            </div>
-          </TabsContent>
-        ))}
+        {cuisines.map((cuisine) => {
+          const dishes = menuData.filter((dish) => dish.cuisine === cuisine);
+          const vegDishes = dishes.filter(d => d.diet === 'Veg');
+          const nonVegDishes = dishes.filter(d => d.diet === 'Non-Veg');
+
+          return (
+            <TabsContent key={cuisine} value={cuisine}>
+              <CuisineMenu
+                cuisineName={cuisine}
+                vegDishes={vegDishes}
+                nonVegDishes={nonVegDishes}
+              />
+            </TabsContent>
+          )
+        })}
       </Tabs>
     </div>
   );
 }
+
+function CuisineMenu({ cuisineName, vegDishes, nonVegDishes }: { cuisineName: string, vegDishes: Dish[], nonVegDishes: Dish[] }) {
+  const [activeTab, setActiveTab] = useState('all');
+
+  const allDishes = [...vegDishes, ...nonVegDishes];
+  
+  const getTabDishes = () => {
+    switch (activeTab) {
+      case 'veg':
+        return vegDishes;
+      case 'non-veg':
+        return nonVegDishes;
+      default:
+        return allDishes;
+    }
+  }
+
+  const dishesToShow = getTabDishes();
+
+  return (
+    <div>
+       <div className="flex justify-center mb-8">
+          <div className="inline-flex rounded-md shadow-sm bg-muted p-1">
+            <button
+              onClick={() => setActiveTab('all')}
+              className={cn(
+                "px-4 py-2 text-sm font-medium rounded-l-md transition-colors",
+                activeTab === 'all' ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+              )}
+            >
+              All
+            </button>
+            <button
+              onClick={() => setActiveTab('veg')}
+              className={cn(
+                "px-4 py-2 text-sm font-medium transition-colors",
+                activeTab === 'veg' ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+              )}
+            >
+              Veg
+            </button>
+            <button
+              onClick={() => setActiveTab('non-veg')}
+              className={cn(
+                "px-4 py-2 text-sm font-medium rounded-r-md transition-colors",
+                activeTab === 'non-veg' ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+              )}
+            >
+              Non-Veg
+            </button>
+          </div>
+        </div>
+      {dishesToShow.length > 0 ? (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          {dishesToShow.map((dish) => (
+            <DishCard key={dish.id} dish={dish} />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-16">
+          <p className="text-muted-foreground text-lg">No dishes available in this category.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 
 function DishCard({ dish }: { dish: Dish }) {
   const image = PlaceHolderImages.get(dish.imageId);
@@ -81,5 +159,3 @@ function DishCard({ dish }: { dish: Dish }) {
     </Card>
   );
 }
-
-    

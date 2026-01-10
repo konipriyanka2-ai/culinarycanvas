@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -11,7 +12,7 @@ export function MainNav({
   const pathname = usePathname();
   const routes = [
     { href: '/menu', label: 'Menu' },
-    { href: '/offers', label: 'Offers' },
+    { href: '/rewards', label: 'Rewards' },
     { href: '/ask-the-chef', label: 'Ask the Chef' },
   ];
 
@@ -37,3 +38,5 @@ export function MainNav({
     </nav>
   );
 }
+
+    

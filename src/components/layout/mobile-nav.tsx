@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -22,7 +23,7 @@ export function MobileNav() {
     { href: '/', label: 'Home' },
     { href: '/menu', label: 'Menu' },
     { href: '/reservations', label: 'Reservations' },
-    { href: '/offers', label: 'Offers' },
+    { href: '/rewards', label: 'Rewards' },
     { href: '/ask-the-chef', label: 'Ask the Chef' },
   ];
 
@@ -63,3 +64,5 @@ export function MobileNav() {
     </Sheet>
   );
 }
+
+    

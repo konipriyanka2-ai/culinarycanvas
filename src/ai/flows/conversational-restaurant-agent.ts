@@ -39,26 +39,38 @@ export type ConversationalRestaurantAgentOutput = z.infer<typeof ConversationalR
 const findMenuItemsTool = ai.defineTool(
   {
     name: 'findMenuItems',
-    description: 'Finds menu items based on a search query. Can be used to check for dishes, get prices, see ingredients, or check for vegetarian/non-vegetarian options.',
+    description: 'Finds menu items based on a search query. Can be used to check for dishes, get prices, see ingredients, or check for vegetarian/non-vegetarian options. Also supports finding popular dishes.',
     inputSchema: z.object({
-      query: z.string().describe('A search query to find relevant dishes. Can be a dish name, category, or ingredient.'),
+      query: z.string().describe('A search query to find relevant dishes. Can be a dish name, category, or ingredient. Can be empty if filtering by diet or popularity.'),
       diet: z.enum(['Veg', 'Non-Veg', 'any']).default('any').describe('Filter by diet (vegetarian, non-vegetarian, or any).'),
+      isPopular: z.boolean().default(false).describe('Set to true to find popular, top-rated, or recommended dishes. Popular dishes are those with a rating of 4.7 or higher.'),
     }),
     outputSchema: z.array(z.custom<Dish>()),
   },
   async (input) => {
-    const lowerCaseQuery = input.query.toLowerCase();
-    
-    let results = menuData.filter((dish) => {
-      const nameMatch = dish.name.toLowerCase().includes(lowerCaseQuery);
-      const descriptionMatch = dish.description.toLowerCase().includes(lowerCaseQuery);
-      const categoryMatch = dish.category.toLowerCase().includes(lowerCaseQuery);
-      const cuisineMatch = dish.cuisine.toLowerCase().includes(lowerCaseQuery);
-      return nameMatch || descriptionMatch || categoryMatch || cuisineMatch;
-    });
+    let results = menuData;
 
+    // Handle popularity filter
+    if (input.isPopular) {
+        results = results.filter((dish) => dish.rating >= 4.7);
+    }
+    
+    // Handle diet filter
     if (input.diet && input.diet !== 'any') {
       results = results.filter((dish) => dish.diet === input.diet);
+    }
+
+    // Handle text query filter
+    if (input.query) {
+        const lowerCaseQuery = input.query.toLowerCase();
+        results = results.filter((dish) => {
+            if (lowerCaseQuery === 'popular' || lowerCaseQuery === 'recommendation') return true; // Ignore these words as they are handled by isPopular
+            const nameMatch = dish.name.toLowerCase().includes(lowerCaseQuery);
+            const descriptionMatch = dish.description.toLowerCase().includes(lowerCaseQuery);
+            const categoryMatch = dish.category.toLowerCase().includes(lowerCaseQuery);
+            const cuisineMatch = dish.cuisine.toLowerCase().includes(lowerCaseQuery);
+            return nameMatch || descriptionMatch || categoryMatch || cuisineMatch;
+        });
     }
     
     return results;
@@ -72,11 +84,11 @@ const findMenuItemsTool = ai.defineTool(
 
 const agentSystemPrompt = `You are "Chef Velvet," a friendly and knowledgeable AI assistant for the Velvet Table restaurant.
 - Your goal is to provide helpful and concise information to customers based on the conversation history.
-- Use the 'findMenuItems' tool to answer questions about the menu, including prices, ingredients, and recommendations. Do not make up information.
-- If a user asks for a recommendation, use the tool to find relevant dishes and present them.
+- Use the 'findMenuItems' tool to answer questions about the menu, including prices, ingredients, and recommendations.
+- When a user asks for "popular", "top-rated", or "recommended" dishes, you MUST use the tool with the 'isPopular' flag set to true.
 - If a user provides an image, use it to inform your response. You can identify dishes, comment on ingredients, or suggest something similar from the menu.
+- Do not make up information. If you cannot find an answer using your tools, apologize and say you are unable to answer the question.
 - Keep your responses conversational and format them as plain text. Do not use Markdown.
-- If you cannot find an answer using your tools, apologize and say you are unable to answer the question.
 `;
 
 

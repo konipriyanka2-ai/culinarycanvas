@@ -1,4 +1,4 @@
-import { ReservationForm } from "./reservation-form";
+import { ReservationFormLoader } from "./reservation-form-loader";
 
 export default function ReservationsPage() {
   return (
@@ -12,7 +12,7 @@ export default function ReservationsPage() {
           please contact us directly. We look forward to welcoming you.
         </p>
       </div>
-      <ReservationForm />
+      <ReservationFormLoader />
     </div>
   );
 }

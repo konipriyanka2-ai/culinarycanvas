@@ -117,7 +117,7 @@
     {
       "id": "menu-elote",
       "description": "Mexican street corn, Elote, with cheese and spices.",
-      "imageUrl": "https://images.unsplash.com/photo-1613585270345-5ddf6a78b7af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlbG90ZSUyMGNvcm58ZW58MHx8fHwxNzY4MDI5OTg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1613585270345-5ddf6a78b7af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHhlbG90ZSUyMGNvcm58ZW58MHx8fHwxNzY4MDI5OTg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "elote corn"
     },
     {
@@ -447,7 +447,7 @@
     {
       "id": "menu-dal-makhani",
       "description": "Creamy dal makhani.",
-      "imageUrl": "https://picsum.photos/seed/dalmakhani/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1695424754859-a886a111e353?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxEYWwlMjBNYWtoYW5pfGVufDB8fHx8MTc2ODMyNDAzOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dal makhani"
     },
     {
@@ -477,7 +477,7 @@
     {
       "id": "menu-rogan-josh",
       "description": "A bowl of lamb rogan josh.",
-      "imageUrl": "https://picsum.photos/seed/roganjosh/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1678580608991-3829a997e06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxSb2dhbiUyMEpvc2h8ZW58MHx8fHwxNzY4MzI0MDM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "rogan josh"
     },
     {
@@ -728,8 +728,8 @@
     },
     {
       "id": "menu-pad-see-ew",
-      "description": "A plate of pad see ew noodles.",
-      "imageUrl": "https://picsum.photos/seed/padseeew/600/400",
+      "description": "Stir-fried wide rice noodles with Chinese broccoli, egg, and a sweet soy sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1631292784018-6c33596e3868?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxQYWQlMjBTZWUlMjBFd3xlbnwwfHx8fDE3NjgzMjQwMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pad see ew"
     },
     {
@@ -765,7 +765,7 @@
     {
       "id": "menu-kanom-krok",
       "description": "Thai kanom krok dessert.",
-      "imageUrl": "https://picsum.photos/seed/kanomkrok/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1699927649539-74a008a03f42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxLYW5vbSUyMEtyb2t8ZW58MHx8fHwxNzY4MzI0MDM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kanom krok"
     },
     {
@@ -830,8 +830,8 @@
     },
     {
       "id": "menu-coq-au-vin",
-      "description": "A bowl of coq au vin.",
-      "imageUrl": "https://picsum.photos/seed/coqauvin/600/400",
+      "description": "Chicken braised with wine, mushrooms, and garlic.",
+      "imageUrl": "https://images.unsplash.com/photo-1627918512248-2615a2e58a27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxDb3ElMjBhdSUyMFZpbnxlbnwwfHx8fDE3NjgzMjQwMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "coq au vin"
     },
     {

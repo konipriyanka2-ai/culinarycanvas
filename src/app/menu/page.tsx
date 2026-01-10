@@ -9,7 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { StarRating } from '@/components/common/star-rating';
 import { AddToCartButton } from './add-to-cart-button';
 import { cn } from '@/lib/utils';
-import { Award } from 'lucide-react';
+import { Award, Search } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 export default function MenuPage() {
   const cuisines: Dish['cuisine'][] = [
@@ -22,6 +23,7 @@ export default function MenuPage() {
     'French',
     'Chinese',
   ];
+  const [searchQuery, setSearchQuery] = useState('');
 
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
@@ -34,7 +36,16 @@ export default function MenuPage() {
 
       <Tabs defaultValue="Italian" className="w-full">
         <div className="sticky top-20 z-40 bg-background/80 backdrop-blur-sm py-4 -mt-4">
-          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 h-auto mb-4">
+          <div className="relative mb-4">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input
+              placeholder="Search dishes..."
+              className="pl-10"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 h-auto">
             {cuisines.map((cuisine) => (
               <TabsTrigger key={cuisine} value={cuisine}>{cuisine}</TabsTrigger>
             ))}
@@ -42,14 +53,33 @@ export default function MenuPage() {
         </div>
         
         {cuisines.map((cuisine) => {
-          const dishes = menuData.filter((dish) => dish.cuisine === cuisine);
+          const dishes = menuData.filter((dish) => {
+            if (dish.cuisine !== cuisine) return false;
+            if (!searchQuery) return true;
+            const lowerCaseQuery = searchQuery.toLowerCase();
+            return (
+              dish.name.toLowerCase().includes(lowerCaseQuery) ||
+              dish.description.toLowerCase().includes(lowerCaseQuery) ||
+              dish.category.toLowerCase().includes(lowerCaseQuery)
+            );
+          });
+
           const vegDishes = dishes.filter(d => d.diet === 'Veg');
           const nonVegDishes = dishes.filter(d => d.diet === 'Non-Veg');
+          
+          if (dishes.length === 0 && searchQuery) {
+            return (
+              <TabsContent key={cuisine} value={cuisine} className="mt-8 text-center py-16">
+                <p className="text-muted-foreground text-lg">No dishes found for "{searchQuery}" in {cuisine} cuisine.</p>
+              </TabsContent>
+            )
+          }
 
           return (
             <TabsContent key={cuisine} value={cuisine} className="mt-8">
               <CuisineMenu
                 cuisineName={cuisine}
+                allDishes={dishes}
                 vegDishes={vegDishes}
                 nonVegDishes={nonVegDishes}
               />
@@ -61,11 +91,9 @@ export default function MenuPage() {
   );
 }
 
-function CuisineMenu({ cuisineName, vegDishes, nonVegDishes }: { cuisineName: string, vegDishes: Dish[], nonVegDishes: Dish[] }) {
+function CuisineMenu({ cuisineName, allDishes, vegDishes, nonVegDishes }: { cuisineName: string, allDishes: Dish[], vegDishes: Dish[], nonVegDishes: Dish[] }) {
   const [activeTab, setActiveTab] = useState('all');
 
-  const allDishes = [...vegDishes, ...nonVegDishes].sort((a,b) => a.name.localeCompare(b.name));
-  
   const getTabDishes = () => {
     switch (activeTab) {
       case 'veg':
@@ -73,7 +101,7 @@ function CuisineMenu({ cuisineName, vegDishes, nonVegDishes }: { cuisineName: st
       case 'non-veg':
         return nonVegDishes;
       default:
-        return allDishes;
+        return allDishes.sort((a, b) => a.name.localeCompare(b.name));
     }
   }
 

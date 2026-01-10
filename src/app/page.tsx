@@ -6,6 +6,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { menuData, type Dish } from './menu/menu-data';
 import { StarRating } from '@/components/common/star-rating';
 import { ArrowRight } from 'lucide-react';
+import { FeedbackForm } from '@/components/common/feedback-form';
+import { Testimonials } from '@/components/common/testimonials';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.get('hero');
@@ -122,6 +124,25 @@ export default function Home() {
           <Button asChild size="lg" className="mt-12">
             <Link href="/menu">Explore Full Menu <ArrowRight className="ml-2 h-5 w-5"/></Link>
           </Button>
+        </div>
+      </section>
+
+      {/* Testimonials & Feedback Section */}
+      <section className="py-16 lg:py-24 bg-background">
+        <div className="container mx-auto px-4">
+           <div className="text-center mb-12">
+            <h2 className="font-headline text-4xl lg:text-5xl font-bold">
+              From Our Guests
+            </h2>
+            <p className="text-muted-foreground text-lg mt-4 max-w-2xl mx-auto">
+              Hear what our patrons are saying about their Velvet Table experience.
+            </p>
+          </div>
+          <Testimonials />
+          <div className="max-w-2xl mx-auto mt-16">
+            <h3 className="font-headline text-3xl font-bold text-center mb-8">Share Your Experience</h3>
+            <FeedbackForm />
+          </div>
         </div>
       </section>
     </div>

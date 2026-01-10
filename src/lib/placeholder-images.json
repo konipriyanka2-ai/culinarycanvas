@@ -129,7 +129,7 @@
     {
       "id": "menu-churros",
       "description": "Freshly made churros with a chocolate dipping sauce.",
-      "imageUrl": "https://images.unsplash.com/photo-1593259141013-094191336c53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaHVycm9zfGVufDB8fHx8MTc2ODE4OTYyNnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1593259141013-094191336c53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaHVycm9zfGVufDB8fHx8MTc2ODE4OTYyNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "churros dessert"
     },
     {
@@ -501,7 +501,7 @@
     {
       "id": "menu-chole-bhature",
       "description": "A plate of chole bhature.",
-      "imageUrl": "https://images.unsplash.com/photo-1609345248749-5c12c7d95015?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaG9sZSUyMGJoYXR1cmV8ZW58MHx8fHwxNzY4NTQwOTM4fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1609345248749-5c12c7d95015?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaG9sZSUyMGJoYXR1cmV8ZW58MHx8fHwxNzY4NTQwOTM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chole bhature"
     },
     {
@@ -519,7 +519,7 @@
     {
       "id": "menu-kulfi",
       "description": "Pistachio kulfi dessert.",
-      "imageUrl": "https://images.unsplash.com/photo-1631292784018-b395180632d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrdWxmaXxlbnwwfHx8fDE3Njg1NDEwODl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1631292784018-b395180632d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrdWxmaXxlbnwwfHx8fDE3Njg1NDEwODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kulfi dessert"
     },
     {
@@ -597,7 +597,7 @@
     {
       "id": "menu-fish-tacos",
       "description": "Baja style fish tacos.",
-      "imageUrl": "https://images.unsplash.com/photo-1639732788326-8c460a37351a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaXNoJTIwdGFjb3N8ZW58MHx8fHwxNzY4NTQxODk5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1639732788326-8c460a37351a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaXNoJTIwdGFjb3N8ZW58MHx8fHwxNzY4NTQxODk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "fish tacos"
     },
     {
@@ -651,7 +651,7 @@
     {
       "id": "menu-buffalo-wings",
       "description": "A plate of buffalo wings.",
-      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidWZmYWxvJTIwd2luZ3N8ZW58MHx8fHwxNzY4NTQyNDg3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidWZmYWxvJTIwd2luZ3N8ZW58MHx8fHwxNzY4NTQyNDg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "buffalo wings"
     },
     {
@@ -663,13 +663,13 @@
     {
       "id": "menu-cheesesteak",
       "description": "A Philly cheesesteak sandwich.",
-      "imageUrl": "https://images.unsplash.com/photo-1542365887-1149961d1797?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaGlsbHklMjBjaGVlc2VzdGVha3xlbnwwfHx8fDE3Njg1NDI2MDl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1542365887-1149961d1797?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaGlsbHklMjBjaGVlc2VzdGVha3xlbnwwfHx8fDE3Njg1NDI2MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "philly cheesesteak"
     },
     {
       "id": "menu-caesar-salad",
       "description": "A classic caesar salad.",
-      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYWVzYXIlMjBzYWxhZHxlbnwwfHx8fDE3Njg1NDI2Njl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYWVzYXIlMjBzYWxhZHxlbnwwfHx8fDE3Njg1NDI2Njl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "caesar salad"
     },
     {

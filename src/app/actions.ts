@@ -8,7 +8,7 @@ import {
 import {
   imageBasedRecommendation,
 } from '@/ai/flows/image-based-recommendation';
-import { askTheChef, type AskTheChefInput } from '@/ai/flows/ask-the-chef';
+import { conversationalRestaurantAgent, type ConversationalRestaurantAgentInput } from '@/ai/flows/conversational-restaurant-agent';
 
 type ReservationActionState = {
   success: boolean;
@@ -89,11 +89,27 @@ export async function askTheChefAction(
   input: ChatClientInput
 ): Promise<ChatActionState> {
   try {
-    const flowInput: AskTheChefInput = {
-      history: input.history.map(m => ({ role: m.role, text: m.text })),
-      imageDataUri: input.imageDataUri,
+    // We only need the text from the last user message for the input query
+    const lastUserMessage = input.history.findLast(m => m.role === 'user');
+
+    if (!lastUserMessage?.text && !input.imageDataUri) {
+      return { success: false, error: 'No query provided.' };
+    }
+
+    const flowInput: ConversationalRestaurantAgentInput = {
+      history: input.history.map(m => ({ role: m.role, content: [{text: m.text}]})),
+      query: lastUserMessage?.text || 'Describe the image.',
     };
-    const result = await askTheChef(flowInput);
+    
+    if (input.imageDataUri) {
+        // Find the user message associated with the image and add the media to it
+        const messageToUpdate = flowInput.history.findLast(m => m.role === 'user');
+        if (messageToUpdate) {
+            messageToUpdate.content.push({media: {url: input.imageDataUri}});
+        }
+    }
+
+    const result = await conversationalRestaurantAgent(flowInput);
     return { success: true, response: result.response };
   } catch (error: any) {
     console.error('Ask the Chef AI Error:', error);

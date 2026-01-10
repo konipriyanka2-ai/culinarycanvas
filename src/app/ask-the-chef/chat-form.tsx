@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, useTransition } from 'react';
 import Image from 'next/image';
 import { askTheChefAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -28,7 +28,7 @@ export function ChatForm() {
   const { toast } = useToast();
   const [messages, setMessages] = useState<Message[]>([]);
   const [userInput, setUserInput] = useState('');
-  const [isPending, setIsPending] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageData, setImageData] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -81,43 +81,42 @@ export function ChatForm() {
 
     const currentInput = userInput;
     const currentImageData = imageData;
-
     const userMessage: Message = { role: 'user', text: currentInput };
     
-    // Add user message to UI immediately for responsiveness
+    // Optimistically add user message to UI
     const newMessages = [...messages, userMessage];
     setMessages(newMessages);
 
+    // Clear input fields immediately
     setUserInput('');
     handleImageReset();
-    setIsPending(true);
 
-    try {
-      const result = await askTheChefAction({
-        history: newMessages,
-        imageDataUri: currentImageData || undefined,
-      });
-
-      if (result.success && result.response) {
-        // Add the new AI response to the message list.
-        setMessages((prev) => [
-          ...prev,
-          { role: 'model', text: result.response! },
-        ]);
-      } else {
-        throw new Error(result.error || 'An unknown error occurred');
-      }
-    } catch (error: any) {
-        toast({
-            variant: 'destructive',
-            title: 'An Error Occurred',
-            description: error.message,
+    startTransition(async () => {
+      try {
+        const result = await askTheChefAction({
+          history: newMessages,
+          imageDataUri: currentImageData || undefined,
         });
-        // On error, remove the user message that was optimistically added
-        setMessages(messages); 
-    } finally {
-        setIsPending(false);
-    }
+
+        if (result.success && result.response) {
+          // Add the AI response to the message list
+          setMessages((prevMessages) => [
+            ...prevMessages,
+            { role: 'model', text: result.response! },
+          ]);
+        } else {
+          throw new Error(result.error || 'An unknown error occurred');
+        }
+      } catch (error: any) {
+          toast({
+              variant: 'destructive',
+              title: 'An Error Occurred',
+              description: error.message,
+          });
+          // On error, remove the user message that was optimistically added
+          setMessages(messages); 
+      }
+    });
   };
 
   return (

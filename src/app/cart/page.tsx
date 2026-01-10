@@ -9,16 +9,30 @@ import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
 import { Trash2, ShoppingCart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useOrderHistory } from '@/hooks/use-order-history';
 
 export default function CartPage() {
-  const { cartItems, cartCount, cartTotal, updateQuantity, removeFromCart } = useCart();
+  const { cartItems, cartCount, cartTotal, updateQuantity, removeFromCart, clearCart } = useCart();
+  const { addOrder } = useOrderHistory();
   const { toast } = useToast();
 
   const handleCheckout = () => {
-    toast({
-      title: 'Coming Soon!',
-      description: 'The checkout process is not yet implemented.',
+    // In a real app, this would process payment.
+    // For now, we add the order to history and clear the cart.
+    addOrder({
+      id: new Date().toISOString(),
+      date: new Date(),
+      items: cartItems,
+      total: cartTotal * 1.1,
     });
+
+    toast({
+      title: 'Order Placed (Simulation)!',
+      description: 'Your order has been added to your history.',
+    });
+    
+    // Clear the cart after "checkout"
+    clearCart();
   };
 
   if (cartCount === 0) {
@@ -107,7 +121,7 @@ export default function CartPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button size="lg" className="w-full" onClick={handleCheckout}>Proceed to Checkout</Button>
+              <Button size="lg" className="w-full" onClick={handleCheckout}>Place Order (Simulation)</Button>
             </CardFooter>
           </Card>
         </div>

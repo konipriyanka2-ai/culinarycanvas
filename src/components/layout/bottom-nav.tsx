@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, UtensilsCrossed, Sparkles, BookMarked, ShoppingCart } from 'lucide-react';
+import { Home, UtensilsCrossed, History, BookMarked, ShoppingCart } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCart } from '@/hooks/use-cart';
 
@@ -12,7 +12,7 @@ export function BottomNav() {
   const routes = [
     { href: '/', label: 'Home', icon: Home },
     { href: '/menu', label: 'Menu', icon: UtensilsCrossed },
-    { href: '/reservations', label: 'Book', icon: BookMarked },
+    { href: '/history', label: 'History', icon: History },
     { href: '/cart', label: 'Cart', icon: ShoppingCart, badge: cartCount > 0 ? cartCount : null },
   ];
 

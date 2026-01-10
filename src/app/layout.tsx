@@ -6,6 +6,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { CartProvider } from '@/hooks/use-cart.tsx';
 import { BottomNav } from '@/components/layout/bottom-nav';
+import { OrderHistoryProvider } from '@/hooks/use-order-history';
 
 export const metadata: Metadata = {
   title: 'Velvet Table',
@@ -29,15 +30,17 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased')}>
-        <CartProvider>
-          <div className="relative flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1 pb-20 md:pb-0">{children}</main>
-            <Footer />
-          </div>
-          <BottomNav />
-          <Toaster />
-        </CartProvider>
+        <OrderHistoryProvider>
+          <CartProvider>
+            <div className="relative flex min-h-screen flex-col">
+              <Header />
+              <main className="flex-1 pb-20 md:pb-0">{children}</main>
+              <Footer />
+            </div>
+            <BottomNav />
+            <Toaster />
+          </CartProvider>
+        </OrderHistoryProvider>
       </body>
     </html>
   );

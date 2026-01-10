@@ -16,7 +16,7 @@ export function MobileNav() {
     { href: '/', label: 'Home' },
     { href: '/menu', label: 'Menu' },
     { href: '/reservations', label: 'Reservations' },
-    { href: '/recommendations', label: 'AI Recs' },
+    { href: '/ask-the-chef', label: 'Ask the Chef' },
   ];
 
   return (

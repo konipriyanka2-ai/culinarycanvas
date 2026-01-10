@@ -8,6 +8,7 @@ import {
 import {
   imageBasedRecommendation,
 } from '@/ai/flows/image-based-recommendation';
+import { askTheChef, type AskTheChefInput } from '@/ai/flows/ask-the-chef';
 
 type ReservationActionState = {
   success: boolean;
@@ -63,6 +64,29 @@ export async function getRecommendationAction(
     return {
       success: false,
       error: 'Failed to get recommendations. Our AI chef is taking a break.',
+    };
+  }
+}
+
+
+type ChatActionState = {
+  success: boolean;
+  response?: string;
+  error?: string;
+};
+
+export async function askTheChefAction(
+  input: AskTheChefInput
+): Promise<ChatActionState> {
+  try {
+    const result = await askTheChef(input);
+    return { success: true, response: result.response };
+  } catch (error: any) {
+    console.error('Ask the Chef AI Error:', error);
+    const errorMessage = error.message || 'An unknown error occurred';
+    return {
+      success: false,
+      error: `Our AI chef is busy in the kitchen. Please try again in a moment. (Error: ${errorMessage})`,
     };
   }
 }

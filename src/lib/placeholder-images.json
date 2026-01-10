@@ -82,7 +82,7 @@
       "id": "menu-mochi",
       "description": "Colorful mochi ice cream desserts.",
       "imageUrl": "https://images.unsplash.com/photo-1623194095133-23b9d821107e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2NoaSUyMGljZWNyZWFtfGVufDB8fHx8MTcyMTgzNTE4N3ww&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "mochi ice cream"
+      "imageHint": "mochi icecream"
     },
     {
       "id": "menu-dragon-roll",
@@ -543,7 +543,7 @@
     {
       "id": "menu-ceviche",
       "description": "Fresh fish ceviche.",
-      "imageUrl": "https://images.unsplash.com/photo-1631292784018-6c33596e3868?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjZXZpY2hlfGVufDB8fHx8fDE3MjM1OTI2OTV8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1599599810694-b5b37304c041?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjZXZpY2hlfGVufDB8fHx8fDE3MjM1OTI2OTV8MA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "fish ceviche"
     },
     {
@@ -561,7 +561,7 @@
     {
       "id": "menu-flan",
       "description": "Caramel flan dessert.",
-      "imageUrl": "https://plus.unsplash.com/premium_photo-1673809798489-a23d4994dae3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmbGFufGVufDB8fHx8fDE3MjM1OTI4MTJ8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1549487349-28117743586d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmbGFufGVufDB8fHx8fDE3MjM1OTI4MTJ8MA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "caramel flan"
     },
     {
@@ -775,7 +775,7 @@
       "imageHint": "singha beer"
     },
     {
-      "id": "menu-thai-papaya-salad",
+      "id": "menu-thai-green-papaya-salad",
       "description": "Spicy green papaya salad.",
       "imageUrl": "https://images.unsplash.com/photo-1604104323293-8995325a74ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmVlbi1wYXBheWEtc2FsYWR8ZW58MHx8fHwxNzIxODcwODc0fDA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "green papaya salad"
@@ -855,7 +855,7 @@
     {
       "id": "menu-kir-royale",
       "description": "A kir royale cocktail.",
-      "imageUrl": "https://images.unsplash.com/photo-1619995757657-fb467a837ea2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxraXItcm95YWxlfGVufDB8fHx8MTcyMTg3MTE0OHww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1619995757657-fb467a837ea2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHhraXItcm95YWxlfGVufDB8fHx8MTcyMTg3MTE0OHww&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "kir royale"
     },
     {

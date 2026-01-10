@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 type Message = {
   role: 'user' | 'model';
@@ -50,8 +50,7 @@ export function ChatForm() {
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      if (file.size > 4 * 1024 * 1024) {
-        // 4MB limit
+      if (file.size > 4 * 1024 * 1024) { // 4MB limit
         toast({
           variant: 'destructive',
           title: 'Image too large',
@@ -82,44 +81,42 @@ export function ChatForm() {
 
     const currentInput = userInput;
     const currentImageData = imageData;
-    const currentImagePreview = imagePreview;
 
     const userMessage: Message = { role: 'user', text: currentInput };
     
-    const newMessages = [...messages, userMessage];
-    
     // Add user message to UI immediately for responsiveness
+    const newMessages = [...messages, userMessage];
     setMessages(newMessages);
 
     setUserInput('');
     handleImageReset();
     setIsPending(true);
 
-    const result = await askTheChefAction({
-      history: newMessages, 
-      imageDataUri: currentImageData || undefined,
-    });
-    
-    setIsPending(false);
-
-    if (result.success && result.response) {
-      // Add the new AI response to the message list.
-       setMessages((prev) => [
-        ...prev,
-        { role: 'model', text: result.response! },
-      ]);
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'An Error Occurred',
-        description: result.error,
+    try {
+      const result = await askTheChefAction({
+        history: newMessages,
+        imageDataUri: currentImageData || undefined,
       });
-      // On error, remove the user message that was optimistically added
-      // and restore the input fields
-      setMessages(messages); 
-      setUserInput(currentInput);
-      setImageData(currentImageData);
-      setImagePreview(currentImagePreview);
+
+      if (result.success && result.response) {
+        // Add the new AI response to the message list.
+        setMessages((prev) => [
+          ...prev,
+          { role: 'model', text: result.response! },
+        ]);
+      } else {
+        throw new Error(result.error || 'An unknown error occurred');
+      }
+    } catch (error: any) {
+        toast({
+            variant: 'destructive',
+            title: 'An Error Occurred',
+            description: error.message,
+        });
+        // On error, remove the user message that was optimistically added
+        setMessages(messages); 
+    } finally {
+        setIsPending(false);
     }
   };
 

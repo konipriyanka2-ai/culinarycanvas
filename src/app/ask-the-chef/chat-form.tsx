@@ -86,24 +86,25 @@ export function ChatForm() {
 
     const userMessage: Message = { role: 'user', text: currentInput };
     
-    // Add user message to history immediately for responsive UI
-    const newMessages = [...messages, userMessage];
-    setMessages(newMessages);
+    // The AI flow expects the full chat history.
+    const historyForAI = [...messages, userMessage];
+    
+    // Add user message to UI immediately for responsiveness
+    setMessages(historyForAI);
 
     setUserInput('');
     handleImageReset();
     setIsPending(true);
 
     const result = await askTheChefAction({
-      history: newMessages, // Pass the full, updated history
+      history: historyForAI, 
       imageDataUri: currentImageData || undefined,
     });
     
     setIsPending(false);
 
     if (result.success && result.response) {
-      // The API returns the full history, but we just need the new model response
-      // So we add it to our existing message history
+      // The AI flow now returns only the new response. Add it to the message list.
        setMessages((prev) => [
         ...prev,
         { role: 'model', text: result.response! },
@@ -115,7 +116,8 @@ export function ChatForm() {
         description: result.error,
       });
       // On error, remove the user message that was optimistically added
-      setMessages(messages);
+      // and restore the input fields
+      setMessages(messages); 
       setUserInput(currentInput);
       setImageData(currentImageData);
       setImagePreview(currentImagePreview);

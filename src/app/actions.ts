@@ -89,10 +89,8 @@ export async function askTheChefAction(
   input: ChatClientInput
 ): Promise<ChatActionState> {
   try {
-    // The AI flow expects an object with a `history` property,
-    // which is an array of objects with `role` and `text`.
     const flowInput: AskTheChefInput = {
-      history: input.history,
+      history: input.history.map(m => ({ role: m.role, text: m.text })),
       imageDataUri: input.imageDataUri,
     };
     const result = await askTheChef(flowInput);

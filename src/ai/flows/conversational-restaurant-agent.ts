@@ -20,14 +20,14 @@ import { Part } from '@genkit-ai/google-genai';
 // Agent Input, Output, and Tools
 // //////////////////////////////////////////////////////////////////////////////
 
-export const ConversationalRestaurantAgentInputSchema = z.object({
+const ConversationalRestaurantAgentInputSchema = z.object({
   history: z.array(z.custom<Part>()).describe('The conversation history.'),
   query: z.string().describe('The latest user query.'),
 });
 export type ConversationalRestaurantAgentInput = z.infer<typeof ConversationalRestaurantAgentInputSchema>;
 
 
-export const ConversationalRestaurantAgentOutputSchema = z.object({
+const ConversationalRestaurantAgentOutputSchema = z.object({
   response: z.string().describe('The AI agent\'s response.'),
 });
 export type ConversationalRestaurantAgentOutput = z.infer<typeof ConversationalRestaurantAgentOutputSchema>;

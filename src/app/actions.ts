@@ -2,6 +2,8 @@
 'use server';
 
 import { format } from 'date-fns';
+import { z } from 'genkit';
+import { Part } from '@genkit-ai/google-genai';
 import {
   aiPoweredReservationAssistant,
 } from '@/ai/flows/ai-powered-reservation-assistant';
@@ -74,6 +76,13 @@ type ChatActionState = {
   response?: string;
   error?: string;
 };
+
+// Define Zod schemas for the chat agent input.
+// These were moved from the flow file to comply with "use server" constraints.
+export const ConversationalRestaurantAgentInputSchema = z.object({
+  history: z.array(z.custom<Part>()).describe('The conversation history.'),
+  query: z.string().describe('The latest user query.'),
+});
 
 type Message = {
   role: 'user' | 'model';

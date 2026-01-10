@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { useFormStatus } from 'react-dom';
 import Image from 'next/image';
 import { askTheChefAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -19,26 +18,11 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { VelvetTableLogo } from '@/components/layout/logo';
 
 type Message = {
   role: 'user' | 'model';
   text: string;
 };
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" size="icon" disabled={pending}>
-      {pending ? (
-        <Loader2 className="animate-spin" />
-      ) : (
-        <Send />
-      )}
-      <span className="sr-only">Send</span>
-    </Button>
-  );
-}
 
 export function ChatForm() {
   const { toast } = useToast();
@@ -100,23 +84,27 @@ export function ChatForm() {
     const currentImageData = imageData;
     const currentImagePreview = imagePreview;
 
-    setMessages((prev) => [
-      ...prev,
-      { role: 'user', text: currentInput },
-    ]);
+    const userMessage: Message = { role: 'user', text: currentInput };
+    
+    // Add user message to history immediately for responsive UI
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
+
     setUserInput('');
     handleImageReset();
     setIsPending(true);
 
     const result = await askTheChefAction({
-      history: messages.map(m => ({ role: m.role, text: m.text })),
+      history: newMessages, // Pass the full, updated history
       imageDataUri: currentImageData || undefined,
     });
     
     setIsPending(false);
 
     if (result.success && result.response) {
-      setMessages((prev) => [
+      // The API returns the full history, but we just need the new model response
+      // So we add it to our existing message history
+       setMessages((prev) => [
         ...prev,
         { role: 'model', text: result.response! },
       ]);
@@ -126,8 +114,8 @@ export function ChatForm() {
         title: 'An Error Occurred',
         description: result.error,
       });
-      // Restore user input on error
-      setMessages(prev => prev.slice(0, -1));
+      // On error, remove the user message that was optimistically added
+      setMessages(messages);
       setUserInput(currentInput);
       setImageData(currentImageData);
       setImagePreview(currentImagePreview);

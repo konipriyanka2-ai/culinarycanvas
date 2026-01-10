@@ -75,11 +75,27 @@ type ChatActionState = {
   error?: string;
 };
 
+type Message = {
+  role: 'user' | 'model';
+  text: string;
+};
+
+type ChatClientInput = {
+  history: Message[];
+  imageDataUri?: string;
+};
+
 export async function askTheChefAction(
-  input: AskTheChefInput
+  input: ChatClientInput
 ): Promise<ChatActionState> {
   try {
-    const result = await askTheChef(input);
+    // The AI flow expects an object with a `history` property,
+    // which is an array of objects with `role` and `text`.
+    const flowInput: AskTheChefInput = {
+      history: input.history,
+      imageDataUri: input.imageDataUri,
+    };
+    const result = await askTheChef(flowInput);
     return { success: true, response: result.response };
   } catch (error: any) {
     console.error('Ask the Chef AI Error:', error);

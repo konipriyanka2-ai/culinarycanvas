@@ -3,15 +3,13 @@ import { MobileNav } from './mobile-nav';
 import { MainNav } from './main-nav';
 import { CartIcon } from './cart-icon';
 import { VelvetTableLogo } from './logo';
+import { Button } from '@/components/ui/button';
 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-sm">
       <div className="container flex h-20 items-center">
-        <div className="md:hidden">
-          <MobileNav />
-        </div>
-        <div className="flex items-center space-x-2 md:mr-6">
+        <div className="flex items-center space-x-2 mr-6">
           <Link href="/" className="flex items-center space-x-2">
              <VelvetTableLogo className="h-8 w-8 text-primary" />
             <span className="font-headline text-2xl font-bold tracking-wide">
@@ -19,11 +17,19 @@ export function Header() {
             </span>
           </Link>
         </div>
-        <div className="hidden md:flex flex-1 items-center justify-start">
+        <div className="hidden md:flex flex-1 items-center justify-center">
           <MainNav />
         </div>
-        <div className="flex flex-1 items-center justify-end">
-           <CartIcon />
+        <div className="flex flex-1 items-center justify-end gap-2">
+           <div className="hidden md:block">
+            <CartIcon />
+           </div>
+           <Button asChild className="hidden md:flex">
+             <Link href="/reservations">Reserve a Table</Link>
+           </Button>
+        </div>
+        <div className="md:hidden">
+          <MobileNav />
         </div>
       </div>
     </header>

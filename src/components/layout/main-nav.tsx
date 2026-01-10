@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 
 export function MainNav({
   className,
@@ -12,7 +11,6 @@ export function MainNav({
   const pathname = usePathname();
   const routes = [
     { href: '/menu', label: 'Menu' },
-    { href: '/reservations', label: 'Reservations' },
     { href: '/offers', label: 'Offers' },
     { href: '/ask-the-chef', label: 'Ask the Chef' },
   ];
@@ -28,7 +26,7 @@ export function MainNav({
           href={route.href}
           className={cn(
             'text-base font-medium transition-colors hover:text-primary',
-            pathname === route.href
+            pathname.startsWith(route.href)
               ? 'text-primary'
               : 'text-muted-foreground'
           )}
@@ -36,9 +34,6 @@ export function MainNav({
           {route.label}
         </Link>
       ))}
-      <Button asChild className="ml-4">
-        <Link href="/cart">Order Now</Link>
-      </Button>
     </nav>
   );
 }

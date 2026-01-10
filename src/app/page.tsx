@@ -2,10 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { menuData, type Dish } from './menu/menu-data';
 import { StarRating } from '@/components/common/star-rating';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Award } from 'lucide-react';
 import { FeedbackForm } from '@/components/common/feedback-form';
 import { Testimonials } from '@/components/common/testimonials';
 
@@ -13,12 +13,12 @@ export default function Home() {
   const heroImage = PlaceHolderImages.get('hero');
   const storyImage1 = PlaceHolderImages.get('story-1');
   const storyImage2 = PlaceHolderImages.get('story-2');
-  const featuredDishes = menuData.filter(d => ['ita-2', 'jpn-2', 'ind-2'].includes(d.id));
+  const featuredDishes = menuData.filter(d => d.rating >= 4.9).slice(0, 3);
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[80vh] w-full">
+      <section className="relative h-[90vh] md:h-screen w-full">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -29,20 +29,17 @@ export default function Home() {
             data-ai-hint={heroImage.imageHint}
           />
         )}
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
-          <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight drop-shadow-lg">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
+        <div className="relative z-10 flex h-full flex-col items-center justify-end text-center text-white pb-20 md:pb-32 p-4">
+          <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight drop-shadow-lg">
             Velvet Table
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl text-stone-200 drop-shadow-md">
             Where every dish is a masterpiece and every meal is an experience.
           </p>
           <div className="mt-8 flex gap-4">
-            <Button asChild size="lg" className="text-white">
-              <Link href="/reservations">Book a Table</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white bg-transparent backdrop-blur-sm hover:bg-white hover:text-black">
-              <Link href="/menu">View Menu</Link>
+            <Button asChild size="lg" className="text-primary-foreground text-base font-bold">
+              <Link href="/reservations">Reserve a Table</Link>
             </Button>
           </div>
         </div>
@@ -69,7 +66,7 @@ export default function Home() {
               </p>
             </div>
             {storyImage1 && (
-              <div className="rounded-lg overflow-hidden shadow-2xl">
+              <div className="rounded-lg overflow-hidden shadow-2xl transition-transform duration-300 hover:scale-105">
                 <Image
                   src={storyImage1.imageUrl}
                   alt={storyImage1.description}
@@ -83,7 +80,7 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center mt-16 lg:mt-24">
             {storyImage2 && (
-              <div className="rounded-lg overflow-hidden shadow-2xl md:order-2">
+              <div className="rounded-lg overflow-hidden shadow-2xl md:order-2 transition-transform duration-300 hover:scale-105">
                 <Image
                   src={storyImage2.imageUrl}
                   alt={storyImage2.description}
@@ -113,7 +110,7 @@ export default function Home() {
       <section className="py-16 lg:py-24 bg-card/50">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-4xl lg:text-5xl font-bold mb-4">
-            A Glimpse of Our Canvas
+            Chef's Recommendations
           </h2>
           <p className="text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">A curated selection of our most celebrated dishes, each telling a story of its origin.</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -121,7 +118,7 @@ export default function Home() {
               <DishCard key={dish.id} dish={dish} />
             ))}
           </div>
-          <Button asChild size="lg" className="mt-12">
+          <Button asChild size="lg" className="mt-12 text-base font-bold">
             <Link href="/menu">Explore Full Menu <ArrowRight className="ml-2 h-5 w-5"/></Link>
           </Button>
         </div>
@@ -151,8 +148,9 @@ export default function Home() {
 
 function DishCard({ dish }: { dish: Dish }) {
   const image = PlaceHolderImages.get(dish.imageId);
+  const isChefChoice = dish.rating >= 4.9;
   return (
-    <Card className="text-left overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-2xl">
+    <Card className="text-left overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
       {image && (
         <div className="aspect-video relative">
           <Image
@@ -162,17 +160,23 @@ function DishCard({ dish }: { dish: Dish }) {
             className="object-cover"
             data-ai-hint={image.imageHint}
           />
+           {isChefChoice && (
+              <div className="absolute top-2 left-2 flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full text-primary-foreground bg-primary">
+                <Award className="h-3 w-3"/>
+                Chef's Choice
+              </div>
+            )}
         </div>
       )}
       <CardHeader>
-        <CardTitle className="font-headline">{dish.name}</CardTitle>
+        <CardTitle className="font-headline text-2xl">{dish.name}</CardTitle>
          <div className="flex items-center gap-2 pt-1">
-          <StarRating rating={dish.rating} />
+          <StarRating rating={dish.rating} className="text-primary"/>
           <span className="text-xs text-muted-foreground">({dish.reviews} reviews)</span>
         </div>
       </CardHeader>
       <CardContent>
-        <CardDescription>{dish.description}</CardDescription>
+        <p className="text-sm text-muted-foreground">{dish.description}</p>
       </CardContent>
       <CardFooter>
         <p className="font-semibold text-lg text-primary">${dish.price}</p>

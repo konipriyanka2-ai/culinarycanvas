@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { menuData, type Dish } from './menu/menu-data';
 import { StarRating } from '@/components/common/star-rating';
-import { ArrowRight, Award } from 'lucide-react';
+import { ArrowRight, Award, Pencil } from 'lucide-react';
 import { FeedbackForm } from '@/components/common/feedback-form';
 import { Testimonials } from '@/components/common/testimonials';
 
@@ -152,7 +152,7 @@ function DishCard({ dish }: { dish: Dish }) {
   return (
     <Card className="text-left overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
       {image && (
-        <div className="aspect-video relative">
+        <div className="aspect-video relative group/dish-image">
           <Image
             src={image.imageUrl}
             alt={dish.name}
@@ -160,8 +160,14 @@ function DishCard({ dish }: { dish: Dish }) {
             className="object-cover"
             data-ai-hint={image.imageHint}
           />
+           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/dish-image:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <Button variant="secondary" size="sm">
+                <Pencil className="mr-2 h-4 w-4" />
+                Edit Image
+            </Button>
+          </div>
            {isChefChoice && (
-              <div className="absolute top-2 left-2 flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full text-primary-foreground bg-primary">
+              <div className="absolute top-2 left-2 flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full text-primary-foreground bg-primary group-hover/dish-image:opacity-0 transition-opacity">
                 <Award className="h-3 w-3"/>
                 Chef's Choice
               </div>

@@ -12,7 +12,10 @@ import {z} from 'genkit';
 import {menuData} from '@/app/menu/menu-data';
 
 const AskTheChefInputSchema = z.object({
-  history: z.array(z.any()).describe('The chat history.'),
+  history: z.array(z.object({
+    role: z.enum(['user', 'model']),
+    text: z.string(),
+  })).describe('The chat history.'),
   imageDataUri: z
     .string()
     .optional()
@@ -35,7 +38,7 @@ export async function askTheChef(
 
 const menuSystemPrompt = `You are an AI assistant for the Velvet Table restaurant. Your name is "Chef Velvet".
 You are an expert on the restaurant's menu and can provide information about dishes, make recommendations, and suggest pairings.
-Be friendly, helpful, and concise.
+Be friendly, helpful, and concise. Your responses should be formatted as plain text, not markdown.
 
 Here is the full menu data in JSON format. Use this as your source of truth:
 ${JSON.stringify(menuData, null, 2)}
@@ -48,7 +51,7 @@ const prompt = ai.definePrompt({
   input: {schema: AskTheChefInputSchema},
   output: {schema: AskTheChefOutputSchema},
   system: menuSystemPrompt,
-  prompt: `{{#if imageDataUri}}User has provided an image. {{/if}}Continue the conversation.
+  prompt: `{{#if imageDataUri}}User has provided an image. {{/if}}Continue the conversation. Respond to the last user message.
 
   {{#each history}}
     {{#if (eq role 'user')}}
@@ -60,7 +63,9 @@ const prompt = ai.definePrompt({
   
   {{#if imageDataUri}}
     Image: {{media url=imageDataUri}}
-  {{/if}}`,
+  {{/if}}
+  
+  Chef Velvet:`,
 });
 
 const askTheChefFlow = ai.defineFlow(

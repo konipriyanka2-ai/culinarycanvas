@@ -86,25 +86,24 @@ export function ChatForm() {
 
     const userMessage: Message = { role: 'user', text: currentInput };
     
-    // The AI flow expects the full chat history.
-    const historyForAI = [...messages, userMessage];
+    const newMessages = [...messages, userMessage];
     
     // Add user message to UI immediately for responsiveness
-    setMessages(historyForAI);
+    setMessages(newMessages);
 
     setUserInput('');
     handleImageReset();
     setIsPending(true);
 
     const result = await askTheChefAction({
-      history: historyForAI, 
+      history: newMessages, 
       imageDataUri: currentImageData || undefined,
     });
     
     setIsPending(false);
 
     if (result.success && result.response) {
-      // The AI flow now returns only the new response. Add it to the message list.
+      // Add the new AI response to the message list.
        setMessages((prev) => [
         ...prev,
         { role: 'model', text: result.response! },

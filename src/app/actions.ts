@@ -97,25 +97,30 @@ export async function askTheChefAction(
   input: ChatClientInput
 ): Promise<ChatActionState> {
   try {
-    // We only need the text from the last user message for the input query
-    const lastUserMessage = input.history.findLast(m => m.role === 'user');
+    const lastUserMessage = input.history[input.history.length - 1];
 
-    if (!lastUserMessage?.text && !input.imageDataUri) {
-      return { success: false, error: 'No query provided.' };
+    if (!lastUserMessage.text && !input.imageDataUri) {
+        return { success: false, error: 'No query provided.' };
+    }
+    
+    // Map the client-side message format to the format expected by the Genkit flow.
+    const historyForGenkit: Part[] = input.history.map(m => ({ 
+        role: m.role, 
+        content: [{ text: m.text }] 
+    }));
+
+    // If an image is provided, add it as a media part to the last user message.
+    if (input.imageDataUri) {
+        const lastPart = historyForGenkit[historyForGenkit.length - 1];
+        if (lastPart.role === 'user') {
+            lastPart.content.push({ media: { url: input.imageDataUri }});
+        }
     }
 
     const flowInput: ConversationalRestaurantAgentInput = {
-      history: input.history.map(m => ({ role: m.role, content: [{text: m.text}]})),
-      query: lastUserMessage?.text || 'Describe the image.',
+      history: historyForGenkit,
+      query: lastUserMessage.text || 'Describe the image.',
     };
-    
-    if (input.imageDataUri) {
-        // Find the user message associated with the image and add the media to it
-        const messageToUpdate = flowInput.history.findLast(m => m.role === 'user');
-        if (messageToUpdate) {
-            messageToUpdate.content.push({media: {url: input.imageDataUri}});
-        }
-    }
 
     const result = await conversationalRestaurantAgent(flowInput);
     return { success: true, response: result.response };

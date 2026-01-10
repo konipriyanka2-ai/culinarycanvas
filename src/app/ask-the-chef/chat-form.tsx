@@ -14,6 +14,7 @@ import {
   Sparkles,
   X,
   Bot,
+  PlusCircle,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -24,6 +25,8 @@ type Message = {
   text: string;
 };
 
+const LOCAL_STORAGE_KEY = 'chef-velvet-chat-history';
+
 export function ChatForm() {
   const { toast } = useToast();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -33,6 +36,28 @@ export function ChatForm() {
   const [imageData, setImageData] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  // Load chat history from localStorage on initial render
+  useEffect(() => {
+    try {
+      const savedMessages = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (savedMessages) {
+        setMessages(JSON.parse(savedMessages));
+      }
+    } catch (error) {
+        console.error('Failed to load chat history from localStorage', error);
+    }
+  }, []);
+
+  // Save chat history to localStorage whenever it changes
+  useEffect(() => {
+    try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(messages));
+    } catch (error) {
+        console.error('Failed to save chat history to localStorage', error);
+    }
+  }, [messages]);
+
 
   const scrollToBottom = useCallback(() => {
     if (scrollAreaRef.current) {
@@ -74,6 +99,21 @@ export function ChatForm() {
       fileInputRef.current.value = '';
     }
   };
+
+  const handleNewChat = () => {
+    setMessages([]);
+    setUserInput('');
+    handleImageReset();
+    try {
+        localStorage.removeItem(LOCAL_STORAGE_KEY);
+    } catch (error) {
+        console.error('Failed to clear chat history from localStorage', error);
+    }
+    toast({
+        title: "New chat started",
+        description: "Your conversation history has been cleared.",
+    });
+  }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -121,16 +161,22 @@ export function ChatForm() {
 
   return (
     <div className="flex flex-col h-[70vh] w-full max-w-3xl mx-auto bg-card border rounded-lg shadow-lg">
-      <div className="p-4 border-b flex items-center gap-4">
-         <Avatar>
-            <AvatarFallback className='bg-primary text-primary-foreground'>
-                <Bot />
-            </AvatarFallback>
-        </Avatar>
-        <div>
-            <h2 className="font-bold text-lg">Chef Velvet</h2>
-            <p className="text-sm text-muted-foreground">Your AI culinary assistant</p>
+      <div className="p-4 border-b flex items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+            <Avatar>
+                <AvatarFallback className='bg-primary text-primary-foreground'>
+                    <Bot />
+                </AvatarFallback>
+            </Avatar>
+            <div>
+                <h2 className="font-bold text-lg">Chef Velvet</h2>
+                <p className="text-sm text-muted-foreground">Your AI culinary assistant</p>
+            </div>
         </div>
+        <Button variant="outline" size="sm" onClick={handleNewChat}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            New Chat
+        </Button>
       </div>
       <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
         <div className="space-y-6">

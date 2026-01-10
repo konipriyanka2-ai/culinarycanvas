@@ -77,9 +77,8 @@ type ChatActionState = {
   error?: string;
 };
 
-// Define Zod schemas for the chat agent input.
-// These were moved from the flow file to comply with "use server" constraints.
-export const ConversationalRestaurantAgentInputSchema = z.object({
+// This schema is used internally and should not be exported.
+const ConversationalRestaurantAgentInputSchema = z.object({
   history: z.array(z.custom<Part>()).describe('The conversation history.'),
   query: z.string().describe('The latest user query.'),
 });

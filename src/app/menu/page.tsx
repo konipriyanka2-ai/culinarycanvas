@@ -9,9 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { StarRating } from '@/components/common/star-rating';
 import { AddToCartButton } from './add-to-cart-button';
 import { cn } from '@/lib/utils';
-import { Award, Pencil, Search } from 'lucide-react';
+import { Award, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 
 export default function MenuPage() {
   const cuisines: Dish['cuisine'][] = [
@@ -164,7 +163,7 @@ function DishCard({ dish }: { dish: Dish }) {
   return (
     <Card className="flex flex-col text-left overflow-hidden h-full transition-all duration-300 shadow-md hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
       {image && (
-        <div className="aspect-video relative group/dish-image">
+        <div className="aspect-video relative">
           <Image
             src={image.imageUrl}
             alt={dish.name}
@@ -173,13 +172,7 @@ function DishCard({ dish }: { dish: Dish }) {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             data-ai-hint={image.imageHint}
           />
-          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/dish-image:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-            <Button variant="secondary" size="sm">
-                <Pencil className="mr-2 h-4 w-4" />
-                Edit Image
-            </Button>
-          </div>
-           <div className="absolute top-2 right-2 flex flex-col items-end gap-2 group-hover/dish-image:opacity-0 transition-opacity">
+           <div className="absolute top-2 right-2 flex flex-col items-end gap-2">
             <span className={`text-xs font-semibold px-2 py-1 rounded-full text-white ${dish.diet === 'Veg' ? 'bg-green-600' : 'bg-red-600'}`}>{dish.diet}</span>
             {isChefChoice && (
               <span className="flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full text-primary-foreground bg-primary">

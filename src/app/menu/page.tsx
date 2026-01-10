@@ -113,6 +113,7 @@ function CuisineMenu({ cuisineName, allDishes, vegDishes, nonVegDishes }: { cuis
           <div className="inline-flex rounded-md shadow-sm bg-card p-1">
             <button
               onClick={() => setActiveTab('all')}
+              suppressHydrationWarning
               className={cn(
                 "px-4 py-2 text-sm font-medium rounded-md transition-colors",
                 activeTab === 'all' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted/50"
@@ -122,6 +123,7 @@ function CuisineMenu({ cuisineName, allDishes, vegDishes, nonVegDishes }: { cuis
             </button>
             <button
               onClick={() => setActiveTab('veg')}
+              suppressHydrationWarning
               className={cn(
                 "px-4 py-2 text-sm font-medium rounded-md transition-colors mx-1",
                 activeTab === 'veg' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted/50"
@@ -131,6 +133,7 @@ function CuisineMenu({ cuisineName, allDishes, vegDishes, nonVegDishes }: { cuis
             </button>
             <button
               onClick={() => setActiveTab('non-veg')}
+              suppressHydrationWarning
               className={cn(
                 "px-4 py-2 text-sm font-medium rounded-md transition-colors",
                 activeTab === 'non-veg' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted/50"

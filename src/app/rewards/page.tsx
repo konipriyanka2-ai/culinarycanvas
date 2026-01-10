@@ -1,4 +1,5 @@
 
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -62,19 +63,21 @@ export default function RewardsPage() {
                 <CardTitle className="font-headline text-3xl text-primary">Spin to Win!</CardTitle>
                 <CardDescription>You get one free spin every 24 hours. Good luck!</CardDescription>
              </CardHeader>
-             <CardContent>
-                <div className="relative aspect-square max-w-sm mx-auto my-4">
+             <CardContent className="flex flex-col items-center">
+                <div className="relative w-full max-w-sm aspect-square my-4">
                     {/* Placeholder for a spin wheel graphic */}
-                    <Image src="https://picsum.photos/seed/spinwheel/500/500" alt="Spin Wheel" fill className="object-cover rounded-full" data-ai-hint="color wheel" />
-                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[150%]">
-                         <div className="w-0 h-0 
-                            border-l-[20px] border-l-transparent
-                            border-r-[20px] border-r-transparent
-                            border-t-[30px] border-t-primary drop-shadow-lg">
+                    <div className="relative h-full w-full">
+                        <Image src="https://picsum.photos/seed/spinwheel/500/500" alt="Spin Wheel" fill className="object-cover rounded-full pointer-events-none" data-ai-hint="color wheel" />
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[150%] z-10">
+                            <div className="w-0 h-0 
+                                border-l-[20px] border-l-transparent
+                                border-r-[20px] border-r-transparent
+                                border-t-[30px] border-t-primary drop-shadow-lg">
+                            </div>
                         </div>
                     </div>
                 </div>
-                <Button size="lg" className="font-bold text-lg tracking-wider">
+                <Button size="lg" className="font-bold text-lg tracking-wider mt-4 z-10">
                     SPIN NOW
                 </Button>
              </CardContent>
@@ -96,7 +99,7 @@ export default function RewardsPage() {
                         </div>
                         <div className="flex flex-col items-center justify-center p-6 bg-muted/50 border-t md:border-t-0 md:border-l">
                              <div className="w-24 h-24 bg-white p-2 rounded-md">
-                                <Image src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=VELVET_REWARD" alt="QR Code" width={100} height={100} />
+                                <Image src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${reward.qrValue}`} alt="QR Code" width={100} height={100} />
                             </div>
                             <p className="mt-2 text-xs text-muted-foreground">Show QR in-store</p>
                         </div>
@@ -160,5 +163,3 @@ export default function RewardsPage() {
     </div>
   );
 }
-
-    

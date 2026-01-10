@@ -116,7 +116,7 @@
     },
     {
       "id": "menu-elote",
-      "description": "Mexican street corn, Elote, with cheese and spices.",
+      "description": "Grilled street corn, Elote, with cheese and spices.",
       "imageUrl": "https://images.unsplash.com/photo-1598115234914-f0c725339678?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbG90ZXxlbnwwfHx8fDE3NjgzMjk0Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "elote corn"
     },
@@ -837,7 +837,7 @@
     {
       "id": "menu-gougeres",
       "description": "A plate of gougeres.",
-      "imageUrl": "https://images.unsplash.com/photo-1627918512248-2615a2e58a27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnb3VnZXJlc3xlbnwwfHx8fDE3NjgzMzIwMTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1627918512248-2615a2e58a27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHhnb3VnZXJlc3xlbnwwfHx8fDE3NjgzMzIwMTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gougeres"
     },
     {

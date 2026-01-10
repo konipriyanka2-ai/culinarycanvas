@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { VelvetTableLogo } from './logo';
@@ -28,6 +28,9 @@ export function MobileNav() {
         </Button>
       </SheetTrigger>
       <SheetContent side="left">
+        <SheetHeader>
+          <SheetTitle className="sr-only">Main Menu</SheetTitle>
+        </SheetHeader>
         <Link href="/" className="mb-8 flex items-center" onClick={() => setOpen(false)}>
            <VelvetTableLogo className="h-8 w-8 mr-2" />
           <span className="font-headline text-xl font-bold">Velvet Table</span>

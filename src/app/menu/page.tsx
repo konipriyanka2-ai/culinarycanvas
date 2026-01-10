@@ -26,7 +26,7 @@ export default function MenuPage() {
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
       <div className="text-center mb-12">
-        <h1 className="font-headline text-5xl md:text-6xl font-bold">A World of Flavor</h1>
+        <h1 className="font-headline text-5xl md:text-6xl font-bold text-primary">A World of Flavor</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
           Explore culinary creations from around the globe, crafted with passion and artistry.
         </p>
@@ -62,7 +62,7 @@ export default function MenuPage() {
 function CuisineMenu({ cuisineName, vegDishes, nonVegDishes }: { cuisineName: string, vegDishes: Dish[], nonVegDishes: Dish[] }) {
   const [activeTab, setActiveTab] = useState('all');
 
-  const allDishes = [...vegDishes, ...nonVegDishes];
+  const allDishes = [...vegDishes, ...nonVegDishes].sort((a,b) => a.name.localeCompare(b.name));
   
   const getTabDishes = () => {
     switch (activeTab) {
@@ -80,33 +80,33 @@ function CuisineMenu({ cuisineName, vegDishes, nonVegDishes }: { cuisineName: st
   return (
     <div>
        <div className="flex justify-center mb-8">
-          <div className="inline-flex rounded-md shadow-sm bg-muted p-1">
+          <div className="inline-flex rounded-md shadow-sm bg-card p-1">
             <button
               onClick={() => setActiveTab('all')}
               className={cn(
-                "px-4 py-2 text-sm font-medium rounded-l-md transition-colors",
-                activeTab === 'all' ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+                "px-4 py-2 text-sm font-medium rounded-md transition-colors",
+                activeTab === 'all' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted/50"
               )}
             >
-              All
+              All ({allDishes.length})
             </button>
             <button
               onClick={() => setActiveTab('veg')}
               className={cn(
-                "px-4 py-2 text-sm font-medium transition-colors",
-                activeTab === 'veg' ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+                "px-4 py-2 text-sm font-medium rounded-md transition-colors mx-1",
+                activeTab === 'veg' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted/50"
               )}
             >
-              Veg
+              Veg ({vegDishes.length})
             </button>
             <button
               onClick={() => setActiveTab('non-veg')}
               className={cn(
-                "px-4 py-2 text-sm font-medium rounded-r-md transition-colors",
-                activeTab === 'non-veg' ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+                "px-4 py-2 text-sm font-medium rounded-md transition-colors",
+                activeTab === 'non-veg' ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted/50"
               )}
             >
-              Non-Veg
+              Non-Veg ({nonVegDishes.length})
             </button>
           </div>
         </div>
@@ -129,7 +129,7 @@ function CuisineMenu({ cuisineName, vegDishes, nonVegDishes }: { cuisineName: st
 function DishCard({ dish }: { dish: Dish }) {
   const image = PlaceHolderImages.get(dish.imageId);
   return (
-    <Card className="flex flex-col text-left overflow-hidden h-full border-2 border-transparent hover:border-primary transition-all duration-300 shadow-md hover:shadow-xl">
+    <Card className="flex flex-col text-left overflow-hidden h-full transition-all duration-300 shadow-md hover:shadow-2xl hover:shadow-primary/20 hover:scale-105">
       {image && (
         <div className="aspect-video relative">
           <Image
@@ -140,6 +140,9 @@ function DishCard({ dish }: { dish: Dish }) {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             data-ai-hint={image.imageHint}
           />
+           <div className="absolute top-2 right-2">
+            <span className={`text-xs font-semibold px-2 py-1 rounded-full text-white ${dish.diet === 'Veg' ? 'bg-green-600' : 'bg-red-600'}`}>{dish.diet}</span>
+           </div>
         </div>
       )}
       <CardHeader>

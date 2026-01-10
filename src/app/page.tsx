@@ -27,19 +27,19 @@ export default function Home() {
             data-ai-hint={heroImage.imageHint}
           />
         )}
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
-          <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight">
+          <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight drop-shadow-lg">
             Velvet Table
           </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl text-stone-200">
+          <p className="mt-4 max-w-2xl text-lg md:text-xl text-stone-200 drop-shadow-md">
             Where every dish is a masterpiece and every meal is an experience.
           </p>
           <div className="mt-8 flex gap-4">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Button asChild size="lg" className="text-white">
               <Link href="/reservations">Book a Table</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black">
+            <Button asChild size="lg" variant="outline" className="border-white text-white bg-transparent backdrop-blur-sm hover:bg-white hover:text-black">
               <Link href="/menu">View Menu</Link>
             </Button>
           </div>
@@ -51,7 +51,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="space-y-4">
-              <h2 className="font-headline text-4xl lg:text-5xl font-bold">
+              <h2 className="font-headline text-4xl lg:text-5xl font-bold text-primary">
                 Our Philosophy
               </h2>
               <p className="text-muted-foreground text-lg">
@@ -67,7 +67,7 @@ export default function Home() {
               </p>
             </div>
             {storyImage1 && (
-              <div className="rounded-lg overflow-hidden shadow-lg">
+              <div className="rounded-lg overflow-hidden shadow-2xl">
                 <Image
                   src={storyImage1.imageUrl}
                   alt={storyImage1.description}
@@ -81,7 +81,7 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center mt-16 lg:mt-24">
             {storyImage2 && (
-              <div className="rounded-lg overflow-hidden shadow-lg md:order-2">
+              <div className="rounded-lg overflow-hidden shadow-2xl md:order-2">
                 <Image
                   src={storyImage2.imageUrl}
                   alt={storyImage2.description}
@@ -93,7 +93,7 @@ export default function Home() {
               </div>
             )}
             <div className="space-y-4 md:order-1">
-              <h2 className="font-headline text-4xl lg:text-5xl font-bold">
+              <h2 className="font-headline text-4xl lg:text-5xl font-bold text-primary">
                 Taste the World
               </h2>
               <p className="text-muted-foreground text-lg">
@@ -108,17 +108,18 @@ export default function Home() {
       </section>
       
       {/* Featured Menu Section */}
-      <section className="py-16 lg:py-24 bg-secondary/50">
+      <section className="py-16 lg:py-24 bg-card/50">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-headline text-4xl lg:text-5xl font-bold mb-12">
+          <h2 className="font-headline text-4xl lg:text-5xl font-bold mb-4">
             A Glimpse of Our Canvas
           </h2>
+          <p className="text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">A curated selection of our most celebrated dishes, each telling a story of its origin.</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredDishes.map((dish) => (
               <DishCard key={dish.id} dish={dish} />
             ))}
           </div>
-          <Button asChild size="lg" className="mt-12 bg-primary hover:bg-primary/90 text-primary-foreground">
+          <Button asChild size="lg" className="mt-12">
             <Link href="/menu">Explore Full Menu <ArrowRight className="ml-2 h-5 w-5"/></Link>
           </Button>
         </div>
@@ -130,7 +131,7 @@ export default function Home() {
 function DishCard({ dish }: { dish: Dish }) {
   const image = PlaceHolderImages.get(dish.imageId);
   return (
-    <Card className="text-left overflow-hidden transform hover:scale-105 transition-transform duration-300">
+    <Card className="text-left overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-primary/20 hover:shadow-2xl">
       {image && (
         <div className="aspect-video relative">
           <Image
@@ -158,5 +159,3 @@ function DishCard({ dish }: { dish: Dish }) {
     </Card>
   );
 }
-
-    

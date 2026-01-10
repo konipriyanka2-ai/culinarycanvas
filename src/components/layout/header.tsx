@@ -6,14 +6,14 @@ import { VelvetTableLogo } from './logo';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-sm">
       <div className="container flex h-20 items-center">
         <div className="md:hidden">
           <MobileNav />
         </div>
         <div className="flex items-center space-x-2 md:mr-6">
           <Link href="/" className="flex items-center space-x-2">
-             <VelvetTableLogo className="h-8 w-8" />
+             <VelvetTableLogo className="h-8 w-8 text-primary" />
             <span className="font-headline text-2xl font-bold tracking-wide">
               Velvet Table
             </span>

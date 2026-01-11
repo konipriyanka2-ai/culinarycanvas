@@ -12,6 +12,7 @@ import {
   User,
   Wallet,
   CreditCard,
+  Trophy,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
@@ -28,21 +29,27 @@ const settingsGroups = [
     ],
   },
   {
+    title: 'Rewards & More',
+    items: [
+      { icon: Trophy, label: 'My Rewards', href: '/rewards' },
+      { icon: Wallet, label: 'Offers & Coupons', href: '/offers' },
+    ],
+  },
+  {
     title: 'General',
     items: [
       { component: 'ThemeSwitcher' },
       { component: 'NotificationSwitcher' },
       { icon: CreditCard, label: 'Payment Options', href: '/payment-options' },
-      { icon: Share2, label: 'Share the App', href: '/', isPlaceholder: true },
+      { icon: Share2, label: 'Share the App', href: '/' },
     ],
   },
   {
     title: 'Support & Information',
     items: [
       { icon: Newspaper, label: 'Our Information', href: '/contact' },
-      { icon: Wallet, label: 'Offers & Coupons', href: '/offers' },
       { icon: Star, label: 'Feeding World', href: '/', isPlaceholder: true },
-      { icon: HelpCircle, label: 'Other Information', href: '/', isPlaceholder: true },
+      { icon: HelpCircle, label: 'Other Information', href: '/' },
     ],
   },
 ];

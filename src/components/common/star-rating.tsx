@@ -11,11 +11,11 @@ export function StarRating({ rating = 0, totalStars = 5, className }: StarRating
   const roundedRating = Math.round(rating);
 
   return (
-    <div className={cn('flex items-center gap-0.5', className)}>
+    <div className={cn('flex items-center gap-0.5', className)} aria-label={`Rating: ${roundedRating} out of ${totalStars} stars`}>
       {[...Array(totalStars)].map((_, i) => (
         <Star
           key={i}
-          className={cn('h-4 w-4', i < roundedRating ? 'fill-current' : 'text-muted-foreground/30')}
+          className={cn('h-4 w-4', i < roundedRating ? 'fill-current text-yellow-400' : 'text-muted-foreground/30')}
         />
       ))}
     </div>

@@ -77,6 +77,7 @@ export function FeedbackForm() {
                             onMouseEnter={() => setHoveredRating(ratingValue)}
                             onClick={() => field.onChange(ratingValue)}
                             className="focus:outline-none"
+                            aria-label={`Rate ${ratingValue} out of 5 stars`}
                           >
                             <Star
                               className={cn(

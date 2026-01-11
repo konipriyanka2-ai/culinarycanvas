@@ -46,24 +46,25 @@ export function Testimonials() {
         loop: true,
       }}
       className="w-full max-w-4xl mx-auto"
+      aria-label="Guest testimonials"
     >
       <CarouselContent>
         {testimonials.map((testimonial, index) => (
           <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-            <div className="p-1">
-              <Card className="h-full">
-                <CardContent className="flex flex-col items-center text-center justify-center p-6 space-y-4">
+            <div className="p-1 h-full">
+              <Card className="h-full flex flex-col">
+                <CardContent className="flex flex-col items-center text-center justify-center p-6 space-y-4 flex-grow">
                    <Avatar>
                     <AvatarImage src={`https://api.dicebear.com/8.x/lorelei/svg?seed=${testimonial.name}`} alt={testimonial.name} />
                     <AvatarFallback>{testimonial.avatar}</AvatarFallback>
                   </Avatar>
                   <div className="space-y-1">
                      <h4 className="text-lg font-semibold">{testimonial.name}</h4>
-                     <StarRating rating={testimonial.rating} className="justify-center text-primary"/>
+                     <StarRating rating={testimonial.rating} className="justify-center"/>
                   </div>
-                  <p className="text-sm text-muted-foreground italic">
+                  <blockquote className="text-sm text-muted-foreground italic">
                     "{testimonial.quote}"
-                  </p>
+                  </blockquote>
                 </CardContent>
               </Card>
             </div>

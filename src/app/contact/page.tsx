@@ -3,66 +3,81 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import Image from 'next/image';
 
 export default function ContactPage() {
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
-      <div className="text-center mb-12">
+      <div className="text-center mb-16">
         <h1 className="font-headline text-5xl md:text-6xl font-bold">
-          Contact Us
+          Get in Touch
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-          We'd love to hear from you. Reach out with any questions or for special inquiries.
+          We'd love to hear from you. Reach out with any questions, for special inquiries, or to share your experience.
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        <Card className="shadow-lg">
-          <CardHeader>
-            <CardTitle className="font-headline text-2xl">Send a Message</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form className="space-y-4">
-              <Input placeholder="Your Name" />
-              <Input type="email" placeholder="Your Email" />
-              <Textarea placeholder="Your Message" rows={5} />
-              <Button size="lg" className="w-full">Send Message</Button>
-            </form>
-          </CardContent>
-        </Card>
-        
-        <div className="space-y-6">
-           <Card>
+      <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+        {/* Contact Info & Map */}
+        <div className="space-y-8">
+           <Card className="shadow-lg">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Visit Us</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-muted-foreground">
               <div className="flex items-center gap-4">
                 <MapPin className="h-6 w-6 text-primary" />
-                <span>123 Artistry Ave, Flavor Town</span>
+                <span>123 Artistry Ave, Flavor Town, USA</span>
               </div>
               <div className="flex items-center gap-4">
                 <Clock className="h-6 w-6 text-primary" />
-                <span>Tue-Sun: 5pm - 10pm</span>
+                <span>Tue-Sun: 5:00 PM - 10:00 PM</span>
               </div>
             </CardContent>
+            <div className="aspect-video bg-muted rounded-b-lg">
+                <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
+                    <Image
+                        src="https://picsum.photos/seed/map/800/450"
+                        alt="A map showing the location of Velvet Table restaurant."
+                        width={800}
+                        height={450}
+                        className="w-full h-full object-cover rounded-b-lg"
+                        data-ai-hint="map location"
+                    />
+                </a>
+            </div>
           </Card>
-           <Card>
+           <Card className="shadow-lg">
              <CardHeader>
-              <CardTitle className="font-headline text-2xl">Get in Touch</CardTitle>
+              <CardTitle className="font-headline text-2xl">Contact Details</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-muted-foreground">
-              <a href="tel:123-456-7890" className="flex items-center gap-4 hover:text-primary">
+              <a href="tel:123-456-7890" className="flex items-center gap-4 hover:text-primary transition-colors">
                 <Phone className="h-6 w-6 text-primary" />
                 <span>(123) 456-7890</span>
               </a>
-              <a href="mailto:contact@velvettable.com" className="flex items-center gap-4 hover:text-primary">
+              <a href="mailto:contact@velvettable.com" className="flex items-center gap-4 hover:text-primary transition-colors">
                 <Mail className="h-6 w-6 text-primary" />
                 <span>contact@velvettable.com</span>
               </a>
             </CardContent>
            </Card>
         </div>
+
+        {/* Contact Form */}
+        <Card className="shadow-lg h-fit">
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl">Send a Message</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form className="space-y-4">
+              <Input placeholder="Your Name" aria-label="Your Name"/>
+              <Input type="email" placeholder="Your Email" aria-label="Your Email" />
+              <Textarea placeholder="Your Message" rows={6} aria-label="Your Message" />
+              <Button size="lg" className="w-full">Send Message</Button>
+            </form>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

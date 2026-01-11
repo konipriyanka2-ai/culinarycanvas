@@ -147,25 +147,13 @@ export default function Home() {
 }
 
 function DishCard({ dish }: { dish: Dish }) {
-  const image = PlaceHolderImages.get(dish.imageId);
   const isChefChoice = dish.rating >= 4.9;
   return (
-    <Card className="text-left overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
-      {image && (
-        <div className="aspect-video relative">
-          <Image
-            src={image.imageUrl}
-            alt={dish.name}
-            fill
-            className="object-cover"
-            data-ai-hint={image.imageHint}
-          />
-           {isChefChoice && (
-              <div className="absolute top-2 left-2 flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full text-primary-foreground bg-primary">
-                <Award className="h-3 w-3"/>
-                Chef's Choice
-              </div>
-            )}
+    <Card className="text-left overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 flex flex-col">
+      {isChefChoice && (
+        <div className="p-2 bg-primary text-primary-foreground text-xs font-semibold flex items-center gap-1 justify-center">
+          <Award className="h-3 w-3"/>
+          Chef's Choice
         </div>
       )}
       <CardHeader>
@@ -175,7 +163,7 @@ function DishCard({ dish }: { dish: Dish }) {
           <span className="text-xs text-muted-foreground">({dish.reviews} reviews)</span>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex-grow">
         <p className="text-sm text-muted-foreground">{dish.description}</p>
       </CardContent>
       <CardFooter>

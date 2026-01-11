@@ -1,8 +1,6 @@
 'use client';
 import { useCart } from '@/hooks/use-cart';
-import Image from 'next/image';
 import Link from 'next/link';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -62,20 +60,8 @@ export default function CartPage() {
       <div className="grid lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-4">
           {cartItems.map(item => {
-            const image = PlaceHolderImages.get(item.imageId);
             return (
               <Card key={item.id} className="flex items-center p-4">
-                {image && (
-                  <div className="relative w-24 h-24 rounded-md overflow-hidden mr-4">
-                    <Image
-                      src={image.imageUrl}
-                      alt={item.name}
-                      fill
-                      className="object-cover"
-                      sizes="100px"
-                    />
-                  </div>
-                )}
                 <div className="flex-grow">
                   <h3 className="font-semibold text-lg">{item.name}</h3>
                   <p className="text-sm text-muted-foreground">${item.price}</p>

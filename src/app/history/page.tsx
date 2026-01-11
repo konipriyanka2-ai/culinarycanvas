@@ -2,17 +2,11 @@
 
 import { useOrderHistory } from '@/hooks/use-order-history';
 import { useCart } from '@/hooks/use-cart';
-import Image from 'next/image';
 import Link from 'next/link';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import {
   Accordion,
@@ -20,7 +14,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { History, ShoppingCart, Repeat } from 'lucide-react';
+import { History, Repeat } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function HistoryPage() {
@@ -80,20 +74,8 @@ export default function HistoryPage() {
             <AccordionContent>
               <div className="space-y-4 pt-4">
                 {order.items.map((item) => {
-                  const image = PlaceHolderImages.get(item.imageId);
                   return (
                     <Card key={item.id} className="flex items-center p-4">
-                      {image && (
-                        <div className="relative w-20 h-20 rounded-md overflow-hidden mr-4">
-                          <Image
-                            src={image.imageUrl}
-                            alt={item.name}
-                            fill
-                            className="object-cover"
-                            sizes="80px"
-                          />
-                        </div>
-                      )}
                       <div className="flex-grow">
                         <h4 className="font-semibold">{item.name}</h4>
                         <p className="text-sm text-muted-foreground">

@@ -1,9 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { menuData, type Dish } from './menu-data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { StarRating } from '@/components/common/star-rating';
@@ -43,6 +41,7 @@ export default function MenuPage() {
               className="pl-10"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              suppressHydrationWarning
             />
           </div>
           <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 h-auto">
@@ -160,33 +159,20 @@ function CuisineMenu({ cuisineName, allDishes, vegDishes, nonVegDishes }: { cuis
 
 
 function DishCard({ dish }: { dish: Dish }) {
-  const image = PlaceHolderImages.get(dish.imageId);
   const isChefChoice = dish.rating >= 4.9;
 
   return (
     <Card className="flex flex-col text-left overflow-hidden h-full transition-all duration-300 shadow-md hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
-      {image && (
-        <div className="aspect-video relative">
-          <Image
-            src={image.imageUrl}
-            alt={dish.name}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            data-ai-hint={image.imageHint}
-          />
-           <div className="absolute top-2 right-2 flex flex-col items-end gap-2">
-            <span className={`text-xs font-semibold px-2 py-1 rounded-full text-white ${dish.diet === 'Veg' ? 'bg-green-600' : 'bg-red-600'}`}>{dish.diet}</span>
-            {isChefChoice && (
-              <span className="flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full text-primary-foreground bg-primary">
-                <Award className="h-3 w-3"/>
-                Chef's Choice
-              </span>
-            )}
-           </div>
-        </div>
-      )}
-      <CardHeader>
+       <div className="p-4 flex justify-between items-start">
+        <span className={`text-xs font-semibold px-2 py-1 rounded-full text-white ${dish.diet === 'Veg' ? 'bg-green-600' : 'bg-red-600'}`}>{dish.diet}</span>
+        {isChefChoice && (
+          <span className="flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full text-primary-foreground bg-primary">
+            <Award className="h-3 w-3"/>
+            Chef's Choice
+          </span>
+        )}
+       </div>
+      <CardHeader className="pt-0">
         <CardTitle className="font-headline text-2xl">{dish.name}</CardTitle>
         <div className="flex items-center gap-2 pt-1">
           <StarRating rating={dish.rating} className="text-primary" />

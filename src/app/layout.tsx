@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -7,6 +8,7 @@ import { Footer } from '@/components/layout/footer';
 import { CartProvider } from '@/hooks/use-cart.tsx';
 import { BottomNav } from '@/components/layout/bottom-nav';
 import { OrderHistoryProvider } from '@/hooks/use-order-history';
+import { ThemeProvider } from '@/app/providers';
 
 export const metadata: Metadata = {
   title: 'Velvet Table',
@@ -20,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -30,17 +32,24 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased')}>
-        <OrderHistoryProvider>
-          <CartProvider>
-            <div className="relative flex min-h-screen flex-col">
-              <Header />
-              <main className="flex-1 pb-20 md:pb-0">{children}</main>
-              <Footer />
-            </div>
-            <BottomNav />
-            <Toaster />
-          </CartProvider>
-        </OrderHistoryProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <OrderHistoryProvider>
+            <CartProvider>
+              <div className="relative flex min-h-screen flex-col">
+                <Header />
+                <main className="flex-1 pb-20 md:pb-0">{children}</main>
+                <Footer />
+              </div>
+              <BottomNav />
+              <Toaster />
+            </CartProvider>
+          </OrderHistoryProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

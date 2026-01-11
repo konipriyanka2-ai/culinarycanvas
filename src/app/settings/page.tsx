@@ -5,7 +5,6 @@ import {
   HelpCircle,
   History,
   LogOut,
-  Moon,
   Newspaper,
   Bell,
   Share2,
@@ -15,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
+import { ThemeSwitcher } from './theme-switcher';
 
 const settingsGroups = [
   {
@@ -28,7 +28,7 @@ const settingsGroups = [
   {
     title: 'General',
     items: [
-      { icon: Moon, label: 'Theme', description: 'Light / Dark', href: '#' },
+      { component: 'ThemeSwitcher' },
       { icon: Bell, label: 'Notifications', href: '#' },
       { icon: Share2, label: 'Share the App', href: '#' },
     ],
@@ -44,14 +44,18 @@ const settingsGroups = [
   },
 ];
 
-const SettingsItem = ({ item }: { item: { icon: React.ElementType, label: string, href?: string, description?: string } }) => {
+const SettingsItem = ({ item }: { item: { icon?: React.ElementType, label?: string, href?: string, description?: string, component?: string } }) => {
+  if (item.component === 'ThemeSwitcher') {
+    return <ThemeSwitcher />;
+  }
+  
   const isPlaceholder = !item.href || item.href === '#';
   const ItemContent = (
     <div
       className={`px-6 py-4 flex items-center justify-between ${isPlaceholder ? 'cursor-not-allowed text-muted-foreground' : 'hover:bg-muted/50 cursor-pointer'}`}
     >
       <div className="flex items-center gap-4">
-        <item.icon className={`h-6 w-6 ${isPlaceholder ? '' : 'text-primary'}`} />
+        {item.icon && <item.icon className={`h-6 w-6 ${isPlaceholder ? '' : 'text-primary'}`} />}
         <div>
           <p className={`font-medium ${isPlaceholder ? '' : 'text-foreground'}`}>{item.label}</p>
           {item.description && (
@@ -93,8 +97,8 @@ export default function SettingsPage() {
                   <h3 className="text-lg font-semibold text-muted-foreground">{group.title}</h3>
                 </div>
                 <ul className="divide-y">
-                  {group.items.map((item) => (
-                    <li key={item.label}>
+                  {group.items.map((item, index) => (
+                    <li key={item.label || index}>
                        <SettingsItem item={item} />
                     </li>
                   ))}

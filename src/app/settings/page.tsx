@@ -37,7 +37,7 @@ const settingsGroups = [
     title: 'Support & Information',
     items: [
       { icon: Newspaper, label: 'Our Information', href: '/contact' },
-      { icon: Wallet, label: 'Payment & Coupons', href: '/rewards' },
+      { icon: Wallet, label: 'Payment & Coupons', href: '/offers' },
       { icon: Star, label: 'Feeding World', href: '#' },
       { icon: HelpCircle, label: 'Other Information', href: '#' },
     ],
@@ -50,14 +50,16 @@ const SettingsItem = ({ item }: { item: { icon?: React.ElementType, label?: stri
   }
   
   const isPlaceholder = !item.href || item.href === '#';
+  const effectiveHref = isPlaceholder ? "/" : item.href;
+
   const ItemContent = (
     <div
-      className={`px-6 py-4 flex items-center justify-between ${isPlaceholder ? 'cursor-not-allowed text-muted-foreground' : 'hover:bg-muted/50 cursor-pointer'}`}
+      className={`px-6 py-4 flex items-center justify-between ${isPlaceholder ? 'opacity-50 cursor-default' : 'hover:bg-muted/50 cursor-pointer'}`}
     >
       <div className="flex items-center gap-4">
         {item.icon && <item.icon className={`h-6 w-6 ${isPlaceholder ? '' : 'text-primary'}`} />}
         <div>
-          <p className={`font-medium ${isPlaceholder ? '' : 'text-foreground'}`}>{item.label}</p>
+          <p className={`font-medium ${isPlaceholder ? 'text-muted-foreground' : 'text-foreground'}`}>{item.label}</p>
           {item.description && (
             <p className="text-sm text-muted-foreground">{item.description}</p>
           )}
@@ -67,12 +69,8 @@ const SettingsItem = ({ item }: { item: { icon?: React.ElementType, label?: stri
     </div>
   );
 
-  if (isPlaceholder) {
-    return ItemContent;
-  }
-
   return (
-    <Link href={item.href!}>
+    <Link href={effectiveHref} aria-disabled={isPlaceholder} onClick={(e) => isPlaceholder && e.preventDefault()}>
         {ItemContent}
     </Link>
   );
@@ -106,13 +104,15 @@ export default function SettingsPage() {
               </li>
             ))}
              <li>
-                <div className="px-6 py-4 flex items-center justify-between hover:bg-muted/50 cursor-pointer text-destructive">
-                  <div className="flex items-center gap-4">
-                    <LogOut className="h-6 w-6" />
-                    <p className="font-medium">Logout</p>
-                  </div>
-                  <ChevronRight className="h-5 w-5" />
-                </div>
+                <Link href="/" onClick={(e) => e.preventDefault()}>
+                    <div className="px-6 py-4 flex items-center justify-between hover:bg-muted/50 cursor-pointer text-destructive opacity-50">
+                    <div className="flex items-center gap-4">
+                        <LogOut className="h-6 w-6" />
+                        <p className="font-medium">Logout</p>
+                    </div>
+                    <ChevronRight className="h-5 w-5" />
+                    </div>
+                </Link>
             </li>
           </ul>
         </CardContent>

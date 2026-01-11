@@ -13,7 +13,7 @@ export function MainNav({
   const routes = [
     { href: '/', label: 'Home' },
     { href: '/menu', label: 'Menu' },
-    { href: '/rewards', label: 'Rewards' },
+    { href: '/reservations', label: 'Reservations' },
     { href: '/reviews', label: 'Reviews' },
     { href: '/contact', label: 'Contact' },
   ];

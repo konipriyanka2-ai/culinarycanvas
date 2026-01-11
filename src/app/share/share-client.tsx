@@ -35,7 +35,12 @@ export function ShareClient() {
       } else {
         throw new Error("Web Share API not supported");
       }
-    } catch (err) {
+    } catch (err: any) {
+        // NotAllowedError is thrown when the user dismisses the share sheet.
+        // We can safely ignore this error.
+        if (err.name === 'NotAllowedError') {
+            return;
+        }
       console.error('Error sharing:', err);
       // Fallback for when sharing fails or is not supported
       copyToClipboard();

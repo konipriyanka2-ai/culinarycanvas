@@ -50,7 +50,6 @@ const SettingsItem = ({ item }: { item: { icon?: React.ElementType, label?: stri
   }
   
   const isPlaceholder = !item.href || item.href === '#';
-  const effectiveHref = isPlaceholder ? "/" : item.href;
 
   const ItemContent = (
     <div
@@ -69,9 +68,13 @@ const SettingsItem = ({ item }: { item: { icon?: React.ElementType, label?: stri
     </div>
   );
 
+  if (isPlaceholder) {
+    return <div>{ItemContent}</div>;
+  }
+
   return (
-    <Link href={effectiveHref} aria-disabled={isPlaceholder} onClick={(e) => isPlaceholder && e.preventDefault()}>
-        {ItemContent}
+    <Link href={item.href!}>
+      {ItemContent}
     </Link>
   );
 };
@@ -104,15 +107,13 @@ export default function SettingsPage() {
               </li>
             ))}
              <li>
-                <Link href="/" onClick={(e) => e.preventDefault()}>
-                    <div className="px-6 py-4 flex items-center justify-between hover:bg-muted/50 cursor-pointer text-destructive opacity-50">
-                    <div className="flex items-center gap-4">
-                        <LogOut className="h-6 w-6" />
-                        <p className="font-medium">Logout</p>
-                    </div>
-                    <ChevronRight className="h-5 w-5" />
-                    </div>
-                </Link>
+                <div className="px-6 py-4 flex items-center justify-between cursor-pointer text-destructive opacity-50">
+                  <div className="flex items-center gap-4">
+                      <LogOut className="h-6 w-6" />
+                      <p className="font-medium">Logout</p>
+                  </div>
+                  <ChevronRight className="h-5 w-5" />
+                </div>
             </li>
           </ul>
         </CardContent>

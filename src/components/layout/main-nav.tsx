@@ -11,10 +11,11 @@ export function MainNav({
 }: React.HTMLAttributes<HTMLElement>) {
   const pathname = usePathname();
   const routes = [
+    { href: '/', label: 'Home' },
     { href: '/menu', label: 'Menu' },
-    { href: '/rewards', label: 'Rewards' },
-    { href: '/history', label: 'History' },
-    { href: '/ask-the-chef', label: 'Ask the Chef' },
+    { href: '/reservations', label: 'Reservations' },
+    { href: '/reviews', label: 'Reviews' },
+    { href: '/contact', label: 'Contact' },
   ];
 
   return (
@@ -28,7 +29,7 @@ export function MainNav({
           href={route.href}
           className={cn(
             'text-base font-medium transition-colors hover:text-primary',
-            pathname.startsWith(route.href)
+            (pathname === '/' && route.href === '/') || (pathname !== '/' && route.href !== '/' && pathname.startsWith(route.href))
               ? 'text-primary'
               : 'text-muted-foreground'
           )}

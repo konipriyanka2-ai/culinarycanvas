@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { MobileNav } from './mobile-nav';
 import { MainNav } from './main-nav';
-import { CartIcon } from './cart-icon';
 import { VelvetTableLogo } from './logo';
 import { Button } from '@/components/ui/button';
 
@@ -21,9 +20,6 @@ export function Header() {
           <MainNav />
         </div>
         <div className="flex flex-1 items-center justify-end gap-2">
-           <div className="hidden md:block">
-            <CartIcon />
-           </div>
            <Button asChild className="hidden md:flex">
              <Link href="/reservations">Reserve a Table</Link>
            </Button>

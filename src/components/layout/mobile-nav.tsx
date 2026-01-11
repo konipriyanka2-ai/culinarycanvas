@@ -23,9 +23,8 @@ export function MobileNav() {
     { href: '/', label: 'Home' },
     { href: '/menu', label: 'Menu' },
     { href: '/reservations', label: 'Reservations' },
-    { href: '/rewards', label: 'Rewards' },
-    { href: '/history', label: 'History' },
-    { href: '/ask-the-chef', label: 'Ask the Chef' },
+    { href: '/reviews', label: 'Reviews' },
+    { href: '/contact', label: 'Contact' },
   ];
 
   return (

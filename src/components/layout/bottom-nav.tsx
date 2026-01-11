@@ -2,18 +2,16 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, UtensilsCrossed, History, BookMarked, ShoppingCart } from 'lucide-react';
+import { Home, UtensilsCrossed, CalendarCheck, MessageSquareQuote, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useCart } from '@/hooks/use-cart';
 
 export function BottomNav() {
   const pathname = usePathname();
-  const { cartCount } = useCart();
   const routes = [
     { href: '/', label: 'Home', icon: Home },
     { href: '/menu', label: 'Menu', icon: UtensilsCrossed },
-    { href: '/history', label: 'History', icon: History },
-    { href: '/cart', label: 'Cart', icon: ShoppingCart, badge: cartCount > 0 ? cartCount : null },
+    { href: '/reservations', label: 'Book', icon: CalendarCheck },
+    { href: '/reviews', label: 'Reviews', icon: MessageSquareQuote },
   ];
 
   return (
@@ -33,11 +31,6 @@ export function BottomNav() {
             >
               <div className="relative">
                 <Icon className="w-6 h-6 mb-1 transition-transform duration-200 group-hover:scale-110" />
-                {route.badge != null && (
-                  <span className="absolute -top-2 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                    {route.badge}
-                  </span>
-                )}
               </div>
               <span className="text-xs">{route.label}</span>
             </Link>

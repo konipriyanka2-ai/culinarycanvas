@@ -24,6 +24,7 @@ export function MobileNav() {
     { href: '/', label: 'Home' },
     { href: '/menu', label: 'Menu' },
     { href: '/reservations', label: 'Reservations' },
+    { href: '/ask-the-chef', label: 'Ask the Chef' },
     { href: '/reviews', label: 'Reviews' },
     { href: '/contact', label: 'Contact' },
     { href: '/rewards', label: 'Rewards' },
@@ -33,7 +34,6 @@ export function MobileNav() {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <div className="flex items-center">
-           <CartIcon />
            <Button asChild variant="ghost" size="icon">
               <Link href="/settings" aria-label="View user settings">
                 <User className="h-6 w-6" />

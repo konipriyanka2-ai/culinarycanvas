@@ -4,8 +4,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { menuData, type Dish } from './menu/menu-data';
-import { StarRating } from '@/components/common/star-rating';
-import { ArrowRight, Award } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { FeedbackForm } from '@/components/common/feedback-form';
 import { Testimonials } from '@/components/common/testimonials';
 
@@ -30,7 +29,7 @@ export default function Home() {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-end text-center text-white pb-20 md:pb-32 p-4">
+        <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
           <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight drop-shadow-lg">
             Velvet Table
           </h1>
@@ -38,8 +37,11 @@ export default function Home() {
             Where every dish is a masterpiece and every meal is an experience.
           </p>
           <div className="mt-8 flex gap-4">
-            <Button asChild size="lg" className="text-primary-foreground text-base font-bold">
+            <Button asChild size="lg" className="text-lg font-bold">
               <Link href="/reservations">Reserve a Table</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="text-lg bg-transparent text-white border-white hover:bg-white hover:text-black">
+              <Link href="/menu">Explore Menu</Link>
             </Button>
           </div>
         </div>
@@ -48,23 +50,17 @@ export default function Home() {
       {/* Story Section */}
       <section className="py-16 lg:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div className="space-y-4">
-              <h2 className="font-headline text-4xl lg:text-5xl font-bold text-primary">
-                Our Philosophy
-              </h2>
-              <p className="text-muted-foreground text-lg">
-                At Velvet Table, we believe that food is an art form. Our
-                journey began with a simple vision: to transform the finest
-                ingredients into edible masterpieces. We source globally, cook
-                with passion, and present each dish with creative flair.
-              </p>
-              <p className="text-muted-foreground">
-                Our restaurant is more than just a place to eat; it’s a space
-                to create memories, celebrate moments, and indulge in the
-                artistry of flavor from around the world.
-              </p>
+            <div className="text-center max-w-3xl mx-auto mb-16">
+                 <h2 className="font-headline text-4xl lg:text-5xl font-bold text-primary">
+                    An Artistry of Flavor
+                </h2>
+                <p className="text-muted-foreground text-lg mt-4">
+                    At Velvet Table, we believe that food is an art form. Our
+                    journey began with a simple vision: to transform the finest
+                    ingredients into edible masterpieces, creating a global culinary experience.
+                </p>
             </div>
+          <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
             {storyImage1 && (
               <div className="rounded-lg overflow-hidden shadow-2xl transition-transform duration-300 hover:scale-105">
                 <Image
@@ -77,6 +73,17 @@ export default function Home() {
                 />
               </div>
             )}
+             <div className="space-y-4">
+              <h3 className="font-headline text-3xl font-bold">
+                Our Philosophy
+              </h3>
+              <p className="text-muted-foreground">
+                We source globally, cook
+                with passion, and present each dish with creative flair. 
+                Our restaurant is more than just a place to eat; it’s a space
+                to create memories and celebrate moments.
+              </p>
+            </div>
           </div>
           <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center mt-16 lg:mt-24">
             {storyImage2 && (
@@ -92,12 +99,12 @@ export default function Home() {
               </div>
             )}
             <div className="space-y-4 md:order-1">
-              <h2 className="font-headline text-4xl lg:text-5xl font-bold text-primary">
+              <h3 className="font-headline text-3xl font-bold">
                 Taste the World
-              </h2>
-              <p className="text-muted-foreground text-lg">
+              </h3>
+              <p className="text-muted-foreground">
                 From Italian pasta to Japanese ramen, every ingredient is chosen 
-                with purpose. Our chefs, true artists in their own right, blend 
+                with purpose. Our chefs blend 
                 traditional techniques with modern innovation to create flavors 
                 that are both familiar and surprising.
               </p>
@@ -147,21 +154,10 @@ export default function Home() {
 }
 
 function DishCard({ dish }: { dish: Dish }) {
-  const isChefChoice = dish.rating >= 4.9;
   return (
-    <Card className="text-left overflow-hidden transition-all duration-300 shadow-md hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 flex flex-col">
-      {isChefChoice && (
-        <div className="p-2 bg-primary text-primary-foreground text-xs font-semibold flex items-center gap-1 justify-center">
-          <Award className="h-3 w-3"/>
-          Chef's Choice
-        </div>
-      )}
+    <Card className="text-left overflow-hidden transition-all duration-300 shadow-md hover:shadow-primary/10 hover:shadow-xl hover:-translate-y-2 flex flex-col bg-card">
       <CardHeader>
         <CardTitle className="font-headline text-2xl">{dish.name}</CardTitle>
-         <div className="flex items-center gap-2 pt-1">
-          <StarRating rating={dish.rating} className="text-primary"/>
-          <span className="text-xs text-muted-foreground">({dish.reviews} reviews)</span>
-        </div>
       </CardHeader>
       <CardContent className="flex-grow">
         <p className="text-sm text-muted-foreground">{dish.description}</p>

@@ -41,7 +41,7 @@ const settingsGroups = [
       { component: 'ThemeSwitcher' },
       { component: 'NotificationSwitcher' },
       { icon: CreditCard, label: 'Payment Options', href: '/payment-options' },
-      { icon: Share2, label: 'Share the App', href: '/' },
+      { icon: Share2, label: 'Share the App', href: '/share' },
     ],
   },
   {

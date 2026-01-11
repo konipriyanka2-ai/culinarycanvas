@@ -1,10 +1,8 @@
 
-
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { Separator } from '@/components/ui/separator';
-import { Award, Gift, Star, Ticket, Trophy, Users } from 'lucide-react';
+import { Award, Gift, Star, Trophy, Users } from 'lucide-react';
 import Image from 'next/image';
 
 const rewards = [

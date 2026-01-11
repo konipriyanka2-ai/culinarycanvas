@@ -36,8 +36,8 @@ const settingsGroups = [
   {
     title: 'Support & Information',
     items: [
-      { icon: Newspaper, label: 'Our Information', href: '#' },
-      { icon: Wallet, label: 'Payment & Coupons', href: '#' },
+      { icon: Newspaper, label: 'Our Information', href: '/contact' },
+      { icon: Wallet, label: 'Payment & Coupons', href: '/rewards' },
       { icon: Star, label: 'Feeding World', href: '#' },
       { icon: HelpCircle, label: 'Other Information', href: '#' },
     ],

@@ -22,7 +22,7 @@ export function MobileNav() {
   const routes = [
     { href: '/', label: 'Home' },
     { href: '/menu', label: 'Menu' },
-    { href: '/reservations', label: 'Reservations' },
+    { href: '/rewards', label: 'Rewards' },
     { href: '/reviews', label: 'Reviews' },
     { href: '/contact', label: 'Contact' },
   ];

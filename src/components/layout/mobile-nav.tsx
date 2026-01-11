@@ -15,6 +15,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { VelvetTableLogo } from './logo';
+import { CartIcon } from './cart-icon';
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -25,12 +26,14 @@ export function MobileNav() {
     { href: '/reservations', label: 'Reservations' },
     { href: '/reviews', label: 'Reviews' },
     { href: '/contact', label: 'Contact' },
+    { href: '/rewards', label: 'Rewards' },
   ];
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <div className="flex items-center">
+           <CartIcon />
            <Button asChild variant="ghost" size="icon">
               <Link href="/settings">
                 <User className="h-6 w-6" />
@@ -74,4 +77,5 @@ export function MobileNav() {
 }
 
     
+
 

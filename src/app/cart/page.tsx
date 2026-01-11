@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
-import { Trash2, ShoppingCart } from 'lucide-react';
+import { Trash2, ShoppingCart, CreditCard, Smartphone, Truck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useOrderHistory } from '@/hooks/use-order-history';
 
@@ -105,6 +105,24 @@ export default function CartPage() {
                 <span>Total</span>
                 <span>${(cartTotal * 1.1).toFixed(2)}</span>
               </div>
+               <Separator />
+               <div>
+                <h4 className="font-semibold mb-2 text-muted-foreground">Payment Methods</h4>
+                <div className="flex items-center justify-around gap-2 text-muted-foreground">
+                    <div className="flex flex-col items-center gap-1">
+                        <CreditCard className="h-6 w-6" />
+                        <span className="text-xs">Card</span>
+                    </div>
+                    <div className="flex flex-col items-center gap-1">
+                        <Smartphone className="h-6 w-6" />
+                        <span className="text-xs">UPI</span>
+                    </div>
+                    <div className="flex flex-col items-center gap-1">
+                        <Truck className="h-6 w-6" />
+                        <span className="text-xs">Cash on Delivery</span>
+                    </div>
+                </div>
+               </div>
             </CardContent>
             <CardFooter>
               <Button size="lg" className="w-full" onClick={handleCheckout}>Place Order (Simulation)</Button>

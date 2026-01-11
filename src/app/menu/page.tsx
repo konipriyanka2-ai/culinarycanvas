@@ -5,8 +5,11 @@ import { menuData, type Dish } from './menu-data';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
-import { Search } from 'lucide-react';
+import { Search, Heart } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { AddToCartButton } from './add-to-cart-button';
+import { useToast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
 
 export default function MenuPage() {
   const cuisines: Dish['cuisine'][] = [
@@ -157,10 +160,24 @@ function CuisineMenu({ cuisineName, allDishes, vegDishes, nonVegDishes }: { cuis
 
 
 function DishCard({ dish }: { dish: Dish }) {
+  const { toast } = useToast();
+  const [isWishlisted, setIsWishlisted] = useState(false);
+
+  const handleWishlistClick = () => {
+    setIsWishlisted(!isWishlisted);
+    toast({
+      title: isWishlisted ? 'Removed from Wishlist' : 'Added to Wishlist',
+      description: `${dish.name} has been ${isWishlisted ? 'removed from' : 'added to'} your wishlist.`,
+    });
+  };
+
   return (
     <Card className="flex flex-col text-left overflow-hidden h-full transition-all duration-300 shadow-md hover:shadow-primary/10 hover:shadow-xl hover:-translate-y-2 bg-card">
        <div className="p-4 flex justify-between items-start">
         <span className={`text-xs font-semibold px-2 py-1 rounded-full text-white ${dish.diet === 'Veg' ? 'bg-green-600' : 'bg-red-600'}`}>{dish.diet}</span>
+         <Button variant="ghost" size="icon" className="h-8 w-8 -mt-2 -mr-2" onClick={handleWishlistClick}>
+            <Heart className={cn("h-5 w-5 text-muted-foreground", isWishlisted && "fill-destructive text-destructive")} />
+         </Button>
        </div>
       <CardHeader className="pt-0">
         <CardTitle className="font-headline text-2xl">{dish.name}</CardTitle>
@@ -170,6 +187,7 @@ function DishCard({ dish }: { dish: Dish }) {
       </CardContent>
       <CardFooter className="flex items-center justify-between">
         <p className="font-semibold text-xl text-primary">${dish.price}</p>
+        <AddToCartButton dish={dish} />
       </CardFooter>
     </Card>
   );

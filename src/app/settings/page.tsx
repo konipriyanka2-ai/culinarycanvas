@@ -15,6 +15,7 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { ThemeSwitcher } from './theme-switcher';
+import { NotificationSwitcher } from './notification-switcher';
 
 const settingsGroups = [
   {
@@ -29,8 +30,8 @@ const settingsGroups = [
     title: 'General',
     items: [
       { component: 'ThemeSwitcher' },
-      { icon: Bell, label: 'Notifications', href: '#' },
-      { icon: Share2, label: 'Share the App', href: '#' },
+      { component: 'NotificationSwitcher' },
+      { icon: Share2, label: 'Share the App', href: '#', isPlaceholder: true },
     ],
   },
   {
@@ -38,18 +39,21 @@ const settingsGroups = [
     items: [
       { icon: Newspaper, label: 'Our Information', href: '/contact' },
       { icon: Wallet, label: 'Payment & Coupons', href: '/offers' },
-      { icon: Star, label: 'Feeding World', href: '#' },
-      { icon: HelpCircle, label: 'Other Information', href: '#' },
+      { icon: Star, label: 'Feeding World', href: '#', isPlaceholder: true },
+      { icon: HelpCircle, label: 'Other Information', href: '#', isPlaceholder: true },
     ],
   },
 ];
 
-const SettingsItem = ({ item }: { item: { icon?: React.ElementType, label?: string, href?: string, description?: string, component?: string } }) => {
+const SettingsItem = ({ item }: { item: { icon?: React.ElementType, label?: string, href?: string, description?: string, component?: string, isPlaceholder?: boolean } }) => {
   if (item.component === 'ThemeSwitcher') {
     return <ThemeSwitcher />;
   }
+  if (item.component === 'NotificationSwitcher') {
+    return <NotificationSwitcher />;
+  }
   
-  const isPlaceholder = !item.href || item.href === '#';
+  const isPlaceholder = item.isPlaceholder;
 
   const ItemContent = (
     <div
@@ -68,12 +72,12 @@ const SettingsItem = ({ item }: { item: { icon?: React.ElementType, label?: stri
     </div>
   );
 
-  if (isPlaceholder) {
+  if (isPlaceholder || !item.href) {
     return <div>{ItemContent}</div>;
   }
 
   return (
-    <Link href={item.href!}>
+    <Link href={item.href}>
       {ItemContent}
     </Link>
   );
@@ -107,7 +111,7 @@ export default function SettingsPage() {
               </li>
             ))}
              <li>
-                <div className="px-6 py-4 flex items-center justify-between cursor-pointer text-destructive opacity-50">
+                <div className="px-6 py-4 flex items-center justify-between cursor-pointer text-destructive opacity-70 hover:opacity-100">
                   <div className="flex items-center gap-4">
                       <LogOut className="h-6 w-6" />
                       <p className="font-medium">Logout</p>

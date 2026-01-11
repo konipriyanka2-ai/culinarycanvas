@@ -4,6 +4,7 @@ import { MainNav } from './main-nav';
 import { VelvetTableLogo } from './logo';
 import { Button } from '@/components/ui/button';
 import { User } from 'lucide-react';
+import { CartIcon } from './cart-icon';
 
 export function Header() {
   return (
@@ -21,6 +22,7 @@ export function Header() {
           <MainNav />
         </div>
         <div className="flex flex-1 items-center justify-end gap-2">
+           <CartIcon />
            <Button asChild className="hidden md:flex">
              <Link href="/reservations">Reserve a Table</Link>
            </Button>

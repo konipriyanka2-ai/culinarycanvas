@@ -265,12 +265,6 @@
       "imageHint": "caprese salad"
     },
     {
-      "id": "menu-margherita-pizza",
-      "description": "A classic margherita pizza.",
-      "imageUrl": "https://images.pexels.com/photos/1653877/pexels-photo-1653877.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-      "imageHint": "margherita pizza"
-    },
-    {
       "id": "menu-gnocchi-pesto",
       "description": "Soft potato gnocchi with pesto.",
       "imageUrl": "https://images.pexels.com/photos/5699419/pexels-photo-5699419.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
@@ -977,18 +971,6 @@
       "description": "A plate of sesame balls.",
       "imageUrl": "https://cdn.pixabay.com/photo/2021/01/22/19/18/sesame-ball-5941198_1280.jpg",
       "imageHint": "sesame balls"
-    },
-    {
-      "id": "menu-cannoli",
-      "description": "Crispy cannoli with creamy filling.",
-      "imageUrl": "https://cdn.pixabay.com/photo/2019/12/28/18/14/cannoli-4725355_1280.jpg",
-      "imageHint": "cannoli dessert"
-    },
-    {
-      "id": "menu-osso-buco",
-      "description": "Braised veal shank Osso Buco.",
-      "imageUrl": "https://cdn.pixabay.com/photo/2020/03/18/18/17/ossobuco-4944964_1280.jpg",
-      "imageHint": "osso buco"
     }
   ]
 }

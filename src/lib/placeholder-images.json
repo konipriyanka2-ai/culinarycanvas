@@ -283,12 +283,6 @@
       "imageHint": "fritto misto"
     },
     {
-      "id": "menu-cannoli",
-      "description": "Crispy cannoli with creamy filling.",
-      "imageUrl": "https://cdn.pixabay.com/photo/2019/12/28/18/14/cannoli-4725355_1280.jpg",
-      "imageHint": "cannoli dessert"
-    },
-    {
       "id": "menu-minestrone-soup",
       "description": "Hearty vegetable minestrone soup.",
       "imageUrl": "https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
@@ -299,12 +293,6 @@
       "description": "Crispy polenta fries.",
       "imageUrl": "https://images.pexels.com/photos/8992923/pexels-photo-8992923.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
       "imageHint": "polenta fries"
-    },
-    {
-      "id": "menu-osso-buco",
-      "description": "Braised veal shank Osso Buco.",
-      "imageUrl": "https://cdn.pixabay.com/photo/2020/03/18/18/17/ossobuco-4944964_1280.jpg",
-      "imageHint": "osso buco"
     },
     {
       "id": "menu-lasagna",
@@ -989,6 +977,18 @@
       "description": "A plate of sesame balls.",
       "imageUrl": "https://cdn.pixabay.com/photo/2021/01/22/19/18/sesame-ball-5941198_1280.jpg",
       "imageHint": "sesame balls"
+    },
+    {
+      "id": "menu-cannoli",
+      "description": "Crispy cannoli with creamy filling.",
+      "imageUrl": "https://cdn.pixabay.com/photo/2019/12/28/18/14/cannoli-4725355_1280.jpg",
+      "imageHint": "cannoli dessert"
+    },
+    {
+      "id": "menu-osso-buco",
+      "description": "Braised veal shank Osso Buco.",
+      "imageUrl": "https://cdn.pixabay.com/photo/2020/03/18/18/17/ossobuco-4944964_1280.jpg",
+      "imageHint": "osso buco"
     }
   ]
 }

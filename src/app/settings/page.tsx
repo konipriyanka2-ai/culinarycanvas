@@ -20,9 +20,9 @@ const settingsGroups = [
   {
     title: 'Account',
     items: [
-      { icon: User, label: 'Profile', href: '#' },
+      { icon: User, label: 'Profile', href: '/profile' },
       { icon: History, label: 'Order History', href: '/history' },
-      { icon: Heart, label: 'Wishlist', href: '#' },
+      { icon: Heart, label: 'Wishlist', href: '/wishlist' },
     ],
   },
   {

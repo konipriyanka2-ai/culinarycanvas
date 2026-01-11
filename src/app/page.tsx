@@ -154,8 +154,20 @@ export default function Home() {
 }
 
 function DishCard({ dish }: { dish: Dish }) {
+  const dishImage = PlaceHolderImages.get(dish.imageId);
   return (
     <Card className="text-left overflow-hidden transition-all duration-300 shadow-md hover:shadow-primary/10 hover:shadow-xl hover:-translate-y-2 flex flex-col bg-card">
+      {dishImage && (
+        <div className="aspect-video relative">
+          <Image 
+            src={dishImage.imageUrl} 
+            alt={dishImage.description} 
+            fill
+            className="object-cover"
+            data-ai-hint={dishImage.imageHint}
+           />
+        </div>
+      )}
       <CardHeader>
         <CardTitle className="font-headline text-2xl">{dish.name}</CardTitle>
       </CardHeader>

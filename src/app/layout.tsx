@@ -11,9 +11,9 @@ import { OrderHistoryProvider } from '@/hooks/use-order-history';
 import { ThemeProvider } from '@/app/providers';
 
 export const metadata: Metadata = {
-  title: 'Velvet Table',
+  title: 'Velvet Table | Exquisite Dining & Culinary Art',
   description:
-    'An immersive restaurant experience that feels like art, not a template.',
+    'Experience an immersive culinary journey at Velvet Table. We transform the finest ingredients into edible masterpieces, offering a global menu that feels like art. Reserve your table today.',
 };
 
 export default function RootLayout({

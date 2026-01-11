@@ -65,7 +65,7 @@ export default function RewardsPage() {
                 <div className="relative w-full max-w-sm aspect-square my-4">
                     {/* Placeholder for a spin wheel graphic */}
                     <div className="relative h-full w-full">
-                        <Image src="https://picsum.photos/seed/spinwheel/500/500" alt="Spin Wheel" fill className="object-cover rounded-full pointer-events-none" data-ai-hint="color wheel" />
+                        <Image src="https://picsum.photos/seed/spinwheel/500/500" alt="A colorful spin-to-win wheel with various prizes" fill className="object-cover rounded-full pointer-events-none" data-ai-hint="color wheel" />
                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[150%] z-10">
                             <div className="w-0 h-0 
                                 border-l-[20px] border-l-transparent
@@ -97,7 +97,7 @@ export default function RewardsPage() {
                         </div>
                         <div className="flex flex-col items-center justify-center p-6 bg-muted/50 border-t md:border-t-0 md:border-l">
                              <div className="w-24 h-24 bg-white p-2 rounded-md">
-                                <Image src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${reward.qrValue}`} alt="QR Code" width={100} height={100} />
+                                <Image src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${reward.qrValue}`} alt={`QR Code for ${reward.title}`} width={100} height={100} />
                             </div>
                             <p className="mt-2 text-xs text-muted-foreground">Show QR in-store</p>
                         </div>

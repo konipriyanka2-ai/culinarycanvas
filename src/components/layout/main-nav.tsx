@@ -19,7 +19,7 @@ export function MainNav({
   ];
 
   return (
-    <nav
+    <div
       className={cn('flex items-center space-x-4 lg:space-x-6', className)}
       {...props}
     >
@@ -37,8 +37,6 @@ export function MainNav({
           {route.label}
         </Link>
       ))}
-    </nav>
+    </div>
   );
 }
-
-    

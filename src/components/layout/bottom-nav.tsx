@@ -15,7 +15,7 @@ export function BottomNav() {
   ];
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 z-50 w-full h-20 bg-card border-t border-border">
+    <nav className="md:hidden fixed bottom-0 left-0 z-50 w-full h-20 bg-card border-t border-border" aria-label="Mobile Navigation">
       <div className="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
         {routes.map((route) => {
           const Icon = route.icon;
@@ -37,6 +37,6 @@ export function BottomNav() {
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 }

@@ -35,12 +35,12 @@ export function MobileNav() {
         <div className="flex items-center">
            <CartIcon />
            <Button asChild variant="ghost" size="icon">
-              <Link href="/settings">
+              <Link href="/settings" aria-label="View user settings">
                 <User className="h-6 w-6" />
                 <span className="sr-only">Settings</span>
               </Link>
             </Button>
-            <Button variant="ghost" size="icon" className="md:hidden">
+            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open main menu">
               <Menu className="h-6 w-6" />
               <span className="sr-only">Toggle Menu</span>
             </Button>
@@ -50,11 +50,11 @@ export function MobileNav() {
         <SheetHeader>
           <SheetTitle className="sr-only">Main Menu</SheetTitle>
         </SheetHeader>
-        <Link href="/" className="mb-8 flex items-center" onClick={() => setOpen(false)}>
+        <Link href="/" className="mb-8 flex items-center" onClick={() => setOpen(false)} aria-label="Velvet Table Homepage">
            <VelvetTableLogo className="h-8 w-8 mr-2" />
           <span className="font-headline text-xl font-bold">Velvet Table</span>
         </Link>
-        <nav className="flex flex-col space-y-6">
+        <nav className="flex flex-col space-y-6" aria-label="Mobile main navigation">
           {routes.map((route) => (
             <Link
               key={route.href}
@@ -75,5 +75,3 @@ export function MobileNav() {
     </Sheet>
   );
 }
-
-    

@@ -4,20 +4,17 @@ import {
   Heart,
   HelpCircle,
   History,
-  Image as ImageIcon,
   LogOut,
   Moon,
   Newspaper,
   Bell,
   Share2,
-  Shield,
   Star,
-  Ticket,
   User,
   Wallet,
 } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
+import { Card, CardContent } from '@/components/ui/card';
+import Link from 'next/link';
 
 const settingsGroups = [
   {
@@ -31,7 +28,7 @@ const settingsGroups = [
   {
     title: 'General',
     items: [
-      { icon: Moon, label: 'Theme', description: 'Light / Dark' },
+      { icon: Moon, label: 'Theme', description: 'Light / Dark', href: '#' },
       { icon: Bell, label: 'Notifications', href: '#' },
       { icon: Share2, label: 'Share the App', href: '#' },
     ],
@@ -47,6 +44,36 @@ const settingsGroups = [
   },
 ];
 
+const SettingsItem = ({ item }: { item: { icon: React.ElementType, label: string, href?: string, description?: string } }) => {
+  const isPlaceholder = !item.href || item.href === '#';
+  const ItemContent = (
+    <div
+      className={`px-6 py-4 flex items-center justify-between ${isPlaceholder ? 'cursor-not-allowed text-muted-foreground' : 'hover:bg-muted/50 cursor-pointer'}`}
+    >
+      <div className="flex items-center gap-4">
+        <item.icon className={`h-6 w-6 ${isPlaceholder ? '' : 'text-primary'}`} />
+        <div>
+          <p className={`font-medium ${isPlaceholder ? '' : 'text-foreground'}`}>{item.label}</p>
+          {item.description && (
+            <p className="text-sm text-muted-foreground">{item.description}</p>
+          )}
+        </div>
+      </div>
+      <ChevronRight className="h-5 w-5 text-muted-foreground" />
+    </div>
+  );
+
+  if (isPlaceholder) {
+    return ItemContent;
+  }
+
+  return (
+    <Link href={item.href!}>
+        {ItemContent}
+    </Link>
+  );
+};
+
 export default function SettingsPage() {
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
@@ -60,24 +87,15 @@ export default function SettingsPage() {
       <Card className="max-w-2xl mx-auto shadow-lg">
         <CardContent className="p-0">
           <ul className="divide-y">
-            {settingsGroups.map((group, groupIndex) => (
+            {settingsGroups.map((group) => (
               <li key={group.title}>
                 <div className="px-6 py-4">
                   <h3 className="text-lg font-semibold text-muted-foreground">{group.title}</h3>
                 </div>
                 <ul className="divide-y">
                   {group.items.map((item) => (
-                    <li key={item.label} className="px-6 py-4 flex items-center justify-between hover:bg-muted/50 cursor-pointer">
-                      <div className="flex items-center gap-4">
-                        <item.icon className="h-6 w-6 text-primary" />
-                        <div>
-                          <p className="font-medium">{item.label}</p>
-                          {item.description && (
-                            <p className="text-sm text-muted-foreground">{item.description}</p>
-                          )}
-                        </div>
-                      </div>
-                      <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    <li key={item.label}>
+                       <SettingsItem item={item} />
                     </li>
                   ))}
                 </ul>

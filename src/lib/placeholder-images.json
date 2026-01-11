@@ -971,6 +971,24 @@
       "description": "A plate of sesame balls.",
       "imageUrl": "https://cdn.pixabay.com/photo/2021/01/22/19/18/sesame-ball-5941198_1280.jpg",
       "imageHint": "sesame balls"
+    },
+    {
+      "id": "menu-margherita-pizza",
+      "description": "Classic Neapolitan pizza with San Marzano tomatoes, fresh mozzarella, basil, and olive oil.",
+      "imageUrl": "https://images.pexels.com/photos/1653877/pexels-photo-1653877.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+      "imageHint": "margherita pizza"
+    },
+    {
+      "id": "menu-cannoli",
+      "description": "Crisp pastry tubes filled with a sweet, creamy ricotta cheese filling and chocolate chips.",
+      "imageUrl": "https://images.pexels.com/photos/4109946/pexels-photo-4109946.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+      "imageHint": "cannoli dessert"
+    },
+    {
+      "id": "menu-osso-buco",
+      "description": "Braised veal shanks in a rich white wine and vegetable sauce, served with saffron risotto.",
+      "imageUrl": "https://images.pexels.com/photos/4552046/pexels-photo-4552046.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+      "imageHint": "osso buco"
     }
   ]
 }

@@ -31,7 +31,7 @@ const settingsGroups = [
     items: [
       { component: 'ThemeSwitcher' },
       { component: 'NotificationSwitcher' },
-      { icon: Share2, label: 'Share the App', href: '#', isPlaceholder: true },
+      { icon: Share2, label: 'Share the App', href: '/', isPlaceholder: false },
     ],
   },
   {
@@ -39,8 +39,8 @@ const settingsGroups = [
     items: [
       { icon: Newspaper, label: 'Our Information', href: '/contact' },
       { icon: Wallet, label: 'Payment & Coupons', href: '/offers' },
-      { icon: Star, label: 'Feeding World', href: '#', isPlaceholder: true },
-      { icon: HelpCircle, label: 'Other Information', href: '#', isPlaceholder: true },
+      { icon: Star, label: 'Feeding World', href: '/', isPlaceholder: false },
+      { icon: HelpCircle, label: 'Other Information', href: '/', isPlaceholder: false },
     ],
   },
 ];

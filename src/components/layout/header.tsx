@@ -3,6 +3,7 @@ import { MobileNav } from './mobile-nav';
 import { MainNav } from './main-nav';
 import { VelvetTableLogo } from './logo';
 import { Button } from '@/components/ui/button';
+import { User } from 'lucide-react';
 
 export function Header() {
   return (
@@ -23,6 +24,12 @@ export function Header() {
            <Button asChild className="hidden md:flex">
              <Link href="/reservations">Reserve a Table</Link>
            </Button>
+           <Button asChild variant="ghost" size="icon">
+              <Link href="/settings">
+                <User className="h-6 w-6" />
+                <span className="sr-only">Settings</span>
+              </Link>
+            </Button>
         </div>
         <div className="md:hidden">
           <MobileNav />

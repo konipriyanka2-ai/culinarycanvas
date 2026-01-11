@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu } from 'lucide-react';
+import { Menu, User } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -30,10 +30,18 @@ export function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden">
-          <Menu className="h-6 w-6" />
-          <span className="sr-only">Toggle Menu</span>
-        </Button>
+        <div className="flex items-center">
+           <Button asChild variant="ghost" size="icon">
+              <Link href="/settings">
+                <User className="h-6 w-6" />
+                <span className="sr-only">Settings</span>
+              </Link>
+            </Button>
+            <Button variant="ghost" size="icon" className="md:hidden">
+              <Menu className="h-6 w-6" />
+              <span className="sr-only">Toggle Menu</span>
+            </Button>
+        </div>
       </SheetTrigger>
       <SheetContent side="left">
         <SheetHeader>

@@ -4,6 +4,31 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+const teamMembers = [
+    {
+        name: 'Marco Veratti',
+        role: 'Head Chef & Founder',
+        bio: 'With over 20 years of experience in Michelin-starred kitchens, Chef Marco brings a passion for innovation and a deep respect for tradition to every dish.',
+        avatar: 'MV',
+        imageSeed: 'chef-marco',
+    },
+    {
+        name: 'Isabella Rossi',
+        role: 'Sommelier',
+        bio: 'Isabella travels the world to curate our exceptional wine list, finding the perfect pairing to elevate your dining experience.',
+        avatar: 'IR',
+        imageSeed: 'sommelier-isabella',
+    },
+    {
+        name: 'Leo Gupta',
+        role: 'Restaurant Manager',
+        bio: 'Leo ensures every guest feels welcomed and every detail is perfect. His dedication to hospitality is the heart of the Velvet Table experience.',
+        avatar: 'LG',
+        imageSeed: 'manager-leo',
+    }
+];
 
 export default function ContactPage() {
   return (
@@ -79,6 +104,31 @@ export default function ContactPage() {
           </CardContent>
         </Card>
       </div>
+
+       {/* Meet the Team Section */}
+      <section id="meet-the-team" className="pt-16 lg:pt-24 max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+            <h2 className="font-headline text-4xl lg:text-5xl font-bold text-accent">Meet the Team</h2>
+            <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">The passion and expertise behind every plate.</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+            {teamMembers.map((member) => (
+                <Card key={member.name} className="text-center flex flex-col items-center pt-8 bg-card border-primary/20">
+                    <Avatar className="w-32 h-32 mb-4 border-4 border-primary/30">
+                        <AvatarImage src={`https://api.dicebear.com/8.x/lorelei/svg?seed=${member.imageSeed}`} alt={`Portrait of ${member.name}`} />
+                        <AvatarFallback>{member.avatar}</AvatarFallback>
+                    </Avatar>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl">{member.name}</CardTitle>
+                        <p className="text-accent font-semibold">{member.role}</p>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-sm text-muted-foreground">{member.bio}</p>
+                    </CardContent>
+                </Card>
+            ))}
+        </div>
+      </section>
     </div>
   );
 }

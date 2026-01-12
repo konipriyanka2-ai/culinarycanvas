@@ -86,26 +86,30 @@ export default function Home() {
 
       {/* Story Section */}
       <section id="about" className="py-16 lg:py-24 bg-secondary/30">
-        <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-4">
+        <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
                 <h2 className="font-headline text-4xl lg:text-5xl font-bold text-accent">Our Story</h2>
-                <p className="text-lg text-muted-foreground">
-                    Velvet Table was born from a simple idea: fine dining should be an experience, not a challenge. We blend culinary artistry with seamless technology to create a space where every meal is a celebration.
-                </p>
-                <p className="text-muted-foreground">
-                    Our chefs source the freshest local ingredients to craft dishes that are both innovative and timeless. We believe in the power of food to connect people and create lasting memories.
-                </p>
-                <Button asChild variant="link" className="text-lg text-accent p-0">
-                    <Link href="/contact">Meet the Team</Link>
-                </Button>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-                {storyImage1 && (
-                    <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full aspect-[4/5]" data-ai-hint={storyImage1.imageHint}/>
-                )}
-                 {storyImage2 && (
-                    <Image src={storyImage2.imageUrl} alt={storyImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full aspect-[4/5] mt-8" data-ai-hint={storyImage2.imageHint}/>
-                )}
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <div className="space-y-4 text-lg">
+                    <p className="text-muted-foreground">
+                        Velvet Table was born from a simple idea: fine dining should be an experience, not a challenge. We blend culinary artistry with seamless technology to create a space where every meal is a celebration.
+                    </p>
+                    <p className="text-muted-foreground">
+                        Our chefs source the freshest local ingredients to craft dishes that are both innovative and timeless. We believe in the power of food to connect people and create lasting memories.
+                    </p>
+                    <Button asChild variant="link" className="text-lg text-accent p-0">
+                        <Link href="/contact#meet-the-team">Meet the Team</Link>
+                    </Button>
+                </div>
+                <div className="relative h-96">
+                    {storyImage1 && (
+                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover absolute top-0 left-0 w-2/3 h-80" data-ai-hint={storyImage1.imageHint}/>
+                    )}
+                     {storyImage2 && (
+                        <Image src={storyImage2.imageUrl} alt={storyImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover absolute bottom-0 right-0 w-2/3 h-80" data-ai-hint={storyImage2.imageHint}/>
+                    )}
+                </div>
             </div>
         </div>
       </section>

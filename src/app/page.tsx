@@ -10,7 +10,9 @@ import { ChatFormLoader } from './ask-the-chef/chat-form-loader';
 import { Utensils, Calendar, ChefHat } from 'lucide-react';
 
 export default function Home() {
-  const storyImage1 = PlaceHolderImages.get('hero');
+  const heroImage = PlaceHolderImages.get('hero');
+  const storyImage1 = PlaceHolderImages.get('story-1');
+  const storyImage2 = PlaceHolderImages.get('story-2');
 
   const featuredDishes = menuData.filter(d => d.rating >= 4.9).slice(0, 3);
 
@@ -37,8 +39,8 @@ export default function Home() {
               </div>
             </div>
              <div className="h-96">
-                    {storyImage1 && (
-                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={storyImage1.imageHint}/>
+                    {heroImage && (
+                        <Image src={heroImage.imageUrl} alt={heroImage.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={heroImage.imageHint}/>
                     )}
               </div>
           </div>
@@ -98,9 +100,12 @@ export default function Home() {
                         <Link href="/contact#meet-the-team">Meet the Team <span aria-hidden="true" className="ml-1">→</span></Link>
                     </Button>
                 </div>
-                <div className="h-96">
+                <div className="grid grid-cols-2 gap-4">
                     {storyImage1 && (
-                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={storyImage1.imageHint}/>
+                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={storyImage1.imageHint}/>
+                    )}
+                    {storyImage2 && (
+                         <Image src={storyImage2.imageUrl} alt={storyImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full mt-8" data-ai-hint={storyImage2.imageHint}/>
                     )}
                 </div>
             </div>

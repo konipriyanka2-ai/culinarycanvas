@@ -1,8 +1,9 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { ThemeSwitcher } from './theme-switcher';
 import { NotificationSwitcher } from './notification-switcher';
-import { ChevronRight, ExternalLink, HelpCircle } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
 export default function SettingsPage() {
@@ -22,6 +23,10 @@ export default function SettingsPage() {
     {
         title: 'Contact Support',
         href: '/contact',
+    },
+     {
+        title: 'Ask the Chef',
+        href: '/#ask-the-chef',
     }
   ];
 
@@ -72,3 +77,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+    

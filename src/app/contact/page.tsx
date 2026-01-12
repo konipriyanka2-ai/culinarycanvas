@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -5,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const teamMembers = [
     {
@@ -31,6 +33,8 @@ const teamMembers = [
 ];
 
 export default function ContactPage() {
+    const galleryImage1 = PlaceHolderImages.get('story-1');
+    const galleryImage2 = PlaceHolderImages.get('story-2');
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
       <div className="text-center mb-16">
@@ -122,6 +126,20 @@ export default function ContactPage() {
             ))}
         </div>
       </section>
+
+      {/* Gallery Section */}
+      <section className="pt-24 lg:pt-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            {galleryImage1 && (
+                <Image src={galleryImage1.imageUrl} alt={galleryImage1.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={galleryImage1.imageHint}/>
+            )}
+            {galleryImage2 && (
+                <Image src={galleryImage2.imageUrl} alt={galleryImage2.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={galleryImage2.imageHint}/>
+            )}
+        </div>
+      </section>
     </div>
   );
 }
+
+    

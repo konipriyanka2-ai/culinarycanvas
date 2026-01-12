@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -9,8 +10,6 @@ import { ChatFormLoader } from './ask-the-chef/chat-form-loader';
 import { Utensils, Calendar, ChefHat } from 'lucide-react';
 
 export default function Home() {
-  const heroImage1 = PlaceHolderImages.get('story-1');
-  const heroImage2 = PlaceHolderImages.get('story-2');
   const storyImage1 = PlaceHolderImages.get('hero');
 
   const featuredDishes = menuData.filter(d => d.rating >= 4.9).slice(0, 3);
@@ -37,14 +36,11 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-             <div className="grid grid-cols-2 gap-4 h-96">
-                    {heroImage1 && (
-                        <Image src={heroImage1.imageUrl} alt={heroImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full col-span-1 self-start" data-ai-hint={heroImage1.imageHint}/>
+             <div className="h-96">
+                    {storyImage1 && (
+                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={storyImage1.imageHint}/>
                     )}
-                     {heroImage2 && (
-                        <Image src={heroImage2.imageUrl} alt={heroImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full col-span-1 self-end" data-ai-hint={heroImage2.imageHint}/>
-                    )}
-                </div>
+              </div>
           </div>
         </div>
       </section>
@@ -188,3 +184,5 @@ function DishCard({ dish }: { dish: any }) {
     </Card>
   );
 }
+
+    

@@ -15,7 +15,7 @@ export function StarRating({ rating = 0, totalStars = 5, className }: StarRating
       {[...Array(totalStars)].map((_, i) => (
         <Star
           key={i}
-          className={cn('h-4 w-4', i < roundedRating ? 'fill-current text-yellow-400' : 'text-muted-foreground/30')}
+          className={cn('h-4 w-4 text-accent', i < roundedRating ? 'fill-current' : 'fill-transparent')}
         />
       ))}
     </div>

@@ -52,7 +52,7 @@ export function Testimonials() {
         {testimonials.map((testimonial, index) => (
           <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
             <div className="p-1 h-full">
-              <Card className="h-full flex flex-col">
+              <Card className="h-full flex flex-col bg-card border-primary/10">
                 <CardContent className="flex flex-col items-center text-center justify-center p-6 space-y-4 flex-grow">
                    <Avatar>
                     <AvatarImage src={`https://api.dicebear.com/8.x/lorelei/svg?seed=${testimonial.name}`} alt={testimonial.name} />

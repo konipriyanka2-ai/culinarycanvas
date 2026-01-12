@@ -9,7 +9,7 @@ export default function ContactPage() {
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
       <div className="text-center mb-16">
-        <h1 className="font-headline text-5xl md:text-6xl font-bold">
+        <h1 className="font-headline text-5xl md:text-6xl font-bold text-accent">
           Get in Touch
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
@@ -20,17 +20,17 @@ export default function ContactPage() {
       <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
         {/* Contact Info & Map */}
         <div className="space-y-8">
-           <Card className="shadow-lg">
+           <Card className="shadow-lg bg-card border-primary/20">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Visit Us</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-muted-foreground">
               <div className="flex items-center gap-4">
-                <MapPin className="h-6 w-6 text-primary" />
+                <MapPin className="h-6 w-6 text-accent" />
                 <span>123 Artistry Ave, Flavor Town, USA</span>
               </div>
               <div className="flex items-center gap-4">
-                <Clock className="h-6 w-6 text-primary" />
+                <Clock className="h-6 w-6 text-accent" />
                 <span>Tue-Sun: 5:00 PM - 10:00 PM</span>
               </div>
             </CardContent>
@@ -47,17 +47,17 @@ export default function ContactPage() {
                 </a>
             </div>
           </Card>
-           <Card className="shadow-lg">
+           <Card className="shadow-lg bg-card border-primary/20">
              <CardHeader>
               <CardTitle className="font-headline text-2xl">Contact Details</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-muted-foreground">
-              <a href="tel:123-456-7890" className="flex items-center gap-4 hover:text-primary transition-colors">
-                <Phone className="h-6 w-6 text-primary" />
+              <a href="tel:123-456-7890" className="flex items-center gap-4 hover:text-accent transition-colors">
+                <Phone className="h-6 w-6 text-accent" />
                 <span>(123) 456-7890</span>
               </a>
-              <a href="mailto:contact@velvettable.com" className="flex items-center gap-4 hover:text-primary transition-colors">
-                <Mail className="h-6 w-6 text-primary" />
+              <a href="mailto:contact@velvettable.com" className="flex items-center gap-4 hover:text-accent transition-colors">
+                <Mail className="h-6 w-6 text-accent" />
                 <span>contact@velvettable.com</span>
               </a>
             </CardContent>
@@ -65,7 +65,7 @@ export default function ContactPage() {
         </div>
 
         {/* Contact Form */}
-        <Card className="shadow-lg h-fit">
+        <Card className="shadow-lg h-fit bg-card border-primary/20">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Send a Message</CardTitle>
           </CardHeader>
@@ -74,7 +74,7 @@ export default function ContactPage() {
               <Input placeholder="Your Name" aria-label="Your Name"/>
               <Input type="email" placeholder="Your Email" aria-label="Your Email" />
               <Textarea placeholder="Your Message" rows={6} aria-label="Your Message" />
-              <Button size="lg" className="w-full">Send Message</Button>
+              <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Send Message</Button>
             </form>
           </CardContent>
         </Card>

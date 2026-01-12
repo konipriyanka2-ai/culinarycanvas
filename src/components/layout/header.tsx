@@ -2,17 +2,16 @@ import Link from 'next/link';
 import { MainNav } from './main-nav';
 import { VelvetTableLogo } from './logo';
 import { Button } from '@/components/ui/button';
-import { User, Menu } from 'lucide-react';
-import { CartIcon } from './cart-icon';
+import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/95 backdrop-blur-sm">
       <div className="container flex h-20 items-center">
         <div className="flex items-center space-x-2 mr-6">
           <Link href="/" className="flex items-center space-x-2" aria-label="Velvet Table Homepage">
-             <VelvetTableLogo className="h-8 w-8 text-primary" />
+             <VelvetTableLogo className="h-8 w-8 text-accent" />
             <span className="font-headline text-2xl font-bold tracking-wide">
               Velvet Table
             </span>
@@ -22,23 +21,14 @@ export function Header() {
           <MainNav />
         </nav>
         <div className="flex flex-1 items-center justify-end gap-2">
-           <CartIcon />
-           <Button asChild className="hidden md:flex">
+           <Button asChild>
              <Link href="/reservations">Reserve a Table</Link>
            </Button>
-           <div className="hidden md:flex">
-             <Button asChild variant="ghost" size="icon">
-                <Link href="/settings" aria-label="View user settings">
-                  <User className="h-6 w-6" />
-                  <span className="sr-only">Settings</span>
-                </Link>
-              </Button>
-           </div>
         </div>
-        <div className="md:hidden">
+        <div className="md:hidden ml-4">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="outline" size="icon">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Open Menu</span>
               </Button>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -56,15 +55,14 @@ export function ReservationForm() {
 
   async function onSubmit(values: z.infer<typeof reservationSchema>) {
     setIsLoading(true);
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 1500));
     
-    // In a real app, this would be an API call.
-    // For this demo, we'll just generate a confirmation message.
-    const result = {
-      success: true,
-      message: `Thank you, ${values.name}! Your table for ${values.partySize} is confirmed for ${format(values.date, "eeee, MMMM d")} at ${values.time}. We look forward to seeing you.`,
-    }
+    const result = await makeReservationAction({
+      name: values.name,
+      date: values.date,
+      time: values.time,
+      partySize: parseInt(values.partySize, 10),
+      specialRequests: values.specialRequests
+    });
     
     setIsLoading(false);
 
@@ -75,14 +73,14 @@ export function ReservationForm() {
       toast({
         variant: "destructive",
         title: "Reservation Failed",
-        description: "Something went wrong. Please try again.",
+        description: result.message,
       });
     }
   }
 
   return (
     <>
-      <Card className="max-w-2xl mx-auto shadow-lg">
+      <Card className="max-w-2xl mx-auto shadow-lg bg-card border-primary/20">
         <CardHeader>
           <CardTitle className="font-headline text-2xl">Reservation Details</CardTitle>
         </CardHeader>
@@ -211,7 +209,7 @@ export function ReservationForm() {
               />
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={isLoading} className="w-full text-lg">
+              <Button type="submit" disabled={isLoading} className="w-full text-lg bg-accent text-accent-foreground hover:bg-accent/90">
                 {isLoading && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
                 {isLoading ? "Booking..." : "Confirm Reservation"}
               </Button>

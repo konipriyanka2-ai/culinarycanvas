@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -12,7 +11,7 @@ export function MainNav({
   const pathname = usePathname();
   const routes = [
     { href: '/', label: 'Home' },
-    { href: '/#about', label: 'About' },
+    { href: '/#about', label: 'Our Story' },
     { href: '/menu', label: 'Menu' },
     { href: '/#ask-the-chef', label: 'Ask the Chef' },
     { href: '/contact', label: 'Contact' },
@@ -28,10 +27,10 @@ export function MainNav({
           key={route.href}
           href={route.href}
           className={cn(
-            'text-lg md:text-base font-medium transition-colors hover:text-primary',
+            'text-lg md:text-base font-medium transition-colors hover:text-accent',
             (pathname === route.href || (route.href.includes('#') && pathname === '/'))
-              ? 'text-primary'
-              : 'text-muted-foreground'
+              ? 'text-accent'
+              : 'text-foreground'
           )}
         >
           {route.label}

@@ -1,14 +1,9 @@
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
-import { CartProvider } from '@/hooks/use-cart.tsx';
-import { BottomNav } from '@/components/layout/bottom-nav';
-import { OrderHistoryProvider } from '@/hooks/use-order-history';
-import { ThemeProvider } from '@/app/providers';
 
 export const metadata: Metadata = {
   title: 'Velvet Table | Simplified Fine-Dining Reservations',
@@ -32,24 +27,12 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased')}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <OrderHistoryProvider>
-            <CartProvider>
-              <div className="relative flex min-h-screen flex-col">
-                <Header />
-                <main className="flex-1 pb-20 md:pb-0">{children}</main>
-                <Footer />
-              </div>
-              <BottomNav />
-              <Toaster />
-            </CartProvider>
-          </OrderHistoryProvider>
-        </ThemeProvider>
+        <div className="relative flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+        </div>
+        <Toaster />
       </body>
     </html>
   );

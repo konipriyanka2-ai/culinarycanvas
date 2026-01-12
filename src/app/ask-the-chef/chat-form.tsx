@@ -61,7 +61,7 @@ export function ChatForm() {
   useEffect(() => {
     try {
         // Don't save the initial message if it's the only one
-        if (messages.length > 1 || (messages.length === 1 && messages[0].role !== 'model')) {
+        if (messages.length > 1 || (messages.length === 1 && messages[0].text !== initialBotMessage.text)) {
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(messages));
         }
     } catch (error) {
@@ -171,7 +171,7 @@ export function ChatForm() {
   };
 
   return (
-    <div className="flex flex-col h-[70vh] w-full max-w-3xl mx-auto bg-card border rounded-lg shadow-lg">
+    <div className="flex flex-col h-[70vh] w-full max-w-3xl mx-auto bg-card border rounded-lg shadow-lg border-primary/20">
       <div className="p-4 border-b flex items-center justify-between gap-4">
         <div className="flex items-center gap-4">
             <Avatar>
@@ -217,7 +217,7 @@ export function ChatForm() {
                 className={cn(
                   'max-w-xs md:max-w-md lg:max-w-lg rounded-xl px-4 py-3 text-sm whitespace-pre-wrap',
                   message.role === 'user'
-                    ? 'bg-primary text-primary-foreground'
+                    ? 'bg-accent text-accent-foreground'
                     : 'bg-muted'
                 )}
               >

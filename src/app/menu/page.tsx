@@ -5,11 +5,8 @@ import { menuData, type Dish } from './menu-data';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
-import { Search, Heart } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { AddToCartButton } from './add-to-cart-button';
-import { useToast } from '@/hooks/use-toast';
-import { Button } from '@/components/ui/button';
 
 export default function MenuPage() {
   const cuisines: Dish['cuisine'][] = [
@@ -27,7 +24,7 @@ export default function MenuPage() {
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
       <div className="text-center mb-12">
-        <h1 className="font-headline text-5xl md:text-6xl font-bold text-primary">A World of Flavor</h1>
+        <h1 className="font-headline text-5xl md:text-6xl font-bold text-accent">A World of Flavor</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
           Explore culinary creations from around the globe, crafted with passion and artistry.
         </p>
@@ -160,24 +157,10 @@ function CuisineMenu({ cuisineName, allDishes, vegDishes, nonVegDishes }: { cuis
 
 
 function DishCard({ dish }: { dish: Dish }) {
-  const { toast } = useToast();
-  const [isWishlisted, setIsWishlisted] = useState(false);
-
-  const handleWishlistClick = () => {
-    setIsWishlisted(!isWishlisted);
-    toast({
-      title: isWishlisted ? 'Removed from Wishlist' : 'Added to Wishlist',
-      description: `${dish.name} has been ${isWishlisted ? 'removed from' : 'added to'} your wishlist.`,
-    });
-  };
-
   return (
-    <Card className="flex flex-col text-left overflow-hidden h-full transition-all duration-300 shadow-md hover:shadow-primary/10 hover:shadow-xl hover:-translate-y-2 bg-card">
+    <Card className="flex flex-col text-left overflow-hidden h-full transition-all duration-300 shadow-md hover:shadow-primary/20 hover:shadow-xl hover:-translate-y-2 bg-card border-primary/10">
        <div className="p-4 flex justify-between items-start">
         <span className={`text-xs font-semibold px-2 py-1 rounded-full text-white ${dish.diet === 'Veg' ? 'bg-green-600' : 'bg-red-600'}`}>{dish.diet}</span>
-         <Button variant="ghost" size="icon" className="h-8 w-8 -mt-2 -mr-2" onClick={handleWishlistClick}>
-            <Heart className={cn("h-5 w-5 text-muted-foreground", isWishlisted && "fill-destructive text-destructive")} />
-         </Button>
        </div>
       <CardHeader className="pt-0">
         <CardTitle className="font-headline text-2xl">{dish.name}</CardTitle>
@@ -186,8 +169,7 @@ function DishCard({ dish }: { dish: Dish }) {
         <p className="text-sm text-muted-foreground">{dish.description}</p>
       </CardContent>
       <CardFooter className="flex items-center justify-between">
-        <p className="font-semibold text-xl text-primary">${dish.price}</p>
-        <AddToCartButton dish={dish} />
+        <p className="font-semibold text-xl text-accent">${dish.price}</p>
       </CardFooter>
     </Card>
   );

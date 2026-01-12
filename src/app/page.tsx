@@ -2,53 +2,55 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { menuData } from './menu/menu-data';
 import { Testimonials } from '@/components/common/testimonials';
 import { ChatFormLoader } from './ask-the-chef/chat-form-loader';
 import { Utensils, Calendar, ChefHat } from 'lucide-react';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.get('hero');
-  const storyImage1 = PlaceHolderImages.get('story-1');
-  const storyImage2 = PlaceHolderImages.get('story-2');
+  const heroImage1 = PlaceHolderImages.get('story-1');
+  const heroImage2 = PlaceHolderImages.get('story-2');
+  const storyImage1 = PlaceHolderImages.get('hero');
+
   const featuredDishes = menuData.filter(d => d.rating >= 4.9).slice(0, 3);
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-[90vh] md:h-screen w-full">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover"
-            priority
-            data-ai-hint={heroImage.imageHint}
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
-          <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight drop-shadow-lg">
-            Velvet Table
-          </h1>
-          <p className="mt-4 max-w-3xl text-lg md:text-xl text-stone-200 drop-shadow-md">
-            The art of fine dining, simplified. Effortlessly reserve your table and explore an exquisite menu, so you can focus on the moments that matter.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg" className="text-lg font-bold bg-accent text-accent-foreground hover:bg-accent/90">
-              <Link href="/reservations">Reserve Your Table</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="text-lg bg-transparent text-white border-white hover:bg-white hover:text-black">
-              <Link href="/menu">Explore Menu</Link>
-            </Button>
+      <section className="bg-background">
+        <div className="container mx-auto px-4 py-16 lg:py-24">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="text-left">
+              <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-primary">
+                Velvet Table
+              </h1>
+              <p className="mt-4 max-w-xl text-lg md:text-xl text-muted-foreground">
+                The art of fine dining, simplified. Effortlessly reserve your table and explore an exquisite menu, so you can focus on the moments that matter.
+              </p>
+              <div className="mt-8 flex gap-4">
+                <Button asChild size="lg" className="text-lg font-bold">
+                  <Link href="/reservations">Reserve Your Table</Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="text-lg">
+                  <Link href="/menu">Explore Menu</Link>
+                </Button>
+              </div>
+            </div>
+             <div className="grid grid-cols-2 gap-4 h-96">
+                    {heroImage1 && (
+                        <Image src={heroImage1.imageUrl} alt={heroImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full col-span-1 self-start" data-ai-hint={heroImage1.imageHint}/>
+                    )}
+                     {heroImage2 && (
+                        <Image src={heroImage2.imageUrl} alt={heroImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full col-span-1 self-end" data-ai-hint={heroImage2.imageHint}/>
+                    )}
+                </div>
           </div>
         </div>
       </section>
       
        {/* How it works Section */}
-      <section className="py-16 lg:py-24 bg-background">
+      <section className="py-16 lg:py-24 bg-card/30">
         <div className="container mx-auto px-4 text-center">
             <h2 className="font-headline text-4xl lg:text-5xl font-bold mb-4">An Unforgettable Experience</h2>
             <p className="text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">Three simple steps to culinary delight.</p>
@@ -85,13 +87,11 @@ export default function Home() {
       </section>
 
       {/* Story Section */}
-      <section id="about" className="py-16 lg:py-24 bg-secondary/30">
+      <section id="about" className="py-16 lg:py-24 bg-background">
         <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-                <h2 className="font-headline text-4xl lg:text-5xl font-bold text-accent">Our Story</h2>
-            </div>
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-                <div className="order-2 lg:order-1 space-y-6 text-lg">
+                <div className="space-y-6 text-lg">
+                    <h2 className="font-headline text-4xl lg:text-5xl font-bold text-accent">Our Story</h2>
                     <p className="text-muted-foreground">
                         Velvet Table was born from a simple idea: fine dining should be an experience, not a challenge. We blend culinary artistry with seamless technology to create a space where every meal is a celebration.
                     </p>
@@ -102,12 +102,9 @@ export default function Home() {
                         <Link href="/contact#meet-the-team">Meet the Team <span aria-hidden="true" className="ml-1">→</span></Link>
                     </Button>
                 </div>
-                <div className="order-1 lg:order-2 grid grid-cols-2 gap-4 h-96">
+                <div className="h-96">
                     {storyImage1 && (
-                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full col-span-1" data-ai-hint={storyImage1.imageHint}/>
-                    )}
-                     {storyImage2 && (
-                        <Image src={storyImage2.imageUrl} alt={storyImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full col-span-1 self-end" data-ai-hint={storyImage2.imageHint}/>
+                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={storyImage1.imageHint}/>
                     )}
                 </div>
             </div>
@@ -115,7 +112,7 @@ export default function Home() {
       </section>
 
       {/* Featured Menu Section */}
-      <section className="py-16 lg:py-24 bg-background">
+      <section className="py-16 lg:py-24 bg-card/30">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-4xl lg:text-5xl font-bold mb-4">
             Chef's Recommendations
@@ -130,7 +127,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-16 lg:py-24 bg-secondary/30">
+      <section className="py-16 lg:py-24 bg-background">
         <div className="container mx-auto px-4">
            <div className="text-center mb-12">
             <h2 className="font-headline text-4xl lg:text-5xl font-bold text-accent">
@@ -145,7 +142,7 @@ export default function Home() {
       </section>
 
        {/* Ask the Chef Section */}
-      <section id="ask-the-chef" className="py-16 lg:py-24 bg-background">
+      <section id="ask-the-chef" className="py-16 lg:py-24 bg-card/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12 max-w-3xl mx-auto">
             <h2 className="font-headline text-4xl lg:text-5xl font-bold">

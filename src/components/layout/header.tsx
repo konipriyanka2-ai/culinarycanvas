@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { MainNav } from './main-nav';
 import { VelvetTableLogo } from './logo';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
+import { Menu, User } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 export function Header() {
@@ -24,6 +24,14 @@ export function Header() {
            <Button asChild>
              <Link href="/reservations">Reserve a Table</Link>
            </Button>
+            <div className="hidden md:flex">
+                 <Button asChild variant="ghost" size="icon">
+                    <Link href="/settings" aria-label="View user settings">
+                        <User className="h-6 w-6" />
+                        <span className="sr-only">Settings</span>
+                    </Link>
+                </Button>
+            </div>
         </div>
         <div className="md:hidden ml-4">
           <Sheet>
@@ -36,6 +44,14 @@ export function Header() {
             <SheetContent>
                 <div className="mt-8">
                    <MainNav />
+                   <div className="mt-6 border-t pt-6">
+                        <Button asChild variant="ghost" className="w-full justify-start gap-2">
+                            <Link href="/settings" aria-label="View user settings">
+                                <User className="h-5 w-5" />
+                                Settings
+                            </Link>
+                        </Button>
+                   </div>
                 </div>
             </SheetContent>
           </Sheet>

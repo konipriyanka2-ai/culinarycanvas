@@ -42,9 +42,24 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-start">
+        {/* Contact Form */}
+        <Card className="shadow-lg h-fit bg-card border-primary/20 lg:order-2">
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl">Send a Message</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form className="space-y-4">
+              <Input placeholder="Your Name" aria-label="Your Name"/>
+              <Input type="email" placeholder="Your Email" aria-label="Your Email" />
+              <Textarea placeholder="Your Message" rows={6} aria-label="Your Message" />
+              <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Send Message</Button>
+            </form>
+          </CardContent>
+        </Card>
+
         {/* Contact Info & Map */}
-        <div className="space-y-8">
+        <div className="space-y-8 lg:order-1">
            <Card className="shadow-lg bg-card border-primary/20">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Visit Us</CardTitle>
@@ -58,26 +73,7 @@ export default function ContactPage() {
                 <Clock className="h-6 w-6 text-accent" />
                 <span>Tue-Sun: 5:00 PM - 10:00 PM</span>
               </div>
-            </CardContent>
-            <div className="aspect-video bg-muted rounded-b-lg">
-                <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
-                    <Image
-                        src="https://picsum.photos/seed/map/800/450"
-                        alt="A map showing the location of Velvet Table restaurant."
-                        width={800}
-                        height={450}
-                        className="w-full h-full object-cover rounded-b-lg"
-                        data-ai-hint="map location"
-                    />
-                </a>
-            </div>
-          </Card>
-           <Card className="shadow-lg bg-card border-primary/20">
-             <CardHeader>
-              <CardTitle className="font-headline text-2xl">Contact Details</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 text-muted-foreground">
-              <a href="tel:123-456-7890" className="flex items-center gap-4 hover:text-accent transition-colors">
+               <a href="tel:123-456-7890" className="flex items-center gap-4 hover:text-accent transition-colors">
                 <Phone className="h-6 w-6 text-accent" />
                 <span>(123) 456-7890</span>
               </a>
@@ -86,34 +82,31 @@ export default function ContactPage() {
                 <span>contact@velvettable.com</span>
               </a>
             </CardContent>
-           </Card>
+          </Card>
+           <div className="aspect-[4/3] bg-muted rounded-lg shadow-lg">
+                <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
+                    <Image
+                        src="https://picsum.photos/seed/map/800/600"
+                        alt="A map showing the location of Velvet Table restaurant."
+                        width={800}
+                        height={600}
+                        className="w-full h-full object-cover rounded-lg"
+                        data-ai-hint="map location"
+                    />
+                </a>
+            </div>
         </div>
-
-        {/* Contact Form */}
-        <Card className="shadow-lg h-fit bg-card border-primary/20">
-          <CardHeader>
-            <CardTitle className="font-headline text-2xl">Send a Message</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form className="space-y-4">
-              <Input placeholder="Your Name" aria-label="Your Name"/>
-              <Input type="email" placeholder="Your Email" aria-label="Your Email" />
-              <Textarea placeholder="Your Message" rows={6} aria-label="Your Message" />
-              <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Send Message</Button>
-            </form>
-          </CardContent>
-        </Card>
       </div>
 
        {/* Meet the Team Section */}
-      <section id="meet-the-team" className="pt-16 lg:pt-24 max-w-6xl mx-auto">
+      <section id="meet-the-team" className="pt-24 lg:pt-32">
         <div className="text-center mb-12">
             <h2 className="font-headline text-4xl lg:text-5xl font-bold text-accent">Meet the Team</h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">The passion and expertise behind every plate.</p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {teamMembers.map((member) => (
-                <Card key={member.name} className="text-center flex flex-col items-center pt-8 bg-card border-primary/20">
+                <Card key={member.name} className="text-center flex flex-col items-center pt-8 bg-card border-primary/20 overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
                     <Avatar className="w-32 h-32 mb-4 border-4 border-primary/30">
                         <AvatarImage src={`https://api.dicebear.com/8.x/lorelei/svg?seed=${member.imageSeed}`} alt={`Portrait of ${member.name}`} />
                         <AvatarFallback>{member.avatar}</AvatarFallback>
@@ -122,7 +115,7 @@ export default function ContactPage() {
                         <CardTitle className="font-headline text-2xl">{member.name}</CardTitle>
                         <p className="text-accent font-semibold">{member.role}</p>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex-grow">
                         <p className="text-sm text-muted-foreground">{member.bio}</p>
                     </CardContent>
                 </Card>

@@ -36,7 +36,7 @@ export default function Home() {
           <p className="mt-4 max-w-3xl text-lg md:text-xl text-stone-200 drop-shadow-md">
             The art of fine dining, simplified. Effortlessly reserve your table and explore an exquisite menu, so you can focus on the moments that matter.
           </p>
-          <div className="mt-8 flex gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Button asChild size="lg" className="text-lg font-bold bg-accent text-accent-foreground hover:bg-accent/90">
               <Link href="/reservations">Reserve Your Table</Link>
             </Button>
@@ -91,23 +91,23 @@ export default function Home() {
                 <h2 className="font-headline text-4xl lg:text-5xl font-bold text-accent">Our Story</h2>
             </div>
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-                <div className="space-y-4 text-lg">
+                <div className="order-2 lg:order-1 space-y-6 text-lg">
                     <p className="text-muted-foreground">
                         Velvet Table was born from a simple idea: fine dining should be an experience, not a challenge. We blend culinary artistry with seamless technology to create a space where every meal is a celebration.
                     </p>
                     <p className="text-muted-foreground">
                         Our chefs source the freshest local ingredients to craft dishes that are both innovative and timeless. We believe in the power of food to connect people and create lasting memories.
                     </p>
-                    <Button asChild variant="link" className="text-lg text-accent p-0">
-                        <Link href="/contact#meet-the-team">Meet the Team</Link>
+                    <Button asChild variant="link" className="text-lg text-accent p-0 h-auto">
+                        <Link href="/contact#meet-the-team">Meet the Team <span aria-hidden="true" className="ml-1">→</span></Link>
                     </Button>
                 </div>
-                <div className="relative h-96">
+                <div className="order-1 lg:order-2 grid grid-cols-2 gap-4 h-96">
                     {storyImage1 && (
-                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover absolute top-0 left-0 w-2/3 h-80" data-ai-hint={storyImage1.imageHint}/>
+                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full col-span-1" data-ai-hint={storyImage1.imageHint}/>
                     )}
                      {storyImage2 && (
-                        <Image src={storyImage2.imageUrl} alt={storyImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover absolute bottom-0 right-0 w-2/3 h-80" data-ai-hint={storyImage2.imageHint}/>
+                        <Image src={storyImage2.imageUrl} alt={storyImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full col-span-1 self-end" data-ai-hint={storyImage2.imageHint}/>
                     )}
                 </div>
             </div>

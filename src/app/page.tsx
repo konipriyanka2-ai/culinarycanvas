@@ -10,8 +10,6 @@ import { ChatFormLoader } from './ask-the-chef/chat-form-loader';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.get('hero');
-  const storyImage1 = PlaceHolderImages.get('story-1');
-  const storyImage2 = PlaceHolderImages.get('story-2');
 
   const topRatedDishes = menuData.filter(d => d.rating >= 4.9);
   const cannoli = menuData.find(d => d.id === 'ita-11');
@@ -73,9 +71,27 @@ export default function Home() {
                         <Link href="/contact#meet-the-team">Meet the Team <span aria-hidden="true" className="ml-1">→</span></Link>
                     </Button>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                    <Image src={'https://picsum.photos/seed/storyone/400/500'} alt={'A close-up shot of a chef meticulously plating a dish.'} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={'chef plating'}/>
-                    <Image src={'https://picsum.photos/seed/storytwo/400/500'} alt={'A vibrant photo of fresh, colorful vegetables on a wooden table.'} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full mt-8" data-ai-hint={'fresh ingredients'}/>
+                <div className="space-y-8">
+                  <Card className="bg-card border-primary/10">
+                    <CardHeader>
+                      <CardTitle className="font-headline text-2xl text-primary">The Art of Plating</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground">
+                        Every dish is a canvas. Our chefs meticulously craft each plate, balancing color, texture, and form to create a feast for the eyes as well as the palate. This dedication to presentation is our way of showing respect for the ingredients and for you, our guest.
+                      </p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-card border-primary/10">
+                    <CardHeader>
+                      <CardTitle className="font-headline text-2xl text-primary">From Farm to Table</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground">
+                        We believe that great food begins with great ingredients. We partner with local farmers and artisans who share our passion for quality and sustainability. This commitment ensures that every bite is fresh, flavorful, and ethically sourced.
+                      </p>
+                    </CardContent>
+                  </Card>
                 </div>
             </div>
         </div>

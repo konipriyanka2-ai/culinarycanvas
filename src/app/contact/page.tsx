@@ -3,14 +3,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, Award, Wine, User, ChefHat } from 'lucide-react';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function ContactPage() {
-    const galleryImage1 = PlaceHolderImages.get('story-1');
-    const galleryImage2 = PlaceHolderImages.get('story-2');
-    const teamBanner = PlaceHolderImages.get('team-banner');
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
       <div className="text-center mb-16">
@@ -78,15 +74,37 @@ export default function ContactPage() {
         </div>
       </div>
 
-      {/* Gallery Section */}
-      <section className="pt-24 lg:pt-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {galleryImage1 && (
-                <Image src={galleryImage1.imageUrl} alt={galleryImage1.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={galleryImage1.imageHint}/>
-            )}
-            {galleryImage2 && (
-                <Image src={galleryImage2.imageUrl} alt={galleryImage2.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={galleryImage2.imageHint}/>
-            )}
+       {/* Meet the Team Section */}
+       <section id="meet-the-team" className="pt-24 lg:pt-32">
+        <div className="text-center mb-12">
+          <h2 className="font-headline text-4xl lg:text-5xl font-bold">Meet the Team</h2>
+          <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">The artists behind your unforgettable dining experience.</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <Card className="bg-card border-primary/10 text-center">
+            <CardContent className="p-6">
+              <ChefHat className="h-12 w-12 text-accent mx-auto mb-4" />
+              <h3 className="font-headline text-2xl font-bold">Chef Antoine</h3>
+              <p className="text-sm font-semibold text-muted-foreground mb-2">Head Chef</p>
+              <p className="text-sm text-muted-foreground">With over 20 years of experience in Michelin-starred kitchens, Chef Antoine brings a passion for innovation and a deep respect for tradition to every dish.</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-card border-primary/10 text-center">
+            <CardContent className="p-6">
+              <Wine className="h-12 w-12 text-accent mx-auto mb-4" />
+              <h3 className="font-headline text-2xl font-bold">Isabella Rossi</h3>
+              <p className="text-sm font-semibold text-muted-foreground mb-2">Sommelier</p>
+              <p className="text-sm text-muted-foreground">Isabella travels the world to curate our award-winning wine list. Her expertise lies in finding the perfect pairing to elevate your meal from delicious to divine.</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-card border-primary/10 text-center">
+            <CardContent className="p-6">
+              <User className="h-12 w-12 text-accent mx-auto mb-4" />
+              <h3 className="font-headline text-2xl font-bold">Julian Wright</h3>
+              <p className="text-sm font-semibold text-muted-foreground mb-2">Restaurant Manager</p>
+              <p className="text-sm text-muted-foreground">Julian ensures that every aspect of your visit is seamless. From your reservation to your departure, his goal is to provide warm, attentive, and flawless service.</p>
+            </CardContent>
+          </Card>
         </div>
       </section>
     </div>

@@ -4,7 +4,7 @@ import { MainNav } from './main-nav';
 import { VelvetTableLogo } from './logo';
 import { Button } from '@/components/ui/button';
 import { Menu, User } from 'lucide-react';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 
 export function Header() {
   return (
@@ -43,6 +43,9 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent>
+                <SheetHeader>
+                  <SheetTitle className="sr-only">Main Menu</SheetTitle>
+                </SheetHeader>
                 <div className="mt-8">
                    <MainNav />
                    <div className="mt-6 border-t pt-6">

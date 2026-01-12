@@ -12,9 +12,8 @@ export function MainNav({
   const pathname = usePathname();
   const routes = [
     { href: '/', label: 'Home' },
+    { href: '/#about', label: 'About' },
     { href: '/menu', label: 'Menu' },
-    { href: '/reservations', label: 'Reservations' },
-    { href: '/ask-the-chef', label: 'Ask the Chef' },
     { href: '/contact', label: 'Contact' },
   ];
 
@@ -29,7 +28,7 @@ export function MainNav({
           href={route.href}
           className={cn(
             'text-lg md:text-base font-medium transition-colors hover:text-primary',
-            (pathname === '/' && route.href === '/') || (pathname !== '/' && route.href !== '/' && pathname.startsWith(route.href))
+            (pathname === route.href || (route.href.includes('#') && pathname === '/'))
               ? 'text-primary'
               : 'text-muted-foreground'
           )}

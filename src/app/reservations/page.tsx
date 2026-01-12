@@ -1,3 +1,4 @@
+
 import { ReservationFormLoader } from "./reservation-form-loader";
 
 export default function ReservationsPage() {
@@ -8,8 +9,7 @@ export default function ReservationsPage() {
           Reserve Your Table
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Book your experience at Velvet Table. For parties larger than 8,
-          please contact us directly. We look forward to welcoming you.
+          Secure your spot at Velvet Table for an unforgettable dining experience. For parties larger than 8, please contact us directly.
         </p>
       </div>
       <ReservationFormLoader />

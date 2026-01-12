@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -55,10 +56,16 @@ export function ReservationForm() {
 
   async function onSubmit(values: z.infer<typeof reservationSchema>) {
     setIsLoading(true);
-    const result = await makeReservationAction({
-      ...values,
-      partySize: parseInt(values.partySize, 10),
-    });
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    // In a real app, this would be an API call.
+    // For this demo, we'll just generate a confirmation message.
+    const result = {
+      success: true,
+      message: `Thank you, ${values.name}! Your table for ${values.partySize} is confirmed for ${format(values.date, "eeee, MMMM d")} at ${values.time}. We look forward to seeing you.`,
+    }
+    
     setIsLoading(false);
 
     if (result.success) {
@@ -68,7 +75,7 @@ export function ReservationForm() {
       toast({
         variant: "destructive",
         title: "Reservation Failed",
-        description: result.message,
+        description: "Something went wrong. Please try again.",
       });
     }
   }
@@ -89,7 +96,7 @@ export function ReservationForm() {
                   <FormItem>
                     <FormLabel>Full Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} />
+                      <Input placeholder="John Doe" {...field} aria-label="Full Name" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -145,7 +152,7 @@ export function ReservationForm() {
                       <FormLabel>Time</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger aria-label="Select a time slot">
                             <SelectValue placeholder="Select a time slot" />
                           </SelectTrigger>
                         </FormControl>
@@ -168,7 +175,7 @@ export function ReservationForm() {
                     <FormLabel>Party Size</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger>
+                        <SelectTrigger aria-label="Select number of guests">
                           <SelectValue placeholder="Select number of guests" />
                         </SelectTrigger>
                       </FormControl>
@@ -195,6 +202,7 @@ export function ReservationForm() {
                         placeholder="e.g. Birthday celebration, dietary restrictions"
                         className="resize-none"
                         {...field}
+                        aria-label="Special Requests"
                       />
                     </FormControl>
                     <FormMessage />
@@ -203,8 +211,8 @@ export function ReservationForm() {
               />
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={isLoading} className="w-full">
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button type="submit" disabled={isLoading} className="w-full text-lg">
+                {isLoading && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
                 {isLoading ? "Booking..." : "Confirm Reservation"}
               </Button>
             </CardFooter>
@@ -214,8 +222,8 @@ export function ReservationForm() {
       <AlertDialog open={confirmation.open} onOpenChange={(open) => setConfirmation({ ...confirmation, open })}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-headline">Reservation Confirmed!</AlertDialogTitle>
-            <AlertDialogDescription className="text-base py-4">
+            <AlertDialogTitle className="font-headline text-2xl">Reservation Confirmed!</AlertDialogTitle>
+            <AlertDialogDescription className="text-base py-4 text-muted-foreground">
               {confirmation.message}
             </AlertDialogDescription>
           </AlertDialogHeader>

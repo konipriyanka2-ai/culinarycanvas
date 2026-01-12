@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, UtensilsCrossed, CalendarCheck, MessageSquareQuote, Bot } from 'lucide-react';
+import { Home, UtensilsCrossed, CalendarCheck, MessageSquareQuote, Bot, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function BottomNav() {
@@ -10,8 +10,8 @@ export function BottomNav() {
   const routes = [
     { href: '/', label: 'Home', icon: Home },
     { href: '/menu', label: 'Menu', icon: UtensilsCrossed },
-    { href: '/reservations', label: 'Book', icon: CalendarCheck },
     { href: '/ask-the-chef', label: 'Ask AI', icon: Bot },
+    { href: '/settings', label: 'Profile', icon: User },
   ];
 
   return (

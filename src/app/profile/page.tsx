@@ -94,7 +94,6 @@ export default function ProfilePage() {
               <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
                 <DialogTrigger asChild>
                   <Button variant="outline" size="sm">
-                    <Trophy className="mr-2 h-4 w-4" />
                     Edit Profile
                   </Button>
                 </DialogTrigger>

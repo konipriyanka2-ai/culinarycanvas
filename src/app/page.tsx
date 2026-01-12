@@ -46,48 +46,6 @@ export default function Home() {
         </div>
       </section>
 
-       {/* Project Overview Section */}
-       <section id="about" className="py-16 lg:py-24 bg-card/50">
-        <div className="container mx-auto px-4 max-w-4xl">
-           <div className="text-center mb-12">
-            <h2 className="font-headline text-4xl lg:text-5xl font-bold text-primary">
-              About This Project
-            </h2>
-          </div>
-          <div className="space-y-8 text-lg text-muted-foreground">
-              <Card>
-                  <CardHeader>
-                      <CardTitle>The Problem</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                      <p>Fine-dining restaurant websites are often outdated, difficult to navigate on mobile, and lack efficient reservation systems. This project set out to solve that by creating a modern, mobile-first web app for "Velvet Table," focusing on a seamless user experience from menu discovery to booking.</p>
-                  </CardContent>
-              </Card>
-               <Card>
-                  <CardHeader>
-                      <CardTitle>Key Features</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                      <ul className="list-disc list-inside space-y-2">
-                        <li><strong>Mobile-First Responsive Design:</strong> Looks and works great on any device.</li>
-                        <li><strong>Interactive Reservation Form:</strong> A user-friendly form with clear validation and a confirmation modal.</li>
-                        <li><strong>Menu Exploration:</strong> An elegant, filterable menu to showcase the restaurant's offerings.</li>
-                        <li><strong>Consistent UI/UX:</strong> A unified design system for a professional and intuitive user experience.</li>
-                      </ul>
-                  </CardContent>
-              </Card>
-              <Card>
-                  <CardHeader>
-                      <CardTitle>What I Learned</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p>Building this project was a valuable exercise in front-end best practices. I focused on creating a clear, single-purpose user flow for reservations, which taught me the importance of prioritizing the primary call-to-action. Implementing a mobile-first design from the ground up, rather than adapting a desktop site, resulted in a much cleaner and more performant mobile experience. Finally, adding accessibility features like ARIA labels and ensuring keyboard navigation reinforced the importance of building for every user.</p>
-                  </CardContent>
-              </Card>
-          </div>
-        </div>
-      </section>
-
       {/* Featured Menu Section */}
       <section className="py-16 lg:py-24 bg-background">
         <div className="container mx-auto px-4 text-center">

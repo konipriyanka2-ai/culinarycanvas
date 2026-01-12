@@ -27,6 +27,11 @@ type Message = {
 
 const LOCAL_STORAGE_KEY = 'chef-velvet-chat-history';
 
+const initialBotMessage: Message = {
+    role: 'model',
+    text: "Welcome to Velvet Table! Do you need any help with our menu? You can ask me about dishes, prices, or recommendations."
+};
+
 export function ChatForm() {
   const { toast } = useToast();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -41,18 +46,24 @@ export function ChatForm() {
   useEffect(() => {
     try {
       const savedMessages = localStorage.getItem(LOCAL_STORAGE_KEY);
-      if (savedMessages) {
+      if (savedMessages && JSON.parse(savedMessages).length > 0) {
         setMessages(JSON.parse(savedMessages));
+      } else {
+        setMessages([initialBotMessage]);
       }
     } catch (error) {
         console.error('Failed to load chat history from localStorage', error);
+        setMessages([initialBotMessage]);
     }
   }, []);
 
   // Save chat history to localStorage whenever it changes
   useEffect(() => {
     try {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(messages));
+        // Don't save the initial message if it's the only one
+        if (messages.length > 1 || (messages.length === 1 && messages[0].role !== 'model')) {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(messages));
+        }
     } catch (error) {
         console.error('Failed to save chat history to localStorage', error);
     }
@@ -101,7 +112,7 @@ export function ChatForm() {
   };
 
   const handleNewChat = () => {
-    setMessages([]);
+    setMessages([initialBotMessage]);
     setUserInput('');
     handleImageReset();
     try {
@@ -180,7 +191,7 @@ export function ChatForm() {
       </div>
       <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
         <div className="space-y-6">
-          {messages.length === 0 && (
+          {messages.length === 0 && !isPending && (
             <div className="text-center text-muted-foreground p-8">
               <Sparkles className="mx-auto h-12 w-12 mb-4" />
               <p>Ask me anything about the menu!</p>

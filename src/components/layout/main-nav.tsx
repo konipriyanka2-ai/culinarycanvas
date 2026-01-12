@@ -14,6 +14,7 @@ export function MainNav({
     { href: '/', label: 'Home' },
     { href: '/#about', label: 'About' },
     { href: '/menu', label: 'Menu' },
+    { href: '/#ask-the-chef', label: 'Ask the Chef' },
     { href: '/contact', label: 'Contact' },
   ];
 

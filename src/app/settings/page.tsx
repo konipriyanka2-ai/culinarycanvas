@@ -13,6 +13,7 @@ import {
   Wallet,
   CreditCard,
   Trophy,
+  Bot,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
@@ -33,6 +34,7 @@ const settingsGroups = [
     items: [
       { icon: Trophy, label: 'My Rewards', href: '/rewards' },
       { icon: Wallet, label: 'Offers & Coupons', href: '/offers' },
+      { icon: Bot, label: 'Ask the Chef', href: '/#ask-the-chef' },
     ],
   },
   {

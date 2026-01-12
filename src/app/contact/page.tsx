@@ -8,33 +8,6 @@ import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const teamMembers = [
-    {
-        name: 'Marco Veratti',
-        role: 'Head Chef & Founder',
-        bio: 'With over 20 years of experience in Michelin-starred kitchens, Chef Marco brings a passion for innovation and a deep respect for tradition to every dish.',
-        avatar: 'MV',
-        imageUrl: 'https://picsum.photos/seed/newchef/400/400',
-        imageHint: 'portrait professional chef'
-    },
-    {
-        name: 'Isabella Rossi',
-        role: 'Sommelier',
-        bio: 'Isabella travels the world to curate our exceptional wine list, finding the perfect pairing to elevate your dining experience.',
-        avatar: 'IR',
-        imageUrl: 'https://picsum.photos/seed/newsommelier/400/400',
-        imageHint: 'portrait professional sommelier'
-    },
-    {
-        name: 'Leo Gupta',
-        role: 'Restaurant Manager',
-        bio: 'Leo ensures every guest feels welcomed and every detail is perfect. His dedication to hospitality is the heart of the Velvet Table experience.',
-        avatar: 'LG',
-        imageUrl: 'https://picsum.photos/seed/newmanager/400/400',
-        imageHint: 'portrait professional manager'
-    }
-];
-
 export default function ContactPage() {
     const galleryImage1 = PlaceHolderImages.get('story-1');
     const galleryImage2 = PlaceHolderImages.get('story-2');
@@ -105,43 +78,6 @@ export default function ContactPage() {
             </div>
         </div>
       </div>
-
-       {/* Meet the Team Section */}
-      <section id="meet-the-team" className="pt-24 lg:pt-32">
-        <div className="text-center mb-12">
-            <h2 className="font-headline text-4xl lg:text-5xl font-bold text-accent">Meet the Team</h2>
-            <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">The passion and expertise behind every plate.</p>
-        </div>
-        {teamBanner && (
-          <div className="mb-12 max-w-5xl mx-auto">
-            <Image 
-              src={teamBanner.imageUrl} 
-              alt={teamBanner.description}
-              width={1080}
-              height={400}
-              className="rounded-lg shadow-lg object-cover w-full h-auto aspect-[16/6]"
-              data-ai-hint={teamBanner.imageHint}
-            />
-          </div>
-        )}
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {teamMembers.map((member) => (
-                <Card key={member.name} className="text-center flex flex-col items-center pt-8 bg-card border-primary/20 overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
-                    <Avatar className="w-32 h-32 mb-4 border-4 border-primary/30">
-                        <AvatarImage src={member.imageUrl} alt={`Portrait of ${member.name}`} />
-                        <AvatarFallback>{member.avatar}</AvatarFallback>
-                    </Avatar>
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl">{member.name}</CardTitle>
-                        <p className="text-accent font-semibold">{member.role}</p>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                        <p className="text-sm text-muted-foreground">{member.bio}</p>
-                    </CardContent>
-                </Card>
-            ))}
-        </div>
-      </section>
 
       {/* Gallery Section */}
       <section className="pt-24 lg:pt-32">

@@ -74,12 +74,8 @@ export default function Home() {
                     </Button>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                    {storyImage1 && (
-                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={storyImage1.imageHint}/>
-                    )}
-                    {storyImage2 && (
-                         <Image src={storyImage2.imageUrl} alt={storyImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full mt-8" data-ai-hint={storyImage2.imageHint}/>
-                    )}
+                    <Image src={'https://picsum.photos/seed/storyone/400/500'} alt={'A close-up shot of a chef meticulously plating a dish.'} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={'chef plating'}/>
+                    <Image src={'https://picsum.photos/seed/storytwo/400/500'} alt={'A vibrant photo of fresh, colorful vegetables on a wooden table.'} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full mt-8" data-ai-hint={'fresh ingredients'}/>
                 </div>
             </div>
         </div>

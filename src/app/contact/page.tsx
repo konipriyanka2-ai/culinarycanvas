@@ -14,24 +14,24 @@ const teamMembers = [
         role: 'Head Chef & Founder',
         bio: 'With over 20 years of experience in Michelin-starred kitchens, Chef Marco brings a passion for innovation and a deep respect for tradition to every dish.',
         avatar: 'MV',
-        imageUrl: 'https://picsum.photos/seed/chefmarco/400/400',
-        imageHint: 'portrait chef'
+        imageUrl: 'https://picsum.photos/seed/professionalchef/400/400',
+        imageHint: 'portrait professional chef'
     },
     {
         name: 'Isabella Rossi',
         role: 'Sommelier',
         bio: 'Isabella travels the world to curate our exceptional wine list, finding the perfect pairing to elevate your dining experience.',
         avatar: 'IR',
-        imageUrl: 'https://picsum.photos/seed/sommelierisabella/400/400',
-        imageHint: 'portrait sommelier'
+        imageUrl: 'https://picsum.photos/seed/professionalsommelier/400/400',
+        imageHint: 'portrait professional sommelier'
     },
     {
         name: 'Leo Gupta',
         role: 'Restaurant Manager',
         bio: 'Leo ensures every guest feels welcomed and every detail is perfect. His dedication to hospitality is the heart of the Velvet Table experience.',
         avatar: 'LG',
-        imageUrl: 'https://picsum.photos/seed/managerleo/400/400',
-        imageHint: 'portrait manager'
+        imageUrl: 'https://picsum.photos/seed/professionalmanager/400/400',
+        imageHint: 'portrait professional manager'
     }
 ];
 

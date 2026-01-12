@@ -14,7 +14,16 @@ export default function Home() {
   const storyImage1 = PlaceHolderImages.get('story-1');
   const storyImage2 = PlaceHolderImages.get('story-2');
 
-  const featuredDishes = menuData.filter(d => d.rating >= 4.9).slice(0, 3);
+  const topRatedDishes = menuData.filter(d => d.rating >= 4.9);
+  const cannoli = menuData.find(d => d.id === 'ita-11');
+  const ossoBuco = menuData.find(d => d.id === 'ita-14');
+
+  let featuredDishes = topRatedDishes.filter(d => d.id !== 'ita-11' && d.id !== 'ita-14').slice(0, 1);
+  if (cannoli) featuredDishes.push(cannoli);
+  if (ossoBuco) featuredDishes.push(ossoBuco);
+  
+  featuredDishes.sort((a, b) => b.rating - a.rating);
+
 
   return (
     <div className="flex flex-col">
@@ -38,9 +47,12 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-             <div className="h-96">
-                    {heroImage && (
-                        <Image src={heroImage.imageUrl} alt={heroImage.description} width={600} height={400} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={heroImage.imageHint}/>
+             <div className="grid grid-cols-2 gap-4">
+                    {storyImage1 && (
+                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={storyImage1.imageHint}/>
+                    )}
+                    {storyImage2 && (
+                         <Image src={storyImage2.imageUrl} alt={storyImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full mt-8" data-ai-hint={storyImage2.imageHint}/>
                     )}
               </div>
           </div>

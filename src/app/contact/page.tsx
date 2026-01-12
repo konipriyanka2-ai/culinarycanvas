@@ -38,6 +38,7 @@ const teamMembers = [
 export default function ContactPage() {
     const galleryImage1 = PlaceHolderImages.get('story-1');
     const galleryImage2 = PlaceHolderImages.get('story-2');
+    const teamBanner = PlaceHolderImages.get('team-banner');
   return (
     <div className="container mx-auto px-4 py-16 lg:py-24">
       <div className="text-center mb-16">
@@ -111,6 +112,18 @@ export default function ContactPage() {
             <h2 className="font-headline text-4xl lg:text-5xl font-bold text-accent">Meet the Team</h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">The passion and expertise behind every plate.</p>
         </div>
+        {teamBanner && (
+          <div className="mb-12 max-w-5xl mx-auto">
+            <Image 
+              src={teamBanner.imageUrl} 
+              alt={teamBanner.description}
+              width={1080}
+              height={400}
+              className="rounded-lg shadow-lg object-cover w-full h-auto aspect-[16/6]"
+              data-ai-hint={teamBanner.imageHint}
+            />
+          </div>
+        )}
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {teamMembers.map((member) => (
                 <Card key={member.name} className="text-center flex flex-col items-center pt-8 bg-card border-primary/20 overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2">

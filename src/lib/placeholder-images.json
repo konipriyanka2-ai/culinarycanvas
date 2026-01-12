@@ -19,6 +19,12 @@
       "imageHint": "fresh ingredients"
     },
     {
+      "id": "team-banner",
+      "description": "A professional restaurant kitchen with several chefs working together.",
+      "imageUrl": "https://images.unsplash.com/photo-1556911220-bff31c812dba?ixid=MnwzODU2NTZ8MHwxfGFsbHx8fHx8fHx8fDE2NzM4NTMwNzc&ixlib=rb-4.0.3&q=80&w=1080&h=400&fit=crop",
+      "imageHint": "professional kitchen"
+    },
+    {
       "id": "menu-bruschetta",
       "description": "Classic Italian bruschetta with ripe tomatoes, basil, and garlic on toasted bread.",
       "imageUrl": "https://images.pexels.com/photos/4051564/pexels-photo-4051564.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",

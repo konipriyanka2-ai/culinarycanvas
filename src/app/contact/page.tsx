@@ -128,7 +128,7 @@ export default function ContactPage() {
             {teamMembers.map((member) => (
                 <Card key={member.name} className="text-center flex flex-col items-center pt-8 bg-card border-primary/20 overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
                     <Avatar className="w-32 h-32 mb-4 border-4 border-primary/30">
-                        <AvatarImage src={member.imageUrl} alt={`Portrait of ${member.name}`} data-ai-hint={member.imageHint} />
+                        <AvatarImage src={member.imageUrl} alt={`Portrait of ${member.name}`} />
                         <AvatarFallback>{member.avatar}</AvatarFallback>
                     </Avatar>
                     <CardHeader>

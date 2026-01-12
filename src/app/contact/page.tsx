@@ -14,21 +14,24 @@ const teamMembers = [
         role: 'Head Chef & Founder',
         bio: 'With over 20 years of experience in Michelin-starred kitchens, Chef Marco brings a passion for innovation and a deep respect for tradition to every dish.',
         avatar: 'MV',
-        imageSeed: 'chef-marco-new',
+        imageUrl: 'https://picsum.photos/seed/chef-marco/400/400',
+        imageHint: 'portrait chef'
     },
     {
         name: 'Isabella Rossi',
         role: 'Sommelier',
         bio: 'Isabella travels the world to curate our exceptional wine list, finding the perfect pairing to elevate your dining experience.',
         avatar: 'IR',
-        imageSeed: 'sommelier-isabella-new',
+        imageUrl: 'https://picsum.photos/seed/sommelier-isabella/400/400',
+        imageHint: 'portrait sommelier'
     },
     {
         name: 'Leo Gupta',
         role: 'Restaurant Manager',
         bio: 'Leo ensures every guest feels welcomed and every detail is perfect. His dedication to hospitality is the heart of the Velvet Table experience.',
         avatar: 'LG',
-        imageSeed: 'manager-leo-new',
+        imageUrl: 'https://picsum.photos/seed/manager-leo/400/400',
+        imageHint: 'portrait manager'
     }
 ];
 
@@ -112,7 +115,7 @@ export default function ContactPage() {
             {teamMembers.map((member) => (
                 <Card key={member.name} className="text-center flex flex-col items-center pt-8 bg-card border-primary/20 overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
                     <Avatar className="w-32 h-32 mb-4 border-4 border-primary/30">
-                        <AvatarImage src={`https://api.dicebear.com/8.x/lorelei/svg?seed=${member.imageSeed}`} alt={`Portrait of ${member.name}`} />
+                        <AvatarImage src={member.imageUrl} alt={`Portrait of ${member.name}`} data-ai-hint={member.imageHint} />
                         <AvatarFallback>{member.avatar}</AvatarFallback>
                     </Avatar>
                     <CardHeader>

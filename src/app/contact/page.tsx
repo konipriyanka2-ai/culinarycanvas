@@ -14,21 +14,21 @@ const teamMembers = [
         role: 'Head Chef & Founder',
         bio: 'With over 20 years of experience in Michelin-starred kitchens, Chef Marco brings a passion for innovation and a deep respect for tradition to every dish.',
         avatar: 'MV',
-        imageSeed: 'chef-marco',
+        imageSeed: 'chef-marco-new',
     },
     {
         name: 'Isabella Rossi',
         role: 'Sommelier',
         bio: 'Isabella travels the world to curate our exceptional wine list, finding the perfect pairing to elevate your dining experience.',
         avatar: 'IR',
-        imageSeed: 'sommelier-isabella',
+        imageSeed: 'sommelier-isabella-new',
     },
     {
         name: 'Leo Gupta',
         role: 'Restaurant Manager',
         bio: 'Leo ensures every guest feels welcomed and every detail is perfect. His dedication to hospitality is the heart of the Velvet Table experience.',
         avatar: 'LG',
-        imageSeed: 'manager-leo',
+        imageSeed: 'manager-leo-new',
     }
 ];
 

@@ -3,19 +3,19 @@
     {
       "id": "hero",
       "description": "A wide shot of a restaurant's warm and inviting interior during the evening.",
-      "imageUrl": "https://images.unsplash.com/photo-1552566626-52f8b828add9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXN0YXVyYW50JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY4MzI4OTA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyZXN0YXVyYW50fGVufDB8fHx8MTc2ODM4NjQ1OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "restaurant interior"
     },
     {
       "id": "story-1",
       "description": "A close-up shot of a chef meticulously plating a dish.",
-      "imageUrl": "https://images.unsplash.com/photo-1551218808-94e220e084d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGVmJTIwcGxhdGluZ3xlbnwwfHx8fDE3NjgzMjg5NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1547573854-74d2a71ae44c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaGVmJTIwcGxhdGluZ3xlbnwwfHx8fDE3NjgzMjg5NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chef plating"
     },
     {
       "id": "story-2",
       "description": "A vibrant photo of fresh, colorful vegetables on a wooden table.",
-      "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmVzaCUyMGluZ3JlZGllbnRzfGVufDB8fHx8MTc2ODMyODk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmcmVzaCUyMGluZ3JlZGllbnRzfGVufDB8fHx8MTc2ODMyODk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "fresh ingredients"
     },
     {

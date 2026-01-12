@@ -10,7 +10,7 @@ export function BottomNav() {
   const routes = [
     { href: '/', label: 'Home', icon: Home },
     { href: '/menu', label: 'Menu', icon: UtensilsCrossed },
-    { href: '/ask-the-chef', label: 'Ask AI', icon: Bot },
+    { href: '/#ask-the-chef', label: 'Ask AI', icon: Bot },
     { href: '/settings', label: 'Profile', icon: User },
   ];
 
@@ -19,7 +19,7 @@ export function BottomNav() {
       <div className="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
         {routes.map((route) => {
           const Icon = route.icon;
-          const isActive = (pathname === '/' && route.href === '/') || (pathname !== '/' && route.href !== '/' && pathname.startsWith(route.href));
+          const isActive = (pathname === '/' && route.href === '/') || (pathname.startsWith('/#') && route.href.startsWith('/#')) || (pathname !== '/' && !pathname.startsWith('/#') && route.href !== '/' && !route.href.startsWith('/#') && pathname.startsWith(route.href));
           return (
             <Link
               key={route.href}

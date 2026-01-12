@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { menuData } from './menu/menu-data';
 import { Testimonials } from '@/components/common/testimonials';
+import { ChatFormLoader } from './ask-the-chef/chat-form-loader';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.get('hero');
@@ -73,6 +74,23 @@ export default function Home() {
             </p>
           </div>
           <Testimonials />
+        </div>
+      </section>
+
+       {/* Ask the Chef Section */}
+      <section id="ask-the-chef" className="py-16 lg:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12 max-w-3xl mx-auto">
+            <h2 className="font-headline text-4xl lg:text-5xl font-bold">
+              Ask the Chef
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Have a question about our menu? Wondering about the perfect wine
+              pairing or our vegetarian options? Our AI assistant, Chef Velvet, is
+              here to help!
+            </p>
+          </div>
+          <ChatFormLoader />
         </div>
       </section>
     </div>

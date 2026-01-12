@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { menuData } from './menu/menu-data';
 import { Testimonials } from '@/components/common/testimonials';
 import { ChatFormLoader } from './ask-the-chef/chat-form-loader';
@@ -178,11 +178,6 @@ function DishCard({ dish }: { dish: any }) {
       <CardContent className="flex-grow">
         <p className="text-sm text-muted-foreground">{dish.description}</p>
       </CardContent>
-      <CardFooter>
-        <p className="font-semibold text-lg text-accent">${dish.price}</p>
-      </CardFooter>
     </Card>
   );
 }
-
-    

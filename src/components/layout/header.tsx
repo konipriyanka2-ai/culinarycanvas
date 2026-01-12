@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { MainNav } from './main-nav';
 import { VelvetTableLogo } from './logo';
@@ -26,9 +27,9 @@ export function Header() {
            </Button>
             <div className="hidden md:flex">
                  <Button asChild variant="ghost" size="icon">
-                    <Link href="/settings" aria-label="View user settings">
+                    <Link href="/profile" aria-label="View user profile">
                         <User className="h-6 w-6" />
-                        <span className="sr-only">Settings</span>
+                        <span className="sr-only">Profile</span>
                     </Link>
                 </Button>
             </div>
@@ -46,9 +47,9 @@ export function Header() {
                    <MainNav />
                    <div className="mt-6 border-t pt-6">
                         <Button asChild variant="ghost" className="w-full justify-start gap-2">
-                            <Link href="/settings" aria-label="View user settings">
+                            <Link href="/profile" aria-label="View user profile">
                                 <User className="h-5 w-5" />
-                                Settings
+                                Profile
                             </Link>
                         </Button>
                    </div>

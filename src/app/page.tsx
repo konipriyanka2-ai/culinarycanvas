@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { menuData } from './menu/menu-data';
 import { Testimonials } from '@/components/common/testimonials';
 import { ChatFormLoader } from './ask-the-chef/chat-form-loader';
-import { Utensils, Calendar, ChefHat } from 'lucide-react';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.get('hero');
@@ -28,71 +27,33 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="bg-background">
-        <div className="container mx-auto px-4 py-16 lg:py-24">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="text-left">
-              <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-primary">
-                Velvet Table
-              </h1>
-              <p className="mt-4 max-w-xl text-lg md:text-xl text-muted-foreground">
-                The art of fine dining, simplified. Effortlessly reserve your table and explore an exquisite menu, so you can focus on the moments that matter.
-              </p>
-              <div className="mt-8 flex gap-4">
-                <Button asChild size="lg" className="text-lg font-bold">
-                  <Link href="/reservations">Reserve Your Table</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="text-lg">
-                  <Link href="/menu">Explore Menu</Link>
-                </Button>
-              </div>
-            </div>
-             <div className="grid grid-cols-2 gap-4">
-                    {storyImage1 && (
-                        <Image src={storyImage1.imageUrl} alt={storyImage1.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full" data-ai-hint={storyImage1.imageHint}/>
-                    )}
-                    {storyImage2 && (
-                         <Image src={storyImage2.imageUrl} alt={storyImage2.description} width={400} height={500} className="rounded-lg shadow-lg object-cover w-full h-full mt-8" data-ai-hint={storyImage2.imageHint}/>
-                    )}
-              </div>
+      <section className="relative h-[60vh] lg:h-[80vh] flex items-center justify-center text-center bg-background text-white">
+        {heroImage && (
+            <Image
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
+                fill
+                className="object-cover"
+                priority
+                data-ai-hint={heroImage.imageHint}
+            />
+        )}
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 p-4">
+          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight">
+            Velvet Table
+          </h1>
+          <p className="mt-4 max-w-xl mx-auto text-lg md:text-xl text-white/90">
+            The art of fine dining, simplified. Effortlessly reserve your table and explore an exquisite menu, so you can focus on the moments that matter.
+          </p>
+          <div className="mt-8 flex justify-center gap-4">
+            <Button asChild size="lg" className="text-lg font-bold">
+              <Link href="/reservations">Reserve Your Table</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="text-lg bg-transparent border-white text-white hover:bg-white hover:text-black">
+              <Link href="/menu">Explore Menu</Link>
+            </Button>
           </div>
-        </div>
-      </section>
-      
-       {/* How it works Section */}
-      <section className="py-16 lg:py-24 bg-card/30">
-        <div className="container mx-auto px-4 text-center">
-            <h2 className="font-headline text-4xl lg:text-5xl font-bold mb-4">An Unforgettable Experience</h2>
-            <p className="text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">Three simple steps to culinary delight.</p>
-            <div className="grid md:grid-cols-3 gap-8 text-left">
-                <Card className="bg-card border-primary/20">
-                    <CardHeader className="flex-row items-center gap-4">
-                        <Utensils className="w-10 h-10 text-accent" />
-                        <CardTitle className="font-headline text-2xl">1. Explore the Menu</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground">Discover a world of flavors with our diverse, artistically-crafted dishes from global cuisines.</p>
-                    </CardContent>
-                </Card>
-                <Card className="bg-card border-primary/20">
-                    <CardHeader className="flex-row items-center gap-4">
-                        <Calendar className="w-10 h-10 text-accent" />
-                        <CardTitle className="font-headline text-2xl">2. Reserve a Table</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground">Book your experience in seconds with our simple and elegant reservation form.</p>
-                    </CardContent>
-                </Card>
-                <Card className="bg-card border-primary/20">
-                     <CardHeader className="flex-row items-center gap-4">
-                        <ChefHat className="w-10 h-10 text-accent" />
-                        <CardTitle className="font-headline text-2xl">3. Savor the Moment</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground">Join us for an unforgettable dining experience where every detail is taken care of.</p>
-                    </CardContent>
-                </Card>
-            </div>
         </div>
       </section>
 
